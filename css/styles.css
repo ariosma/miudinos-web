@@ -487,6 +487,7 @@ p { margin: 0 0 1em; }
 }
 .mobile-contact a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .mobile-contact svg, .mobile-contact img { width: 29px; height: 29px; }
+.mobile-contact-instagram { background: linear-gradient(135deg, #7638b5, #bf286e, #c95127); width: 54px; }
 .mobile-contact-whatsapp { background: #087c43; width: 54px; }
 .mobile-contact a.mobile-contact-email { display: none; background: var(--terracotta-dark); width: 54px; }
 
