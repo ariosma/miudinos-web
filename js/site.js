@@ -164,7 +164,7 @@ function renderVouchers() {
     price.className = 'voucher-sessions';
     price.textContent = 'Prezo por consultar';
     const info = document.createElement('p');
-    info.textContent = 'Para tardes completas de xogo e obradoiros (16:30–20:00). Consulta o prezo, a dispoñibilidade e as condicións co centro.';
+    info.textContent = 'Para tardes completas de xogo e obradoiros (16:30–20:00). Consulta o prezo, a dispoñibilidade e as condicións co espazo.';
     const link = document.createElement('a');
     link.className = 'btn btn-ghost';
     link.href = whatsappUrl(`Ola, gustaríame consultar o bono de ${voucher.sessions} tardes completas de xogo e obradoiros. Poderiades dicirme o prezo e as condicións?`);

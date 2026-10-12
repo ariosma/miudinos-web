@@ -184,7 +184,7 @@ test('search metadata, local business data and sitemap refer to the published pa
   const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1]);
 
   assert.match(html, /<html lang="gl">/);
-  assert.match(html, /<title>Miudiños \| Centro de lecer infantil en Cee/);
+  assert.match(html, /<title>Miudiños \| Espazo infantil en Cee/);
   assert.match(html, /<meta name="description" content="[^"]*Cee \(A Coruña\)[^"]*">/);
   assert.ok(html.includes(`<link rel="canonical" href="${canonical}">`));
   assert.ok(html.includes(`<meta property="og:url" content="${canonical}">`));
