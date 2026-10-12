@@ -43,8 +43,8 @@ const ACTIVITIES = [
   {
     id: 'cumpleanos', emoji: '🎂', name: 'Aniversarios dos venres',
     tagline: 'Unha celebración á súa maneira',
-    desc: 'Celebracións para peques de 3 a 8 anos, só os venres. Cóntanos cantos viredes e prepararemos un orzamento personalizado.',
-    minAge: 3, maxAge: 8, ages: '3–8 anos',
+    desc: 'Celebracións para peques de 0 a 8 anos, só os venres. Cóntanos cantos viredes e prepararemos un orzamento personalizado.',
+    minAge: 0, maxAge: 8, ages: '0–8 anos',
     duration: 'Venres · horario por acordar', price: null, priceUnit: '',
     features: ['Só os venres', 'Proposta segundo o grupo', 'Orzamento antes de confirmar'],
     days: [5], slots: ['16:30'], maxChildren: 20

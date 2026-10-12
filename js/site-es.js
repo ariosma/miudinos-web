@@ -43,8 +43,8 @@ const ACTIVITIES = [
   {
     id: 'cumpleanos', emoji: '🎂', name: 'Cumpleaños de los viernes',
     tagline: 'Una celebración a su manera',
-    desc: 'Celebraciones para peques de 3 a 8 años, solo los viernes. Cuéntanos cuántos vendréis y prepararemos un presupuesto personalizado.',
-    minAge: 3, maxAge: 8, ages: '3–8 años',
+    desc: 'Celebraciones para peques de 0 a 8 años, solo los viernes. Cuéntanos cuántos vendréis y prepararemos un presupuesto personalizado.',
+    minAge: 0, maxAge: 8, ages: '0–8 años',
     duration: 'Viernes · horario por acordar', price: null, priceUnit: '',
     features: ['Solo los viernes', 'Propuesta según el grupo', 'Presupuesto antes de confirmar'],
     days: [5], slots: ['16:30'], maxChildren: 20
