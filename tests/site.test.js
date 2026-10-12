@@ -192,7 +192,7 @@ test('search metadata, local business data and sitemap refer to the published pa
   assert.match(html, /<meta name="twitter:card" content="summary_large_image">/);
   assert.equal(schema['@type'], 'LocalBusiness');
   assert.equal(schema.url, canonical);
-  assert.equal(schema.telephone, '+34665369101');
+  assert.equal(schema.telephone, undefined);
   assert.equal(schema.address.addressLocality, 'Cee');
   assert.equal(schema.address.streetAddress, 'Avenida Fernando Blanco, 57');
   assert.equal((sitemap.match(/<loc>/g) || []).length, 8);
