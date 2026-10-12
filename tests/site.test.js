@@ -154,7 +154,7 @@ test('static page exposes Galician booking labels, afternoon vouchers and email 
   assert.match(html, /class="mobile-contact"/);
   const css = fs.readFileSync(path.join(__dirname, '..', 'css', 'styles.css'), 'utf8');
   assert.match(css, /@media \(max-width: 760px\)[\s\S]*\.gallery-item img \{ height: auto; aspect-ratio: auto; object-fit: contain; \}/);
-  assert.match(css, /\.hero-scene \{[\s\S]*?width: clamp\(720px, 130vw, 950px\)/);
+  assert.match(css, /\.hero-scene \{[\s\S]*?width: 100%; height: auto/);
 });
 
 test('WhatsApp shortcut stays visible on all screens and opens the chat', () => {
@@ -180,7 +180,7 @@ test('WhatsApp shortcut stays visible on all screens and opens the chat', () => 
 test('search metadata, local business data and sitemap refer to the published page', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   const sitemap = fs.readFileSync(path.join(__dirname, '..', 'sitemap.xml'), 'utf8');
-  const canonical = 'https://ariosma.github.io/miudinos-web/';
+  const canonical = 'https://www.xn--miudios-8za.gal/';
   const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1]);
 
   assert.match(html, /<html lang="gl">/);
@@ -194,8 +194,8 @@ test('search metadata, local business data and sitemap refer to the published pa
   assert.equal(schema.url, canonical);
   assert.equal(schema.telephone, '+34665369101');
   assert.equal(schema.address.addressLocality, 'Cee');
-  assert.equal(schema.address.streetAddress, undefined);
-  assert.equal((sitemap.match(/<loc>/g) || []).length, 1);
+  assert.equal(schema.address.streetAddress, 'Avenida Fernando Blanco, 57');
+  assert.equal((sitemap.match(/<loc>/g) || []).length, 8);
   assert.ok(sitemap.includes(`<loc>${canonical}</loc>`));
   assert.ok(html.includes(`<link rel="sitemap" type="application/xml" href="${canonical}sitemap.xml">`));
 });
