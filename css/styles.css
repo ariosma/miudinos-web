@@ -629,3 +629,20 @@ p { margin: 0 0 1em; }
   .brand-name { font-size: 1.1rem; }
   .brand-mark img { width: 32px; height: 32px; }
 }
+
+/* Identidade Miudiños · Espazo infantil */
+:root { --header-h: 128px; }
+.brand { flex-shrink: 0; }
+.brand-logo { display: block; width: 168px; height: 112px; object-fit: contain; border-radius: 8px; }
+.brand-footer-logo { padding: 14px; background: #fdf8ef; border-radius: 16px; }
+.brand-footer-logo img { display: block; width: 240px; height: auto; }
+@media (max-width: 760px) {
+  :root { --header-h: 104px; }
+  .brand-logo { width: 132px; height: 88px; }
+  .brand-footer-logo img { width: 220px; }
+}
+@media (max-width: 380px) {
+  .brand-logo { width: 112px; height: 80px; }
+  .header-inner { gap: .4rem; }
+  .language-switch { gap: .35rem; }
+}
