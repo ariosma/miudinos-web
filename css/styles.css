@@ -662,3 +662,77 @@ h1,h2,h3{font-weight:500;letter-spacing:-.025em}h2{font-size:clamp(1.9rem,3.3vw,
 /* Navegación directa y estable en la propuesta */
 html { scroll-behavior: auto; }
 .reveal { animation: none; }
+
+/* Propuesta 2 · Xogar en cores · solo vista previa */
+:root { --cream-2:#f7efd9;--ink:#365758;--ink-soft:#5e706a;--header-h:92px; }
+.site-header { border-bottom:0; background:#fffaf1; }
+.hero { position:relative; padding-top:4rem;padding-bottom:5.5rem;background:#fff4da;border:0;isolation:isolate; }
+.hero::before { content:"";position:absolute;z-index:-1;width:440px;height:440px;left:-330px;top:90px;border:55px solid #efbda7;border-radius:50%;opacity:.65; }
+.hero::after { content:"";position:absolute;bottom:-1px;left:0;right:0;height:40px;background:#fdf8ef;clip-path:polygon(0 65%,8% 42%,17% 66%,26% 40%,36% 60%,45% 32%,56% 62%,66% 40%,77% 62%,88% 38%,100% 60%,100% 100%,0 100%); }
+.hero-title { font-weight:500;line-height:1.08; }
+.hero-title .hl { color:#dc7356; }
+.hero-eyebrow { display:inline-block;border:1px solid #d9b667;background:#fffbef;padding:.5rem .8rem;border-radius:999px;font-size:.65rem;letter-spacing:.12em;transform:rotate(-2deg); }
+.hero-actions .btn-primary { background:#ce634a;box-shadow:0 5px 0 #ae523e; }
+.hero-actions .btn-primary:hover { background:#b6533c; }
+.hero-actions .btn-ghost { background:#fff9ec;border-color:#9ab9ae; }
+.hero-facts { border:0;background:#fffaf0;border-radius:20px;padding:1.1rem;gap:.7rem;transform:rotate(-1deg);box-shadow:0 4px 0 #e6d8af; }
+.hero-facts li:nth-child(1) strong { color:#af643e; }
+.hero-facts li:nth-child(2) strong { color:#68806a; }
+.hero-facts li:nth-child(3) strong { color:#b66b54; }
+.hero-facts li:nth-child(4) strong { color:#588689; }
+.hero-brand-art { position:relative;transform:rotate(2deg);padding:1.4rem 1.1rem 1rem;isolation:isolate; }
+.hero-brand-art::before { content:"";position:absolute;inset:5% -2%;z-index:-1;background:#fffaf1;border-radius:48% 52% 45% 55% / 44% 41% 59% 56%;box-shadow:12px 16px 0 #c8d9c3; }
+.hero-brand-art img { position:relative;mix-blend-mode:darken;border-radius:45%; }
+.hero-brand-art p { display:inline-block;padding:.5rem .9rem;border-radius:999px;background:#fffaf1;color:#52797b;transform:rotate(-2deg);font-family:"Fredoka",sans-serif;font-size:1rem; }
+.play-dot { display:block;position:absolute;border-radius:50%;width:17px;height:17px;z-index:2; }
+.dot-one { background:#e8ac32;left:4%;top:12%;width:25px;height:25px; }
+.dot-two { background:#e28062;right:8%;bottom:5%;width:27px;height:27px; }
+.dot-three { background:#9ea779;left:15%;bottom:0; }
+.play-kite { position:absolute;width:82px;right:-35px;top:-52px;transform:rotate(13deg);z-index:3; }
+#metodo { position:relative; }
+.section-head .eyebrow { color:#537c7b;display:inline-block;position:relative;padding:0 1.7rem; }
+.section-head .eyebrow::before,.section-head .eyebrow::after { content:"";position:absolute;top:50%;width:9px;height:9px;border-radius:50%;background:#e4ab35;left:0;transform:translateY(-50%); }
+.section-head .eyebrow::after { left:auto;right:0;background:#e17c5d; }
+.pill-card { border:0;border-radius:22px 35px 23px 36px;background:#eaf1e7;box-shadow:0 4px 0 #d3dfcd; }
+.pill-card:nth-child(2) { background:#fae8df;box-shadow:0 4px 0 #eacfc2; }
+.pill-card:nth-child(3) { background:#f9efcf;box-shadow:0 4px 0 #e9daaf; }
+.pill-icon { background:#fff9ec;transform:rotate(-7deg); }
+.pill-card:nth-child(2) .pill-icon,.pill-card:nth-child(3) .pill-icon { background:#fff9ec; }
+.method-story { background:#fffaf0;border:2px dashed #ccd5bb; }
+#actividades { background:#eaf1e8;position:relative; }
+.activity-card { border:0;border-radius:25px;box-shadow:0 5px 0 #cedecb; }
+.activity-emoji { background:#dce9d5;border-radius:0 0 48% 40%;padding:1.7rem;font-size:3.2rem; }
+.activity-card:nth-child(2n) .activity-emoji { background:#f6d5c3; }
+.activity-card:nth-child(3n) .activity-emoji { background:#f5e1a0; }
+.activity-card:nth-child(4n) .activity-emoji { background:#cfe4e1; }
+.activity-card .btn { background:#fffaf1;border-color:#8eaaa0; }
+.activity-card:hover { transform:translateY(-6px) rotate(-.6deg); }
+#galeria { background:#fdf8ef; }
+.gallery-item { border:7px solid #fffdf8;box-shadow:0 5px 15px #48615a15; }
+.gallery-item:nth-child(3n+1) { transform:rotate(-1deg); }
+.gallery-item:nth-child(3n+2) { transform:rotate(1deg); }
+#tarifas { background:#fff2d5; }
+.price-card { border:0;box-shadow:0 5px 0 #e9d9b2; }
+.price-card.featured { border:2px solid #6f9896; }
+#bonos { background:#edf2e7; }
+#reservas { background:#f8e9e0; }
+#faq { background:#fdf8ef; }
+#contacto { background:#ecf2ee; }
+.site-footer { background:#fffaf1;border:0; }
+.brand-footer-logo img { mix-blend-mode:darken; }
+.site-footer::before { height:8px; }
+.btn { transition:transform .2s,background .2s; }
+@media(max-width:760px) {
+ .hero { padding:2.5rem 5% 4rem;gap:1.7rem; }
+ .hero-title { font-size:2.65rem; }
+ .hero-eyebrow { font-size:.58rem; }
+ .hero-facts { padding:1rem .7rem; }
+ .hero-brand-art { width:280px;padding:1.1rem; }
+ .hero-brand-art::before { inset:4% -1%;box-shadow:7px 10px 0 #c8d9c3; }
+ .hero-brand-art p { font-size:.76rem;padding:.3rem .4rem; }
+ .play-kite { width:55px;right:-8px;top:-24px; }
+ .hero::before { left:-390px; }
+ .dot-one { width:18px;height:18px; }
+ .dot-two { width:20px;height:20px; }
+ .gallery-item:nth-child(n) { transform:none; }
+}
