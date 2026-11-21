@@ -1,0 +1,63 @@
+/* Nadal integral · só presentación, textos e campamento conservados. */
+html[data-season=christmas]{--terracotta:#ae4438;--terracotta-dark:#863329;--sage-dark:#285440;--cream:#fff7e7;--paper:#fffaf0;--sun:#d6aa57}
+html[data-season=christmas] body{background:#fff7e7}
+html[data-season=christmas] .site-header{background:#244936;border-bottom:2px solid #d2ac63;box-shadow:0 4px 0 #ffffff10}
+html[data-season=christmas] .site-header .brand,html[data-season=christmas] .brand-wordmark>span,html[data-season=christmas] .brand-wordmark small{color:#fff3d7}
+html[data-season=christmas] .main-nav a,html[data-season=christmas] .language-switch a{color:#fff0d8}
+html[data-season=christmas] .main-nav .nav-campamentos,html[data-season=christmas] .language-switch a[aria-current=page]{color:#edc477!important}
+html[data-season=christmas] .nav-toggle span{background:#fff3d7}
+html[data-season=christmas] main>.section{position:relative;overflow:hidden;isolation:isolate;padding-top:110px;padding-bottom:95px;border:0;background-image:url('images/estampado-nadal.svg');background-size:160px 160px}
+html[data-season=christmas] main>.section:before{content:'';position:absolute;top:0;left:0;right:0;height:66px;background:url('images/guirnalda-nadal.svg') center top/320px 64px repeat-x;pointer-events:none;z-index:1}
+html[data-season=christmas] main>.section:after{content:'';position:absolute;left:0;right:0;bottom:0;height:13px;background:repeating-linear-gradient(135deg,#b5483a 0 12px,#fff4dd 12px 24px,#315d45 24px 36px,#fff4dd 36px 48px);opacity:.9;pointer-events:none}
+html[data-season=christmas] #metodo{background-color:#234b39;background-image:url('images/estampado-nadal.svg')}
+html[data-season=christmas] #actividades{background-color:#fff4df;background-image:url('images/estampado-nadal.svg')}
+html[data-season=christmas] #galeria{background-color:#8a352e;background-image:url('images/estampado-nadal.svg')}
+html[data-season=christmas] #tarifas{background-color:#fbefd3;background-image:url('images/estampado-nadal.svg')}
+html[data-season=christmas] #bonos{background-color:#244a37;background-image:url('images/estampado-nadal.svg')}
+html[data-season=christmas] #faq{background-color:#fff5e3;background-image:url('images/estampado-nadal.svg')}
+html[data-season=christmas] #contacto{background-color:#8a352e;background-image:url('images/estampado-nadal.svg')}
+html[data-season=christmas] .section-head{margin-bottom:42px}
+html[data-season=christmas] .section-head h2{font-size:clamp(32px,3.3vw,46px);color:#315740}
+html[data-season=christmas] .section-head .eyebrow{color:#a73e32;letter-spacing:.15em}
+html[data-season=christmas] #metodo .section-head h2,html[data-season=christmas] #bonos .section-head h2,html[data-season=christmas] #galeria .section-head h2,html[data-season=christmas] #contacto h2{color:#fff5dc}
+html[data-season=christmas] #metodo .section-head .eyebrow,html[data-season=christmas] #bonos .section-head .eyebrow,html[data-season=christmas] #galeria .section-head .eyebrow,html[data-season=christmas] #contacto>.container>.eyebrow{color:#efcb83}
+html[data-season=christmas] #metodo .section-sub,html[data-season=christmas] #bonos .section-sub,html[data-season=christmas] #galeria .section-sub,html[data-season=christmas] #contacto .contact-copy p,html[data-season=christmas] #contacto .contact-copy li,html[data-season=christmas] #contacto .contact-copy a{color:#f5e6ce}
+html[data-season=christmas] .pill-card,html[data-season=christmas] .activity-card,html[data-season=christmas] .price-card,html[data-season=christmas] .voucher-card{position:relative;overflow:hidden;background:#fffaf0!important;border:1px solid #d8b875!important;border-radius:24px;box-shadow:0 6px 0 #b79c642b;color:#36533e}
+html[data-season=christmas] .pill-card:before,html[data-season=christmas] .price-card:before,html[data-season=christmas] .voucher-card:before{content:'';position:absolute;top:0;left:0;right:0;height:7px;background:repeating-linear-gradient(135deg,#ad4838 0 10px,#e2bb6e 10px 12px,#fff6e6 12px 22px,#e2bb6e 22px 24px)}
+html[data-season=christmas] .pill-card:nth-child(2){background:#ffecdf!important}html[data-season=christmas] .pill-card:nth-child(3){background:#f8edca!important}
+html[data-season=christmas] .pill-icon{background:#e6eddb;border:1px solid #cad1b2;box-shadow:0 0 0 5px #f7f0df}
+html[data-season=christmas] .method-story{background:#fff4dd;border:2px dashed #d1ac65;border-radius:26px;color:#36533e}
+html[data-season=christmas] .method-story h3{color:#974333}
+html[data-season=christmas] .activity-emoji{background:#2c5842!important;border-bottom:3px solid #d5b168;position:relative;color:#fff4df}
+html[data-season=christmas] .activity-card:nth-child(2n) .activity-emoji{background:#9b4234!important}
+html[data-season=christmas] .activity-emoji:before{content:'';position:absolute;left:0;right:0;top:0;height:35px;background:url('images/guirnalda-nadal.svg') center top/220px 44px repeat-x;opacity:.9}
+html[data-season=christmas] .activity-card h3,html[data-season=christmas] .voucher-card h3,html[data-season=christmas] .price-card h3{color:#31523b}
+html[data-season=christmas] .activity-price,html[data-season=christmas] .price-amount{color:#a44234}
+html[data-season=christmas] .gallery-item{border:8px solid #fff6e3;outline:1px solid #d8b875;box-shadow:0 7px 0 #4f191a44;border-radius:18px}
+html[data-season=christmas] .price-card.featured{border:3px solid #a94737!important;box-shadow:0 7px 0 #c5a06144}
+html[data-season=christmas] .voucher-card .btn{background:#a34836;color:#fff6e1;border:1px solid #d6ad67}
+html[data-season=christmas] .accordion details{background:#fffaf0;border:1px solid #ddc392;border-left:5px solid #a94a3c;border-radius:13px;margin-bottom:12px}
+html[data-season=christmas] .accordion details:nth-child(2n){border-left-color:#315f44}
+html[data-season=christmas] #contacto .contact-form{background:#fff6e4;border:2px solid #d6b575;border-radius:24px;color:#36533e}
+html[data-season=christmas] #contacto .contact-form h3{color:#31563f}
+html[data-season=christmas] #contacto .contact-form p{color:#5d6755}
+html[data-season=christmas] #contacto .map-wrap{border:7px solid #fff2d7;outline:1px solid #d8b875}
+html[data-season=christmas] #contacto .contact-details a,html[data-season=christmas] #contacto .contact-details li{color:#fff2dc}
+html[data-season=christmas] .site-footer{background:#244936;border-top:0;padding-top:45px}
+html[data-season=christmas] .site-footer:before{height:6px;background:repeating-linear-gradient(90deg,#b4503e 0 32px,#e0bb70 32px 36px,#fff5df 36px 68px,#e0bb70 68px 72px)}
+html[data-season=christmas] .christmas-section-art{display:none!important}
+html[data-season=christmas] .footer-christmas{display:flex!important;top:-47px}
+html[data-season=christmas] .campamentos-nadal{border-top:4px solid #e0bd79;border-bottom:4px solid #e0bd79}
+@media(max-width:760px){html[data-season=christmas] .main-nav{background:#244936;border-color:#d2ac63}html[data-season=christmas] main>.section{padding-top:85px;padding-bottom:60px}html[data-season=christmas] main>.section:before{background-size:250px 50px;height:50px}html[data-season=christmas] .section-head{padding-top:0}html[data-season=christmas] .section-head h2{font-size:33px}html[data-season=christmas] .gallery-item{border-width:5px}}
+html[data-season=christmas] #contacto .contact-grid>div>.section-sub,html[data-season=christmas] #contacto .contact-list,html[data-season=christmas] #contacto .contact-list a,html[data-season=christmas] #contacto .contact-grid>div>.eyebrow{color:#fff0d5}
+html[data-season=christmas] #contacto .map-link{color:#fff2d9;border-color:#e0bf83;background:#ffffff0b}
+html[data-season=christmas] main>section.section{background-size:160px 160px!important}
+html[data-season=christmas] .voucher-card{padding-top:35px;background-image:linear-gradient(90deg,transparent calc(100% - 25px),#b84b3a18 calc(100% - 25px),#b84b3a18 calc(100% - 11px),transparent calc(100% - 11px))!important}
+
+/* Paleta unificada: verde abeto, vermello e crema. */
+html[data-season=christmas] .hero{background:#244936}
+html[data-season=christmas] .hero:before{background-image:url('images/pueblo-nadal-verde.png')}
+html[data-season=christmas] .hero-facts{background:#244936e6;border-color:#d7bd7c44}
+html[data-season=christmas] .hero .btn-ghost{background:#24493688;border-color:#c3c9a1;color:#fff4de}
+html[data-season=christmas] .hero-lead{text-shadow:0 1px 8px #173322}
+html[data-season=christmas] .hero-brand-art img{filter:drop-shadow(0 12px 24px #17332255)}

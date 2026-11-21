@@ -1,0 +1,8 @@
+/* Un mesmo Papá Noel percorre a principal e o campamento. */
+.santa-passage{position:fixed;left:-360px;top:105px;width:300px;z-index:30;pointer-events:none;animation:santa-crossing 32s -4s linear infinite;filter:drop-shadow(0 9px 12px #14312033);will-change:transform}
+.santa-passage img{display:block;width:100%;height:auto;animation:santa-floating 3s ease-in-out infinite}
+@keyframes santa-crossing{0%{transform:translate3d(-30px,0,0);opacity:0}3%{opacity:1}42%{transform:translate3d(calc(100vw + 390px),-12px,0);opacity:1}43%,100%{transform:translate3d(calc(100vw + 390px),-12px,0);opacity:0}}
+@keyframes santa-floating{50%{transform:translateY(7px) rotate(-2deg)}}
+.season-paused .santa-passage,.effects-paused .santa-passage{display:none}
+@media(max-width:760px){.santa-passage{top:90px;width:220px;left:-250px;animation-duration:34s}}
+@media(prefers-reduced-motion:reduce){.santa-passage{display:none}}

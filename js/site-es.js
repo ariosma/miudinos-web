@@ -7,11 +7,11 @@ const ACTIVITIES = [
   {
     id: 'bebeteca', emoji: '🪁', name: 'Bebeteca',
     tagline: 'Primeros descubrimientos con una persona adulta',
-    desc: 'Por las mañanas, los bebés de 0 a 2 años exploran materiales, texturas y movimiento a su ritmo, siempre acompañados por una persona adulta. Un momento de calma para compartir y relajarse juntos.',
-    minAge: 0, maxAge: 2, ages: '0–2 años · con un acompañante',
-    duration: '90 min · mañanas', price: 7, priceUnit: 'bebé y acompañante',
-    features: ['Una persona adulta acompaña al bebé', 'Juego sensorial y movimiento', 'Sesión de 90 minutos'],
-    days: [1, 2, 3, 4, 5], slots: ['10:00', '11:30']
+    desc: 'Por las mañanas, los bebés de 0 a 3 años exploran materiales, texturas y movimiento a su ritmo, siempre acompañados por una persona adulta. Un momento de calma para compartir y relajarse juntos.',
+    minAge: 0, maxAge: 3, ages: '0–3 años · con un acompañante',
+    duration: '10:00–13:00', price: 7, priceUnit: 'bebé y acompañante',
+    features: ['Una persona adulta acompaña al bebé', 'Juego sensorial y movimiento', 'Horario de 10:00 a 13:00'],
+    days: [1, 2, 3, 4, 5], slots: ['10:00']
   },
   {
     id: 'talleres', emoji: '🎨', name: 'Tardes de juego y talleres',
@@ -36,15 +36,15 @@ const ACTIVITIES = [
     tagline: 'Mañanas de vacaciones para explorar',
     desc: 'Propuesta de mañanas durante las vacaciones. Pregunta por las fechas, el programa y las plazas disponibles.',
     minAge: 3, maxAge: 8, ages: '3–8 años',
-    duration: '5 mañanas · 9:00–13:00', price: 100, priceUnit: 'peque y semana',
-    features: ['Cinco mañanas laborables', 'Horario propuesto: 9:00–13:00', 'Fechas por confirmar'],
-    days: [1, 2, 3, 4, 5], slots: ['09:00']
+    duration: '5 mañanas · 9:30–14:00', price: null, priceUnit: 'peque y semana',
+    features: ['Cinco mañanas laborables', 'Horario propuesto: 9:30–14:00', 'Fechas por confirmar'],
+    days: [1, 2, 3, 4, 5], slots: ['09:30']
   },
   {
     id: 'cumpleanos', emoji: '🎂', name: 'Cumpleaños de los viernes',
     tagline: 'Una celebración a su manera',
-    desc: 'Celebraciones para peques de 0 a 8 años, solo los viernes. Cuéntanos cuántos vendréis y prepararemos un presupuesto personalizado.',
-    minAge: 0, maxAge: 8, ages: '0–8 años',
+    desc: 'Celebraciones para peques, solo los viernes. Cuéntanos cuántos vendréis y prepararemos un presupuesto personalizado.',
+    minAge: 0, maxAge: null, ages: '',
     duration: 'Viernes · horario por acordar', price: null, priceUnit: '',
     features: ['Solo los viernes', 'Propuesta según el grupo', 'Presupuesto antes de confirmar'],
     days: [5], slots: ['16:30'], maxChildren: 20
@@ -115,7 +115,7 @@ function renderActivities() {
     heading.textContent = item.name;
     const meta = document.createElement('p');
     meta.className = 'activity-meta';
-    meta.textContent = `${item.ages} · ${item.duration}`;
+    meta.textContent = [item.ages, item.duration].filter(Boolean).join(' · ');
     const desc = document.createElement('p');
     desc.textContent = item.desc;
     const price = document.createElement('p');
@@ -180,7 +180,7 @@ function renderActivityPicker() {
   const picker = $('#activityPicker');
   picker.replaceChildren();
   for (const item of ACTIVITIES) {
-    const button = makeButton(`${item.emoji}  ${item.name} · ${item.ages} · ${item.price === null ? 'Por consultar' : euros(item.price)}`, 'pick-card', () => selectActivity(item.id));
+    const button = makeButton([`${item.emoji} ${item.name}`, item.ages, item.price === null ? 'Por consultar' : euros(item.price)].filter(Boolean).join(' · '), 'pick-card', () => selectActivity(item.id));
     button.dataset.activity = item.id;
     button.setAttribute('aria-pressed', 'false');
     picker.append(button);
@@ -254,8 +254,11 @@ function renderSlots() {
 }
 
 function renderAgesInputs() {
+  $('#childrenAges').hidden = activity()?.id === 'cumpleanos';
+  $('#childrenAges').style.display = activity()?.id === 'cumpleanos' ? 'none' : '';
   const row = $('#agesRow');
   row.replaceChildren();
+  if (activity()?.id === 'cumpleanos') return;
   for (let index = 0; index < booking.children; index++) {
     const field = document.createElement('span');
     field.className = 'age-field';
@@ -303,7 +306,7 @@ function validateStep(step) {
     ok = setError(null, $('#err-slot'), !booking.slot || !slotsForDate(date).includes(booking.slot)) && ok;
     const childName = $('#bkChildName').value.trim();
     ok = setError($('#bkChildName'), $('#err-childname'), childName.length < 2 || childName.length > 80) && ok;
-    const ageValid = booking.ages.length === booking.children &&
+    const ageValid = activity().id === 'cumpleanos' || booking.ages.length === booking.children &&
       booking.ages.every(age => Number.isInteger(age) && age >= activity().minAge && age <= activity().maxAge);
     $$('#agesRow input').forEach(input => {
       const age = booking.ages[Number(input.id.slice(4))];
@@ -347,6 +350,8 @@ function agesText() {
 }
 
 function bookingTime() {
+  if (activity().id === 'bebeteca') return '10:00–13:00';
+  if (activity().id === 'campamentos') return '09:30–14:00';
   if (activity().id === 'talleres') return '16:30–20:00';
   if (activity().id !== 'talleres-hora') return booking.slot;
   const [hours, minutes] = booking.slot.split(':').map(Number);
@@ -363,7 +368,7 @@ function renderSummary() {
   summaryLine(box, 'Actividad', activity().name);
   summaryLine(box, 'Fecha', new Date(`${booking.date}T12:00:00`).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }));
   summaryLine(box, 'Horario propuesto', bookingTime());
-  summaryLine(box, 'Peques', `${booking.childName}${booking.children > 1 ? ` y ${booking.children - 1} más` : ''} (${agesText()})`);
+  summaryLine(box, 'Peques', `${booking.childName}${booking.children > 1 ? ` y ${booking.children - 1} más` : ''}${activity().id === 'cumpleanos' ? '' : ` (${agesText()})`}`);
   summaryLine(box, 'Contacto', `${booking.name} · ${booking.phone}`);
   if (activity().price !== null) {
     summaryLine(box, 'Precio orientativo', `${euros(activity().price)} / ${activity().priceUnit}`);
@@ -392,7 +397,7 @@ function sendRequest() {
     `Actividad: ${activity().name}`,
     `Fecha: ${booking.date}`,
     `Horario propuesto: ${bookingTime()}`,
-    `Peques: ${booking.children}; edades: ${agesText()}`,
+    `Peques: ${booking.children}${activity().id === 'cumpleanos' ? '' : `; edades: ${agesText()}`}`,
     `Nombre del peque: ${booking.childName}`,
     `Contacto: ${booking.name} · ${booking.phone}`,
     ...(activity().price === null ? [] : [`Precio orientativo: ${euros(activity().price)} / ${activity().priceUnit}`]),

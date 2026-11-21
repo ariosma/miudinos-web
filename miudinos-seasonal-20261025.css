@@ -1,0 +1,285 @@
+/* A capa estacional só se activa dentro das datas configuradas. */
+:root[data-season=halloween]{--terracotta:#c56535;--terracotta-dark:#a34c26;--sage-dark:#756080;--cream:#fcf5e9;--cream-2:#f2e6d8}
+:root[data-season=christmas]{--terracotta:#ad4b40;--terracotta-dark:#893d34;--sage-dark:#3d7459;--cream:#fcf8ee;--cream-2:#f0ebdc}
+[data-season=halloween] .hero{background:radial-gradient(ellipse at 85% 25%,#584463 0,transparent 48%),#302939;border-bottom-color:#605062}
+[data-season=christmas] .hero{background:radial-gradient(ellipse at 85% 25%,#365e4e 0,transparent 48%),#193f35;border-bottom-color:#4e725c}
+html:not([data-season=normal]) .hero{position:relative;padding-bottom:6rem}
+html:not([data-season=normal]) .hero-title{color:#fff6e6}
+html:not([data-season=normal]) .hero-lead{color:#e7dfd5}
+html:not([data-season=normal]) .hero .hl{color:#f4b96a}
+html:not([data-season=normal]) .hero-eyebrow{color:#e9c18b}
+html:not([data-season=normal]) .hero .btn-ghost{border-color:#ad9d87;color:#fff3de}
+html:not([data-season=normal]) .hero-facts{border-color:#ffffff26}
+html:not([data-season=normal]) .hero-facts strong{color:#f0c98e}
+html:not([data-season=normal]) .hero-facts li,html:not([data-season=normal]) .hero-brand-art p{color:#e0d7c9}
+html:not([data-season=normal]) .hero-brand-art{position:relative;z-index:2}
+html:not([data-season=normal]) .hero-brand-art img{mix-blend-mode:normal}
+html:not([data-season=normal]) .play-dot,html:not([data-season=normal]) .play-kite{display:none}
+[data-season=halloween] .site-header{border-bottom:2px solid #d79755}
+[data-season=christmas] .site-header{border-bottom:2px solid #b98d56}
+.site-header .brand{position:relative}.season-brand-hat{position:absolute;width:32px;height:32px;left:2px;top:-17px;transform:rotate(-14deg);pointer-events:none}
+.season-scene,.season-particles{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.season-moon{position:absolute;width:115px;height:115px;border-radius:50%;right:7%;top:32px;background:#f4dca0;box-shadow:0 0 70px #e5bb6b20;opacity:.16}
+.season-bat{position:absolute;color:#201a2a;width:61px;animation:season-flight 11s ease-in-out infinite}
+.season-bat svg{display:block;width:100%}.bat-one{top:18%;right:5%;--turn:10deg}.bat-two{top:8%;right:38%;width:33px;animation-delay:-6s;--turn:-8deg}
+.season-ghost{position:absolute;right:3%;bottom:35px;width:64px;animation:season-hover 6s ease-in-out infinite;opacity:.8}
+.season-garden{position:absolute;bottom:-5px;left:4%;display:flex;align-items:end;gap:4px}.season-garden span{width:75px;display:block;transform:rotate(-7deg)}.season-garden span:nth-child(2){width:48px;transform:rotate(6deg)}.season-garden span:nth-child(3){width:32px;transform:rotate(-5deg)}
+.season-particles i{position:absolute;width:var(--size);height:var(--size);left:calc(var(--x)*1%);top:-10px;border-radius:50%;background:#fff5dc;opacity:0;animation:season-snow var(--d) var(--delay) linear infinite}
+[data-season=halloween] .season-particles i{background:#f3b960;box-shadow:0 0 7px #efb65f;top:80%;animation-name:season-firefly}
+.season-lights{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-around;border-top:1px solid #bdab7a88}
+.season-lights i{width:6px;height:12px;background:#efcc84;position:relative;border-radius:50%;margin-top:9px;box-shadow:0 0 12px #f5cd7d88;animation:season-light 4s ease-in-out infinite;animation-delay:calc(var(--n)*-.3s)}
+.season-lights i:before{content:'';position:absolute;bottom:100%;left:2px;height:9px;width:1px;background:#aeab86}.season-lights i:nth-child(3n){background:#c47a67}
+.season-trees{position:absolute;left:3%;bottom:-10px;display:flex;align-items:end;gap:5px}.season-trees svg{width:65px;height:85px}.season-trees svg:nth-child(2){width:90px;height:115px}.season-trees svg:nth-child(3){width:40px;height:60px}
+.season-motion{position:fixed;bottom:15px;left:15px;z-index:50;border:1px solid #d9cdb9;background:#fffaf1eb;color:#4d4752;border-radius:30px;padding:8px 13px;min-height:38px;font:500 11px system-ui;cursor:pointer;backdrop-filter:blur(8px)}
+.season-motion[hidden]{display:none}.season-paused .season-scene *,.season-paused .season-particles *{animation-play-state:paused!important}.season-paused .season-particles{display:none}
+.season-preview{display:flex;gap:12px;align-items:center;justify-content:center;padding:10px 16px;background:#eee7d9;color:#443d4a;font:12px system-ui;border-bottom:1px solid #d3c8b7}.season-preview select{font:inherit;min-height:36px;border:1px solid #b8ab96;border-radius:6px;padding:6px;background:#fffcf6;color:#443d4a}.preview-title{font-size:9px;letter-spacing:1.5px;font-weight:700}.season-preview label{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+@keyframes season-flight{0%,100%{transform:translate(0,0) rotate(var(--turn))}50%{transform:translate(-32px,18px) rotate(-8deg)}}
+@keyframes season-hover{50%{transform:translateY(-13px) rotate(5deg)}}
+@keyframes season-snow{5%{opacity:.65}90%{opacity:.5}to{transform:translate(30px,700px);opacity:0}}
+@keyframes season-firefly{10%,80%{opacity:.5}to{transform:translate(18px,-170px);opacity:0}}
+@keyframes season-light{50%{opacity:.45}}
+@media(max-width:760px){html:not([data-season=normal]) .hero{padding-bottom:5rem;padding-top:3rem}.season-moon{width:65px;height:65px;top:18px;right:5%}.season-bat{width:40px}.bat-one{top:40%;right:4%}.bat-two{top:9px;right:35%;width:27px}.season-garden{left:4%}.season-garden span{width:55px}.season-garden span:nth-child(2){width:38px}.season-garden span:nth-child(3){width:25px}.season-ghost{width:46px;right:4%;bottom:15px}.season-preview{gap:8px;flex-wrap:wrap;padding:7px 12px}.preview-title{font-size:8px}#preview-season-label{font-size:10px}.season-motion{left:8px;bottom:8px;font-size:10px;min-height:36px;padding:6px 10px}.season-brand-hat{width:27px;height:27px;top:-13px}.season-trees svg{width:40px;height:60px}.season-trees svg:nth-child(2){width:60px;height:80px}.season-trees svg:nth-child(3){width:30px;height:45px}}
+@media(prefers-reduced-motion:reduce){.season-scene *,.season-particles *{animation:none!important}.season-particles{display:none}}
+/* Retirar as bases claras da ilustración habitual nas versións nocturnas. */
+html:not([data-season=normal]) .hero::before,html:not([data-season=normal]) .hero::after,html:not([data-season=normal]) .hero-brand-art::before{display:none}
+html:not([data-season=normal]) .hero-brand-art{transform:none;padding:0}
+html:not([data-season=normal]) .hero-brand-art img{border-radius:0}
+html:not([data-season=normal]) .hero-brand-art p{background:transparent;transform:none}
+html:not([data-season=normal]) .hero-eyebrow{background:transparent;border:0;box-shadow:none;padding:0;transform:none}
+html:not([data-season=normal]) .hero-facts{background:#ffffff08;box-shadow:none;border:1px solid #ffffff26;transform:none;border-radius:18px;padding:1rem}
+html:not([data-season=normal]) .hero .btn-ghost{background:transparent;box-shadow:none;color:#fff3de}
+[data-season=halloween] #actividades{background:#eee6f1}[data-season=halloween] #reservas{background:#f4e7da}[data-season=halloween] #bonos{background:#f0eaf1}[data-season=halloween] .section-head .eyebrow::before{background:#c97b42}[data-season=halloween] .section-head .eyebrow::after{background:#887099}
+[data-season=christmas] #actividades{background:#e5eee4}[data-season=christmas] #reservas{background:#f3e8df}[data-season=christmas] .section-head .eyebrow::before{background:#b85b4b}[data-season=christmas] .section-head .eyebrow::after{background:#698767}
+/* HALLOWEEN · Un conto de outono por toda a casa. */
+:root[data-season=halloween]{--ink:#36293f;--ink-soft:#574c60;--paper:#fffaf1;--terracotta:#a64c28;--terracotta-dark:#873b21;--sage-dark:#624573;--wood:#a78b7a}
+[data-season=halloween] body{background:#fff8ed}
+[data-season=halloween] .site-header{background:#2e243b;border-bottom:1px solid #91714e}
+[data-season=halloween] .site-header .brand-wordmark>span,[data-season=halloween] .site-header .brand-wordmark small{color:#fff1d5}
+[data-season=halloween] .main-nav a,[data-season=halloween] .language-switch a{color:#f7e9d7}
+[data-season=halloween] .language-switch a[aria-current=page]{color:#ffcf89}
+[data-season=halloween] .nav-toggle span{background:#fff1d5}
+[data-season=halloween] .hero{background:radial-gradient(ellipse at 82% 20%,#655072 0,#3b2c4c 45%,#2e243b 85%);padding-top:4.5rem;padding-bottom:9rem}
+[data-season=halloween] .hero-inner{position:relative;z-index:4}
+[data-season=halloween] .hero-title{color:#fff8eb;text-wrap:balance}
+[data-season=halloween] .hero-title .hl{color:#ffca81}
+[data-season=halloween] .hero-lead{color:#f0e7ef}
+[data-season=halloween] .hero .hero-eyebrow{color:#ffcf8d;letter-spacing:.16em}
+[data-season=halloween] .hero-facts{background:#251c33;border:1px solid #816a8d}
+[data-season=halloween] .hero-facts li{color:#f3e9eb;font-size:.8rem}
+[data-season=halloween] .hero-facts strong{color:#ffd28f}
+[data-season=halloween] .hero-brand-art img{filter:brightness(1.22) saturate(.87) drop-shadow(0 10px 22px #160b2730)}
+[data-season=halloween] .hero-brand-art p{color:#fff0da;font-size:.94rem;letter-spacing:.06em}
+[data-season=halloween] .btn-primary,[data-season=halloween] .main-nav .nav-cta{color:#fff8ef;background:#80482f;border:1px solid #ba8255;box-shadow:0 3px 0 #4e2a1d}
+[data-season=halloween] .hero-actions .btn-primary{background:#f3b569;color:#37213c;border:1px solid #ffd69e;box-shadow:0 4px 0 #a76738}
+[data-season=halloween] .hero-actions .btn-primary:hover{background:#ffca83}
+[data-season=halloween] .hero .btn-ghost{color:#fff6e8;background:#42314f;border:1px solid #bda2bf}
+[data-season=halloween] .btn-primary:hover{background:#683724}
+[data-season=halloween] .activity-card .btn{background:#543763;color:#fff8ed;border-color:#543763}
+[data-season=halloween] .activity-card .btn:hover{background:#3a2648}
+[data-season=halloween] main>.section{position:relative;isolation:isolate;border-top:1px solid #dac8d5}
+[data-season=halloween] main>.section>.container{position:relative;z-index:2}
+[data-season=halloween] #metodo{background:#fff8eb}
+[data-season=halloween] #actividades{background:#ebe2f0}
+[data-season=halloween] #galeria{background:#fff2df}
+[data-season=halloween] #tarifas{background:#eee5f1}
+[data-season=halloween] #bonos{background:#fff1df}
+[data-season=halloween] #reservas{background:#e9dfec}
+[data-season=halloween] #faq{background:#fff5e7}
+[data-season=halloween] #contacto{background:#ece3ef}
+[data-season=halloween] .section-head .eyebrow{color:#70427d}
+[data-season=halloween] .section-head h2{color:#3d2b49}
+[data-season=halloween] .section-sub{color:#574c60}
+[data-season=halloween] .pill-card:nth-child(n){background:#fffaf2;border:1px solid #deccbc;box-shadow:0 5px 0 #eadac8}
+[data-season=halloween] .pill-card:nth-child(2){background:#f2e6f2;border-color:#d8bfdc;box-shadow:0 5px 0 #dec9e2}
+[data-season=halloween] .pill-card:nth-child(3){background:#ffe5bb;border-color:#e2c38d;box-shadow:0 5px 0 #ead09e}
+[data-season=halloween] .pill-icon{background:#fff9ed}
+[data-season=halloween] .method-story{background:#fffaf3;border-color:#ba9dbd}
+[data-season=halloween] .method-story-text h3{color:#684177}
+[data-season=halloween] .activity-card,[data-season=halloween] .price-card,[data-season=halloween] .voucher-card{background:#fffbf5;border:1px solid #d8bfd8;box-shadow:0 5px 0 #d7c7df}
+[data-season=halloween] .activity-emoji{background:#decde6}
+[data-season=halloween] .activity-card:nth-child(2n) .activity-emoji{background:#f4d5b1}
+[data-season=halloween] .activity-card:nth-child(3n) .activity-emoji{background:#eadfae}
+[data-season=halloween] .activity-price,[data-season=halloween] .price-amount{color:#7d3f23}
+[data-season=halloween] .price-card.featured{border:2px solid #82608f}
+[data-season=halloween] .booking-shell,[data-season=halloween] .contact-form{background:#fffaf3;border:1px solid #c7adc9}
+[data-season=halloween] input,[data-season=halloween] textarea,[data-season=halloween] select{color:#35273e;background:#fffdf8}
+[data-season=halloween] input::placeholder,[data-season=halloween] textarea::placeholder{color:#73647a;opacity:1}
+[data-season=halloween] .slot.is-selected{background:#694779;border-color:#694779;color:white}
+[data-season=halloween] .site-footer{background:#30233d;border-top:1px solid #8d6b54;padding-top:3rem}
+[data-season=halloween] .site-footer::before{background:linear-gradient(90deg,#cc8a49,#93719e,#cc8a49);height:2px}
+[data-season=halloween] .site-footer p,[data-season=halloween] .site-footer nav a{color:#ece0ed}
+[data-season=halloween] .site-footer a,[data-season=halloween] .site-footer h4{color:#ffd296}
+[data-season=halloween] .footer-bottom{border-color:#745d7e}
+[data-season=halloween] .brand-footer-logo img{mix-blend-mode:normal;filter:brightness(1.2);width:240px}
+[data-season=halloween] .season-moon.illustrated-moon{width:280px;height:263px;top:0;right:1%;background:none;box-shadow:none;opacity:1;border-radius:0}
+.illustrated-moon svg{width:100%;height:100%}.moon-cloud{animation:moon-cloud-drift 14s ease-in-out infinite}.cloud-front{animation-delay:-7s}
+[data-season=halloween] .season-bat{color:#20162c;filter:drop-shadow(0 1px 1px #d6b5d560);width:76px;z-index:2}
+[data-season=halloween] .bat-one{top:9%;right:13%;animation:bat-travel 13s ease-in-out infinite}
+[data-season=halloween] .bat-two{width:45px;top:32%;right:3%;animation:bat-travel 17s -6s ease-in-out infinite reverse}
+.bat-three{width:35px!important;top:2%;right:43%;animation:bat-travel 19s -8s ease-in-out infinite!important}
+[data-season=halloween] .season-bat svg{transform-origin:center;animation:bat-wing .7s ease-in-out infinite alternate}
+[data-season=halloween] .season-garden{left:6%;bottom:0;gap:6px;filter:drop-shadow(0 0 22px #efab4344)}
+[data-season=halloween] .season-garden span{width:118px;animation:pumpkin-warmth 5s ease-in-out infinite}
+[data-season=halloween] .season-garden span:nth-child(2){width:78px;animation-delay:-2s}
+[data-season=halloween] .season-garden span:nth-child(3){width:50px;animation-delay:-4s}
+[data-season=halloween] .season-ghost{width:83px;bottom:46px;right:9%;opacity:.9}
+.season-fog{position:absolute;left:-20%;width:140%;height:95px;bottom:-5px;background:radial-gradient(ellipse,#c0a8cf30,transparent 68%);filter:blur(17px);animation:mist-drift 18s ease-in-out infinite;z-index:0}.fog-two{bottom:40px;opacity:.4;animation-delay:-9s;animation-direction:reverse}
+.section-season-art{position:absolute;right:3%;top:0;width:65px;height:90px;z-index:1;pointer-events:none;opacity:.8;animation:season-hover 7s ease-in-out infinite;transform-origin:top center}
+.section-season-art svg{display:block;width:100%;height:100%}.section-art-0{animation:spider-sway 6s ease-in-out infinite}.section-art-1{top:auto;bottom:24px;width:54px;opacity:.45}.section-art-2{top:auto;bottom:0;width:70px;height:70px;opacity:.6}
+.footer-pumpkins{position:absolute;right:7%;top:-46px;display:flex;align-items:end;pointer-events:none;gap:3px}.footer-pumpkins svg{width:65px;height:65px;filter:drop-shadow(0 0 9px #eeb55b44)}.footer-pumpkins svg:nth-child(2){width:43px;height:43px}.footer-pumpkins svg:nth-child(3){width:42px;height:58px;animation:season-hover 6s ease-in-out infinite}
+[data-season=halloween] .mobile-contact a{border:2px solid #e4be82;box-shadow:0 0 0 3px #35243e22}
+.season-paused .section-season-art,.season-paused .footer-pumpkins *,.season-paused .season-scene *{animation-play-state:paused!important}
+@keyframes moon-cloud-drift{50%{transform:translateX(16px)}}
+@keyframes bat-travel{0%,100%{transform:translate(0,0) rotate(-5deg)}35%{transform:translate(-70px,25px) rotate(8deg)}70%{transform:translate(20px,45px) rotate(-7deg)}}
+@keyframes bat-wing{to{transform:scaleY(.5)}}
+@keyframes mist-drift{50%{transform:translateX(10%) scaleY(1.5)}}
+@keyframes pumpkin-warmth{50%{filter:brightness(1.12)}}
+@keyframes spider-sway{50%{transform:rotate(8deg)}}
+@media(max-width:760px){
+ [data-season=halloween] .main-nav{background:#30243d;border-color:#725b80}
+ [data-season=halloween] .hero{padding-top:5.5rem;padding-bottom:8rem;gap:2.2rem}
+ [data-season=halloween] .hero-title{font-size:2.6rem;line-height:1.12}
+ [data-season=halloween] .hero-lead{font-size:.96rem}
+ [data-season=halloween] .hero-facts{padding:1rem .65rem;gap:.4rem}
+ [data-season=halloween] .hero-facts li{font-size:.68rem}
+ [data-season=halloween] .hero-brand-art{width:min(100%,340px);max-width:340px}
+ [data-season=halloween] .hero-brand-art p{font-size:.8rem;letter-spacing:.02em}
+ [data-season=halloween] .season-moon.illustrated-moon{width:145px;height:136px;right:-8px;top:-14px}
+ [data-season=halloween] .bat-one{width:48px;top:35px;right:31%}
+ [data-season=halloween] .bat-two{width:30px;top:72%;right:4%}
+ [data-season=halloween] .bat-three{width:25px!important;top:67%;right:78%}
+ [data-season=halloween] .season-garden{left:5%}
+ [data-season=halloween] .season-garden span{width:84px}
+ [data-season=halloween] .season-garden span:nth-child(2){width:56px}
+ [data-season=halloween] .season-garden span:nth-child(3){width:36px}
+ [data-season=halloween] .season-ghost{width:57px;bottom:28px;right:9%}
+ .section-season-art{width:40px;height:60px;right:2%;opacity:.55}.section-art-1{width:32px;bottom:8px;opacity:.3}.section-art-2{width:45px;height:45px}
+ [data-season=halloween] .section-head{padding-top:12px}
+ [data-season=halloween] .site-footer{padding-bottom:70px}
+ .footer-pumpkins{right:8%;top:-40px}.footer-pumpkins svg{width:55px;height:55px}
+}
+@media(prefers-reduced-motion:reduce){.section-season-art,.footer-pumpkins *{animation:none!important}}
+html[data-season=halloween] .hero{background-color:#30243d}
+html[data-season=halloween] .hero-lead{color:#f1e7ed}
+html[data-season=halloween] .hero-facts{background:#281e34;border-color:#816a8d}
+html[data-season=halloween] .hero-facts li{color:#f2e9ef}
+html[data-season=halloween] .hero-facts strong{color:#ffd28f}
+html[data-season=halloween] .hero .btn-ghost{background:#43314f;color:#fff6e8;border-color:#bda2bf}
+html[data-season=halloween] .hero-brand-art p{color:#fff0da}
+[data-season=halloween] .site-header .brand{color:#fff1d5}
+[data-season=halloween] main>.section .btn-ghost{color:#53375f;border-color:#92729d}
+[data-season=halloween] main>.section .activity-card .btn{background:#543763;color:#fff8ed;border-color:#543763}
+[data-season=halloween] main>.section .activity-card .btn:hover{background:#3a2648;color:#fff8ed}
+[data-season=halloween] #galeria,[data-season=halloween] #faq{background:#3c2b4a}
+[data-season=halloween] #galeria .section-head h2,[data-season=halloween] #faq .section-head h2{color:#fff4df}
+[data-season=halloween] #galeria .section-head .eyebrow,[data-season=halloween] #faq .section-head .eyebrow{color:#ffd08d}
+[data-season=halloween] #galeria .section-sub,[data-season=halloween] #faq .section-sub{color:#efe1ee}
+[data-season=halloween] .gallery-item{border-color:#fff2df;box-shadow:0 7px 0 #241a30}
+[data-season=halloween] .accordion details{background:#fff8ed;border:1px solid #c9aacc}
+[data-season=halloween] .section-art-1{top:25px;bottom:auto;opacity:.75;width:63px;height:75px}
+[data-season=halloween] .section-art-2{top:15px;bottom:auto;opacity:.8;width:75px;height:75px}
+[data-season=halloween] .section-art-0{height:105px;width:75px}
+.halloween-ambient{position:fixed;inset:80px 0 0;pointer-events:none;z-index:5;overflow:hidden}
+.halloween-ambient i{position:absolute;left:var(--edge);top:-50px;width:9px;height:14px;border-radius:0 90% 0 90%;background:#d9a15c;opacity:0;animation:halloween-leaf var(--duration) var(--delay) linear infinite}
+.halloween-ambient i:nth-child(2n){background:#a981b3;width:7px;height:12px}
+.season-paused .halloween-ambient{display:none}
+@keyframes halloween-leaf{8%{opacity:.55}92%{opacity:.4}to{transform:translate(14px,100vh) rotate(300deg);opacity:0}}
+@media(max-width:760px){.halloween-ambient{display:none}[data-season=halloween] .section-art-1{top:5px;width:34px;height:45px;opacity:.65}[data-season=halloween] .section-art-2{top:0;width:45px;height:45px;opacity:.65}[data-season=halloween] .section-art-0{width:43px;height:60px}}
+@media(prefers-reduced-motion:reduce){.halloween-ambient{display:none}}
+/* NADAL · Verde abeto, papel crema, cintas vermellas e luz dourada. */
+:root[data-season=christmas]{--ink:#293c32;--ink-soft:#4e6055;--paper:#fffcf5;--terracotta:#9b433a;--terracotta-dark:#7b332c;--sage-dark:#39654d;--wood:#a68a5c}
+[data-season=christmas] body{background:#fffaf0}
+[data-season=christmas] .site-header{background:#193e32;border-bottom:1px solid #b89a61}
+[data-season=christmas] .site-header .brand,[data-season=christmas] .brand-wordmark>span,[data-season=christmas] .brand-wordmark small{color:#fff2da}
+[data-season=christmas] .main-nav a,[data-season=christmas] .language-switch a{color:#fff3e0}
+[data-season=christmas] .language-switch a[aria-current=page]{color:#f6d191}
+[data-season=christmas] .nav-toggle span{background:#fff3e0}
+[data-season=christmas] .btn-primary,[data-season=christmas] .main-nav .nav-cta{background:#9b433a;color:#fff9ec;border:1px solid #bd7964;box-shadow:0 3px 0 #71362f}
+[data-season=christmas] .btn-primary:hover{background:#7b332c}
+[data-season=christmas] main>.section{position:relative;isolation:isolate;border-top:1px solid #d9d9c5}
+[data-season=christmas] main>.section>.container{position:relative;z-index:2}
+[data-season=christmas] #metodo{background:#fff9ed}
+[data-season=christmas] #actividades{background:#e9eee2}
+[data-season=christmas] #galeria{background:#234b3a}
+[data-season=christmas] #tarifas{background:#f8ecd5}
+[data-season=christmas] #bonos{background:#edf0e4}
+[data-season=christmas] #reservas{background:#f3e4db}
+[data-season=christmas] #faq{background:#234b3a}
+[data-season=christmas] #contacto{background:#e6ede3}
+[data-season=christmas] .section-head .eyebrow{color:#944437}
+[data-season=christmas] .section-head .eyebrow::before{background:#9b493e}
+[data-season=christmas] .section-head .eyebrow::after{background:#bf9b53}
+[data-season=christmas] .section-head h2{color:#254635}
+[data-season=christmas] .section-sub{color:#4e6055}
+[data-season=christmas] #galeria .section-head h2,[data-season=christmas] #faq .section-head h2{color:#fff5df}
+[data-season=christmas] #galeria .section-head .eyebrow,[data-season=christmas] #faq .section-head .eyebrow{color:#f4ce8a}
+[data-season=christmas] #galeria .section-sub,[data-season=christmas] #faq .section-sub{color:#e9eedf}
+[data-season=christmas] .pill-card:nth-child(n){background:#edf0e1;border:1px solid #cdd5ba;box-shadow:0 5px 0 #d7dec5}
+[data-season=christmas] .pill-card:nth-child(2){background:#f6e4d9;border-color:#e0c5b9;box-shadow:0 5px 0 #e8cdc0}
+[data-season=christmas] .pill-card:nth-child(3){background:#faedca;border-color:#dfcc98;box-shadow:0 5px 0 #eadab1}
+[data-season=christmas] .pill-icon{background:#fffbf0}
+[data-season=christmas] .method-story{background:#fffdf5;border-color:#a8b992}
+[data-season=christmas] .method-story-text h3{color:#366148}
+[data-season=christmas] .activity-card,[data-season=christmas] .price-card,[data-season=christmas] .voucher-card{background:#fffdf5;border:1px solid #d4c9b2;box-shadow:0 5px 0 #d3d9bf}
+[data-season=christmas] .activity-emoji{background:#dce5cc}
+[data-season=christmas] .activity-card:nth-child(2n) .activity-emoji{background:#efd3c6}
+[data-season=christmas] .activity-card:nth-child(3n) .activity-emoji{background:#f1dfad}
+[data-season=christmas] .activity-card:nth-child(4n) .activity-emoji{background:#cbded2}
+[data-season=christmas] .activity-price,[data-season=christmas] .price-amount{color:#345d44}
+[data-season=christmas] main>.section .activity-card .btn{background:#315c44;color:#fff9eb;border-color:#315c44}
+[data-season=christmas] main>.section .activity-card .btn:hover{background:#234b35;color:#fff9eb}
+[data-season=christmas] main>.section .btn-ghost{color:#315c44;border-color:#7e9a7a}
+[data-season=christmas] .price-card.featured{border:2px solid #9b493e}
+[data-season=christmas] .gallery-item{border-color:#fff4df;box-shadow:0 7px 0 #183b2a}
+[data-season=christmas] .accordion details{background:#fff9ec;border:1px solid #bec9af}
+[data-season=christmas] .booking-shell,[data-season=christmas] .contact-form{background:#fffaf1;border:1px solid #cebaa2}
+[data-season=christmas] input,[data-season=christmas] textarea,[data-season=christmas] select{color:#293c32;background:#fffdf7}
+[data-season=christmas] input::placeholder,[data-season=christmas] textarea::placeholder{color:#657264;opacity:1}
+[data-season=christmas] .slot.is-selected{background:#315c44;border-color:#315c44;color:#fffdf5}
+[data-season=christmas] .site-footer{background:#193e32;border-top:1px solid #bb9c61;padding-top:3rem}
+[data-season=christmas] .site-footer::before{background:linear-gradient(90deg,#a85346,#dec48b,#527353,#dec48b,#a85346);height:3px}
+[data-season=christmas] .site-footer p,[data-season=christmas] .site-footer nav a{color:#e8eddf}
+[data-season=christmas] .site-footer a,[data-season=christmas] .site-footer h4{color:#f4d293}
+[data-season=christmas] .footer-bottom{border-color:#61785c}
+[data-season=christmas] .brand-footer-logo img{mix-blend-mode:normal;filter:brightness(1.12);width:240px}
+[data-season=christmas] .mobile-contact a{border:2px solid #dec48b;box-shadow:0 0 0 3px #193e3222}
+html[data-season=christmas] .hero{background-color:#193f35}
+html[data-season=christmas] .hero .btn-ghost{background:#254a3a;color:#fff5df;border-color:#b6b18a}
+html[data-season=christmas] .hero-facts{background:#16372c;border-color:#789074}
+html[data-season=christmas] .hero-facts li{color:#e8eddf}
+html[data-season=christmas] .hero-facts strong{color:#f4d293}
+html[data-season=christmas] .hero-brand-art p{color:#e8eddf}
+.christmas-section-art{position:absolute;right:3%;top:0;width:73px;height:92px;z-index:1;pointer-events:none;transform-origin:top center;animation:christmas-sway 8s ease-in-out infinite}
+.christmas-section-art svg{display:block;width:100%;height:100%}.christmas-art-0{top:18px;width:80px;height:80px;animation:christmas-sway 10s ease-in-out infinite}.christmas-art-2{top:22px;width:68px;height:68px;animation:season-hover 9s ease-in-out infinite}
+.footer-christmas{position:absolute;right:7%;top:-74px;display:flex;align-items:end;gap:4px;pointer-events:none}.footer-christmas svg{width:76px;height:90px}.footer-christmas svg:nth-child(2){width:55px;height:64px}.footer-christmas svg:last-child{width:52px;height:70px}
+.christmas-ambient{position:fixed;inset:85px 0 0;z-index:5;pointer-events:none;overflow:hidden}
+.christmas-ambient i{position:absolute;left:var(--edge);top:-15px;width:var(--flake);height:var(--flake);border-radius:50%;background:#9eafac;opacity:0;animation:christmas-flake var(--duration) var(--delay) linear infinite}
+.season-paused .christmas-ambient{display:none}.season-paused .christmas-section-art,.season-paused .footer-christmas *{animation-play-state:paused!important}
+@keyframes christmas-sway{50%{transform:rotate(7deg)}}
+@keyframes christmas-flake{8%{opacity:.55}90%{opacity:.45}to{transform:translate(14px,100vh);opacity:0}}
+@media(max-width:760px){[data-season=christmas] .main-nav{background:#193e32;border-color:#6f8263}[data-season=christmas] .section-head{padding-top:12px}.christmas-section-art{width:40px;height:58px;right:2%;top:0}.christmas-art-0{width:45px;height:45px;top:5px}.christmas-art-2{width:40px;height:40px;top:10px}.footer-christmas{top:-58px;right:6%;gap:2px}.footer-christmas svg{width:53px;height:70px}.footer-christmas svg:nth-child(2){width:40px;height:45px}.footer-christmas svg:last-child{width:36px;height:55px}[data-season=christmas] .site-footer{padding-bottom:70px}.christmas-ambient i:nth-child(n+7){display:none}}
+@media(prefers-reduced-motion:reduce){.christmas-section-art,.footer-christmas *{animation:none!important}.christmas-ambient{display:none}}
+/* Símbolo corporativo transparente; detalle estacional integrado no propio SVG. */
+html:not([data-season=normal]) .site-header .brand-symbol{width:51px;height:51px;object-fit:contain;border-radius:0;flex-shrink:0}
+html:not([data-season=normal]) .site-header .brand{gap:8px}
+.witch-flight{position:absolute;left:100%;top:5px;width:190px;height:105px;animation:witch-crossing 26s -7s linear infinite;will-change:transform;filter:drop-shadow(0 4px 4px #1e102b30)}
+.witch-flight svg{width:100%;height:100%;animation:witch-bob 3s ease-in-out infinite}
+.season-werewolf{position:absolute;width:116px;height:145px;bottom:1px;right:24%;animation:werewolf-breath 5s ease-in-out infinite;transform-origin:bottom center}
+.season-werewolf svg{width:100%;height:100%}
+[data-season=halloween] .hero{padding-top:7rem}
+.season-kings{position:absolute;right:6%;bottom:6px;width:212px;height:115px;filter:drop-shadow(0 4px 3px #0e281f20)}
+.season-kings svg{width:100%;height:100%}.season-kings:before{content:'';position:absolute;top:-13px;left:50%;height:5px;width:5px;background:#f1d18a;border-radius:50%;box-shadow:-18px -8px 0 -1px #f1d18a,-35px -13px 0 -1px #f1d18a,-53px -15px 0 -1px #f1d18a;animation:season-light 4s ease-in-out infinite}
+[data-season=christmas] .hero{padding-bottom:9rem}
+.christmas-section-art.kings-section-art{width:120px;height:70px;top:18px;animation:season-hover 9s ease-in-out infinite}
+@keyframes witch-crossing{0%{opacity:0;transform:translate(20px,0)}3%{opacity:1}68%{opacity:1;transform:translate(calc(-100vw - 230px),-8px)}69%,100%{opacity:0;transform:translate(calc(-100vw - 230px),-8px)}}
+@keyframes witch-bob{50%{transform:translateY(5px) rotate(2deg)}}
+@keyframes werewolf-breath{50%{transform:scaleY(1.025) rotate(1deg)}}
+.season-paused .witch-flight,.season-paused .witch-flight *,.season-paused .season-werewolf,.season-paused .season-kings:before{animation-play-state:paused!important}
+@media(max-width:760px){html:not([data-season=normal]) .site-header .brand-symbol{width:42px;height:42px}html:not([data-season=normal]) .site-header .brand{gap:6px}[data-season=halloween] .hero{padding-top:7rem;padding-bottom:9rem}.witch-flight{width:126px;height:72px;top:12px;animation-duration:23s}.season-werewolf{width:86px;height:112px;right:23%;bottom:0}.season-kings{width:155px;height:90px;right:4%;bottom:4px}[data-season=christmas] .hero{padding-bottom:8rem}.christmas-section-art.kings-section-art{width:65px;height:40px;top:2px;right:2%}}
+@media(max-width:360px){html:not([data-season=normal]) .site-header .brand-symbol{width:34px;height:38px}html:not([data-season=normal]) .site-header .brand{gap:4px}}
+@media(prefers-reduced-motion:reduce){.witch-flight{animation:none;left:auto;right:27%;transform:none}.witch-flight svg,.season-werewolf,.season-kings:before{animation:none!important}}
+/* A bruxa avanza na dirección da vasoira. */
+.witch-flight{left:-195px}
+@keyframes witch-crossing{0%{opacity:0;transform:translate(-20px,0)}3%{opacity:1}68%{opacity:1;transform:translate(calc(100vw + 230px),-8px)}69%,100%{opacity:0;transform:translate(calc(100vw + 230px),-8px)}}
+html[data-season=halloween] .hero{padding-top:7rem}
+@media(max-width:760px){html[data-season=halloween] .hero{padding-top:7.25rem;padding-bottom:9rem}html[data-season=christmas] .hero{padding-bottom:8rem}}

@@ -1,0 +1,32 @@
+/* Composición do campamento: contido claro e escena propia. */
+.wrap{max-width:1320px;padding-left:48px;padding-right:48px}
+.nav-inner{height:84px;min-height:84px}.nav-links{font-size:14px;gap:26px}
+.hero{background:#fff4df;color:#244936}
+.hero:before{display:none}.hero:after{display:none}
+.hero-grid{grid-template-columns:1fr 1fr;gap:64px;min-height:0;padding-top:64px;padding-bottom:64px;align-items:center}
+.hero-copy{max-width:none;padding:0;align-self:center}
+.hero .eyebrow{color:#9b3b32;font-size:11px;margin-bottom:20px}
+.hero h1{font-size:clamp(44px,4vw,62px);color:#244936;line-height:1.08;letter-spacing:-1.5px}
+.hero h1 em{color:#a23d34}
+.hero-copy>p{color:#4d594b;text-shadow:none;max-width:510px;font-size:16px;line-height:1.65;margin-top:20px}
+.hero-essentials{background:#fffaf0;border:1px solid #d8be85;border-left:4px solid #a23d34;border-radius:0 16px 16px 0;padding:18px 20px;margin-top:22px;gap:5px;color:#244936;font-size:15px}
+.hero-essentials strong{font-size:18px}.hero-essentials .included{color:#6c6147}
+.hero-actions{margin-top:24px;gap:24px;flex-wrap:wrap}.hero .btn{background:#a23d34;border-color:#a23d34;box-shadow:none;padding:16px 24px;font-size:14px}.hero .text-link{color:#244936;border-color:#24493666;font-size:14px}
+.hero-note{color:#6d715e;margin-top:20px}.hero-message{color:#914238;border-color:#bfa66b;font-size:13px;margin-top:14px}
+.hero .scene{width:100%;height:570px;margin:0;align-self:center;border-radius:160px 160px 24px 24px;background:#244936 url('../images/pueblo-nadal-verde.png') 72% bottom/auto 100% no-repeat;box-shadow:0 15px 40px #24493618;border:8px solid #e6d4ae;overflow:hidden;position:relative}
+.hero .scene:before{display:none}
+.hero .scene:after{content:'';position:absolute;inset:20px 12px auto;height:125px;background:url('../images/papanoel-trineo.png') center/contain no-repeat;transform:rotate(-7deg)}
+body>.santa-passage{display:none}
+.winter-lights{opacity:.65}
+.facts{background:#244936;border:0}.facts-row{padding:24px 0}.fact{border-color:#ffffff30}.fact strong{color:#fff4df;font-size:15px}.fact small{color:#dfba72;font-size:10px}
+.pricing{padding-top:100px;padding-bottom:72px}.section-head .aside{font-size:15px;max-width:340px;color:#64705f}
+.price-grid{gap:16px;border:0;border-radius:0;overflow:visible;grid-template-columns:repeat(4,1fr)}
+.price{border:1px solid #dbc59a!important;border-radius:18px;padding:26px 22px;display:flex;flex-direction:column;box-shadow:0 7px 20px #4c382307}
+.price h3{font-size:25px;line-height:1.2;min-height:60px}.price .dates{font-size:13px}.price .amount{font-size:44px;margin-top:24px}.price-action{margin-top:auto;padding-top:24px;font-size:12px}.price .saving{font-size:12px}.price-foot{font-size:13px}
+.intro,.morning,.faq{padding-top:80px;padding-bottom:64px;gap:70px}.intro p,.morning p{font-size:16px}.room-body{padding:24px}.room p{font-size:14px}.room h3{font-size:26px}.room-link{font-size:11px}
+.days{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.day{padding:26px;border-radius:18px}.day strong{font-size:24px}.calendar .aside{color:#e6dfcd}.calendar-note{font-size:12px}
+.timeline strong{font-size:15px}.timeline span{font-size:13px}.faq summary{font-size:16px}.faq details p{font-size:14px}
+@media(max-width:1000px){.wrap{padding-left:28px;padding-right:28px}.hero-grid{gap:30px}.hero .scene{height:520px}.nav-links{gap:16px;font-size:12px}.price-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.wrap{padding-left:22px;padding-right:22px}.hero-grid{display:flex;gap:32px;padding-top:38px;padding-bottom:32px}.hero h1{font-size:44px}.hero-copy>p{font-size:15px}.hero .scene{width:100%;height:350px;border-radius:100px 100px 20px 20px;background-position:75% bottom;background-size:auto 120%;margin:0;border-width:6px}.hero .scene:after{height:90px;top:10px}.hero-essentials{font-size:14px}.hero-essentials strong{font-size:16px}.hero-actions{gap:18px}.facts-row{grid-template-columns:1fr 1fr;gap:24px}.fact{padding:0;border:0}.fact strong{font-size:13px}.price-grid{grid-template-columns:1fr;gap:16px}.price h3{min-height:0}.price-action{margin-top:10px}.price-foot{flex-direction:column;gap:8px}.intro,.morning,.faq{gap:28px;padding-top:48px;padding-bottom:40px}.section-head .aside{font-size:14px}.room-grid{grid-template-columns:1fr}.pricing{padding-bottom:48px}.hero-message{max-width:100%}}
+
+.hero .hero-copy>p{color:#4d594b!important;text-shadow:none!important}.hero .hero-essentials strong{color:#244936!important}

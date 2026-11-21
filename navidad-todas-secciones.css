@@ -1,0 +1,79 @@
+/* Un pequeno pobo de Nadal: a ilustración forma parte da portada. */
+html[data-season=christmas] .site-header{background:#fff9ee;border-bottom:1px solid #e6d7bb}
+html[data-season=christmas] .site-header .brand,html[data-season=christmas] .brand-wordmark>span,html[data-season=christmas] .brand-wordmark small{color:#416d6b}
+html[data-season=christmas] .main-nav a,html[data-season=christmas] .language-switch a{color:#365958}
+html[data-season=christmas] .language-switch a[aria-current=page]{color:#964937}
+html[data-season=christmas] .main-nav .nav-campamentos{color:#974334!important}
+html[data-season=christmas] .main-nav .nav-cta{color:#fffaf0;background:#a64c3b;border-color:#a64c3b;box-shadow:0 3px 0 #7c382f}
+html[data-season=christmas] .nav-toggle span{background:#365958}
+html[data-season=christmas] .hero{background:#173849 url('images/pueblo-nadal.png') center bottom/auto 100% no-repeat;min-height:810px;padding-top:65px;padding-bottom:95px;align-items:start;gap:50px;isolation:isolate}
+html[data-season=christmas] .hero-inner{position:relative;z-index:3;align-self:center}
+html[data-season=christmas] .hero-title{font-size:clamp(44px,4.1vw,61px);max-width:580px;line-height:1.07;color:#fff8e9;letter-spacing:-1.5px;text-wrap:balance}
+html[data-season=christmas] .hero-title .hl{color:#efbf72}
+html[data-season=christmas] .hero-lead{max-width:510px;color:#e3e9e6;font-size:15px;line-height:1.85}
+html[data-season=christmas] .hero-eyebrow{color:#eccc8f;letter-spacing:.18em;font-size:10px;margin-bottom:24px}
+html[data-season=christmas] .hero .btn-primary{background:#c05a42;border-color:#de8a69;box-shadow:0 4px 0 #7a372f}
+html[data-season=christmas] .hero .btn-primary:hover{background:#a44835}
+html[data-season=christmas] .hero .btn-ghost{color:#fff7e7;border-color:#a9c1bc;background:#17384988;box-shadow:none}
+html[data-season=christmas] .hero-facts{background:#163544b8;border-color:#adc7c333;backdrop-filter:blur(5px);max-width:520px;padding:17px;border-radius:17px}
+html[data-season=christmas] .hero-facts strong{color:#e6c58b}
+html[data-season=christmas] .hero-facts li{color:#e2e7dc}
+html[data-season=christmas] .hero-brand-art{align-self:start;justify-self:center;width:min(100%,410px);margin-top:-30px;position:relative;z-index:2}
+html[data-season=christmas] .hero-brand-art img{width:100%;filter:drop-shadow(0 12px 24px #0c253e55)}
+html[data-season=christmas] .hero-brand-art p{font-size:13px;color:#f5dfad}
+html[data-season=christmas] .hero .season-scene,html[data-season=christmas] .hero .season-particles,html[data-season=christmas] .christmas-ambient,html[data-season=christmas] .christmas-section-art,html[data-season=christmas] .footer-christmas,html[data-season=christmas] .season-motion{display:none!important}
+html[data-season=christmas] .hero:after{content:'';display:block;position:absolute;left:0;right:0;bottom:-1px;height:27px;background:#fff9ed;clip-path:polygon(0 65%,8% 45%,17% 60%,28% 25%,40% 55%,50% 40%,61% 60%,72% 25%,82% 55%,94% 35%,100% 55%,100% 100%,0 100%);z-index:4}
+html[data-season=christmas] #galeria,html[data-season=christmas] #faq{background:#e9eee5}
+html[data-season=christmas] #galeria .section-head h2,html[data-season=christmas] #faq .section-head h2{color:#254635}
+html[data-season=christmas] #galeria .section-head .eyebrow,html[data-season=christmas] #faq .section-head .eyebrow{color:#944437}
+html[data-season=christmas] #galeria .section-sub,html[data-season=christmas] #faq .section-sub{color:#4e6055}
+@media(min-width:1600px){html[data-season=christmas] .hero{background-size:1500px auto;min-height:860px}}
+@media(min-width:761px) and (max-width:1120px){html[data-season=christmas] .hero{gap:18px;background-position:58% bottom}.hero-title{font-size:47px!important}html[data-season=christmas] .hero-brand-art{margin-top:0}}
+@media(max-width:760px){html[data-season=christmas] .main-nav{background:#fff9ee;border-color:#ddcfb8}html[data-season=christmas] .hero{min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:40px 6% 290px;background-size:auto 780px;background-position:72% bottom}html[data-season=christmas] .hero-title{font-size:43px;max-width:100%;line-height:1.08}html[data-season=christmas] .hero-lead{font-size:14px;line-height:1.8}html[data-season=christmas] .hero-inner{align-self:stretch}html[data-season=christmas] .hero-brand-art{width:270px;align-self:center;margin:-10px auto -25px}html[data-season=christmas] .hero-brand-art p{font-size:11px}html[data-season=christmas] .hero-facts{padding:14px 10px;max-width:100%}html[data-season=christmas] .hero-actions{gap:10px}html[data-season=christmas] .hero-eyebrow{font-size:9px;margin-bottom:22px}}
+/* A escena queda á dereita; o texto conserva o seu propio ceo. */
+html[data-season=christmas] .hero{background:#173849}
+html[data-season=christmas] .hero:before{content:'';display:block;position:absolute;inset:0;z-index:0;pointer-events:none;width:auto;height:auto;border:0;border-radius:0;opacity:1;background:url('images/pueblo-nadal.png') calc(50% + 220px) bottom/1500px auto no-repeat;mask-image:linear-gradient(to right,transparent 20%,#000 52%,#000 82%,transparent 98%)}
+html[data-season=christmas] .hero-brand-art{width:min(100%,350px);margin-top:-25px}
+html[data-season=christmas] .hero-lead{text-shadow:0 1px 8px #102a3a}
+@media(min-width:761px) and (max-width:1500px){html[data-season=christmas] .hero:before{background-position:calc(50% + 160px) bottom;background-size:1350px auto;mask-image:linear-gradient(to right,transparent 15%,#000 56%,#000 93%,transparent 100%)}}
+@media(max-width:760px){html[data-season=christmas] .hero:before{background-position:72% bottom;background-size:auto 650px;mask-image:linear-gradient(to bottom,transparent 25%,#000 65%)}html[data-season=christmas] .hero-brand-art{width:270px;margin:0 auto -25px}html[data-season=christmas] .hero{padding-bottom:290px}}
+@media(max-width:760px){html[data-season=christmas] .hero{padding-bottom:410px}html[data-season=christmas] .hero-brand-art{margin:0 auto 0}html[data-season=christmas] .hero-brand-art p{color:#fff0ca;text-shadow:0 2px 8px #173849}}
+/* Efectos de Nadal: neve lixeira e luces cálidas. */
+html[data-season=christmas] .hero .season-particles{display:block!important;z-index:5;pointer-events:none}
+html[data-season=christmas] .hero .season-particles i{background:#fffdf5;box-shadow:0 0 3px #fff8eb55;animation-name:pueblo-snow;animation-duration:calc(var(--d) * 1.7);opacity:0}
+html[data-season=christmas] .hero .season-particles i:nth-child(3n){filter:blur(1px);width:3px;height:3px}
+html[data-season=christmas] .hero .season-scene{display:block!important;z-index:4;pointer-events:none}
+html[data-season=christmas] .hero .season-scene>:not(.season-lights){display:none}
+html[data-season=christmas] .season-lights{border-top:1px solid #b6a78266;left:2%;right:2%;border-radius:0 0 50% 50%;height:13px}
+html[data-season=christmas] .season-lights i{width:5px;height:9px;background:#ffe1a0;box-shadow:0 0 7px #ffdda9,0 0 18px #ffd59077;animation:christmas-lamp 3.8s ease-in-out infinite;animation-delay:calc(var(--n) * -.27s)}
+html[data-season=christmas] .season-lights i:nth-child(3n){background:#f5b68d}
+html[data-season=christmas] .season-motion{display:block!important;background:#fffaf1f5;color:#365958;border-color:#d9c5a2}
+html[data-season=christmas] .season-paused .hero .season-particles{display:none!important}
+html[data-season=christmas] .season-paused .season-lights i{animation-play-state:paused!important}
+@keyframes pueblo-snow{0%{transform:translate3d(0,-20px,0);opacity:0}8%{opacity:.65}88%{opacity:.4}100%{transform:translate3d(45px,1150px,0);opacity:0}}
+@keyframes christmas-lamp{0%,100%{opacity:.9;filter:brightness(1)}50%{opacity:.45;filter:brightness(.75)}}
+@media(max-width:760px){html[data-season=christmas] .hero .season-particles i:nth-child(n+13){display:none}html[data-season=christmas] .season-lights i:nth-child(2n){display:none}@keyframes pueblo-snow{0%{transform:translate3d(0,-20px,0);opacity:0}8%{opacity:.6}88%{opacity:.4}100%{transform:translate3d(18px,1600px,0);opacity:0}}}
+@media(prefers-reduced-motion:reduce){html[data-season=christmas] .hero .season-particles{display:none!important}html[data-season=christmas] .season-lights i{animation:none!important}}
+/* A ambientación acompaña todas as seccións da portada, sen modificar textos. */
+html[data-season=christmas] main>.section{position:relative;overflow:hidden;border-top:1px solid #dddbc9}
+html[data-season=christmas] main>.section>.container{position:relative;z-index:2}
+html[data-season=christmas] #metodo{background:radial-gradient(ellipse at 100% 0,#e1e9db 0,transparent 42%),#fff9ed}
+html[data-season=christmas] #actividades{background:radial-gradient(ellipse at 0 100%,#d5e3d4 0,transparent 45%),#edf2e7}
+html[data-season=christmas] #galeria{background:#173849}
+html[data-season=christmas] #galeria .section-head h2,html[data-season=christmas] #galeria .section-sub{color:#fff6e5}
+html[data-season=christmas] #galeria .section-head .eyebrow{color:#edc78b}
+html[data-season=christmas] #tarifas{background:radial-gradient(ellipse at 100% 0,#f1dfbe 0,transparent 45%),#fff5e2}
+html[data-season=christmas] #bonos{background:radial-gradient(ellipse at 0 0,#d8e4d5 0,transparent 45%),#edf1e5}
+html[data-season=christmas] #reservas{background:radial-gradient(ellipse at 100% 100%,#eed3c8 0,transparent 45%),#fbede2}
+html[data-season=christmas] #faq{background:#f6f0e2}
+html[data-season=christmas] #contacto{background:radial-gradient(ellipse at 100% 0,#d8e6d9 0,transparent 45%),#eaf0e6}
+html[data-season=christmas] .christmas-section-art{display:block!important;width:65px;height:75px;right:max(2%,calc((100vw - 1320px)/2));top:18px;opacity:.85;z-index:1}
+html[data-season=christmas] .christmas-section-art.kings-section-art{width:105px;height:70px}
+html[data-season=christmas] .footer-christmas{display:flex!important}
+html[data-season=christmas] .christmas-ambient{display:block!important;opacity:.6}
+html[data-season=christmas] .season-paused .christmas-ambient{display:none!important}
+html[data-season=christmas] .site-footer{background:#173849}
+html[data-season=christmas] .section-head .eyebrow:before{background:#b14e3c;box-shadow:0 0 0 4px #b14e3c11}
+html[data-season=christmas] .section-head .eyebrow:after{background:#cba25c;box-shadow:0 0 0 4px #cba25c11}
+@media(max-width:760px){html[data-season=christmas] .christmas-section-art{width:38px;height:44px;right:2%;top:6px;opacity:.6}html[data-season=christmas] .christmas-section-art.kings-section-art{width:55px;height:40px}html[data-season=christmas] .section-head{padding-top:22px}}
+@media(prefers-reduced-motion:reduce){html[data-season=christmas] .christmas-ambient{display:none!important}}
