@@ -1,0 +1,29 @@
+/* Unha soa banda para os accesos rápidos, fóra das marxes do texto. */
+@media(max-width:1399px){
+  html{--safe:env(safe-area-inset-bottom,0px);--dock:calc(58px + var(--safe));scroll-padding-bottom:calc(var(--dock) + 10px)}
+  body{padding-bottom:var(--dock)}
+  body .mobile-contact,body .social-dock{
+    position:fixed;inset:auto 0 0;width:100%;max-width:none;height:var(--dock);box-sizing:border-box;
+    display:flex;flex-direction:row;align-items:center;justify-content:flex-end;gap:10px;
+    margin:0;padding:6px max(12px,env(safe-area-inset-right)) calc(6px + var(--safe));
+    border:none;border-top:1px solid #d9c5a2;border-radius:0;background:#fff9ee;z-index:45
+  }
+  body #season-motion,body .footer-tools #snow-toggle{
+    position:fixed;inset:auto auto calc(8px + var(--safe)) max(10px,env(safe-area-inset-left));
+    height:42px;min-height:42px;box-sizing:border-box;font-size:12px;padding:0 10px;z-index:49;box-shadow:none
+  }
+  body .mobile-contact a,body .social-dock a.social-link{width:44px;height:44px;min-width:44px;min-height:44px;box-shadow:none}
+  body:has(.main-nav.is-open) :is(.mobile-contact,#season-motion){visibility:hidden}
+  @media(max-width:360px){body .mobile-contact{gap:6px;padding-right:8px}}
+  @media(max-height:460px){
+    body .mobile-contact,body .social-dock{position:static;justify-content:center}
+    body #season-motion,body .footer-tools #snow-toggle{position:static;margin:8px auto}
+    body{padding-bottom:0}
+  }
+}
+@media(max-height:460px) and (min-width:620px){
+  .nav .nav-links.is-open{max-height:calc(100dvh - 154px);overflow-y:auto}
+}
+@media(min-width:1400px) and (max-width:1540px){
+  body #season-motion,body .footer-tools #snow-toggle{left:6px;padding:0 8px;font-size:11px}
+}

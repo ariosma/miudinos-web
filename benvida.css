@@ -1,0 +1,52 @@
+html:has(#benvida[open]){overflow:hidden}
+#benvida {
+  --ouro:#ebc57d;--marfil:#fff5df;
+  position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;
+  padding:0;border:0;margin:0;color:var(--marfil);overflow:hidden;
+  background:radial-gradient(ellipse at 68% 46%,#3e634b 0%,#244936 48%,#18392d 100%);
+  transition:opacity .42s ease;
+}
+#benvida::backdrop{background:transparent}
+#benvida[open]{display:grid;place-items:center}
+#benvida.saida{opacity:0}
+#benvida .conto{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(36px,7vw,125px);width:92%;margin:auto}
+#benvida .portada{text-align:center;width:min(42vw,540px)}
+#benvida .marca{display:block;width:min(62%,33vh,320px);margin:0 auto 1.8vh}
+#benvida .lugar{color:var(--ouro);font:600 clamp(11px,1vw,15px)/1.4 var(--font-body);letter-spacing:.21em;text-transform:uppercase;margin:0 0 2vh}
+#benvida .titulo{font:500 min(6.7vw,11vh,106px)/.98 var(--font-display);letter-spacing:-.04em;margin:0;text-wrap:balance;color:var(--marfil)}
+#benvida .titulo span{display:block;color:var(--ouro)}
+#benvida .xanela{position:relative;width:min(37vw,56vh,590px);aspect-ratio:4/5;border-radius:49% 49% 12px 12px/39% 39% 12px 12px;box-shadow:0 16px 70px #091c184d}
+#benvida .xanela:before{content:"";position:absolute;inset:-9px;border:1px solid var(--ouro);border-radius:inherit}
+#benvida video{display:block;position:relative;width:100%;height:100%;object-fit:cover;border-radius:inherit;filter:brightness(1.08) saturate(.98);background:#294835}
+#benvida .estrela{position:absolute;color:var(--ouro);font:normal min(6vw,9vh)/1 Georgia;text-shadow:0 0 20px #f3c87877;animation:latexar 2s ease-in-out infinite alternate}
+#benvida .un{top:7%;right:2%}
+#benvida .dous{left:-8%;top:60%;font-size:min(4vw,6vh);animation-delay:-1s}
+#benvida .tres{left:2%;top:55%;font-size:min(2vw,4vh)}
+#benvida .entrar{position:absolute;bottom:max(4vh,env(safe-area-inset-bottom));right:5vw;z-index:3;display:flex;gap:12px;align-items:center;justify-content:center;min-height:44px;background:transparent;color:var(--marfil);padding:10px 24px;font:600 15px var(--font-body);border:1px solid #ebc57daa;border-radius:50px;cursor:pointer}
+#benvida .entrar:is(:hover,:focus-visible){color:#244936;background:var(--marfil)}
+#benvida .tempo{position:absolute;left:0;bottom:0;background:var(--ouro);height:3px;width:100%;transform-origin:left;transform:scaleX(0)}
+#benvida .neve{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#benvida .neve i{position:absolute;background:var(--marfil);border-radius:50%;opacity:.4;animation:folerpa 8s linear infinite}
+#repetir{color:inherit;background:transparent;border:0;text-decoration:underline;text-underline-offset:4px;padding:.5rem 0;cursor:pointer;font:inherit;text-align:left}
+@keyframes latexar{to{transform:scale(.7) rotate(14deg);opacity:.65}}
+@keyframes folerpa{from{transform:translate(0,-12vh)}to{transform:translate(34px,110vh)}}
+@media (max-aspect-ratio: 1/1){
+  #benvida .conto{flex-direction:column;gap:4vh;transform:translateY(-4vh)}
+  #benvida .portada{width:100%}
+  #benvida .marca{width:min(53vw,23vh);margin-bottom:1vh}
+  #benvida .lugar{margin-bottom:1vh}
+  #benvida .titulo{font-size:min(9vw,5.6vh)}
+  #benvida .titulo span{display:inline}
+  #benvida .xanela{width:min(68vw,35vh)}
+  #benvida .estrela{font-size:10vw}
+  #benvida .dous{font-size:7vw}
+  #benvida .tres{font-size:4vw}
+  #benvida .entrar{left:50%;right:auto;transform:translateX(-50%);white-space:nowrap;bottom:max(3vh,env(safe-area-inset-bottom))}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #benvida .conto{transform:translateY(-6vh)}
+ #benvida .xanela{width:51vh}
+ #benvida .entrar{bottom:2vh;min-height:38px;padding:7px 16px}
+}
+@media(prefers-reduced-motion:reduce){#benvida .neve,#benvida .estrela{display:none}#benvida{transition:none}}
+#benvida .entrar:focus-visible{outline:2px solid #ebc57d;outline-offset:4px}

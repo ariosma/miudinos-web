@@ -1,0 +1,7 @@
+
+.nav-campamentos{color:#934336!important;font-weight:700!important}
+.campamentos-nadal{background:#efe6d4;border-bottom:1px solid #d7c7a8;padding:36px 0;color:#234f40}
+.campamentos-inner{display:flex;align-items:center;gap:28px}.campamentos-inner>div{flex:1}.campamentos-mark{font-size:58px;color:#b48a45}.campamentos-inner .eyebrow{font-size:11px;letter-spacing:2px;color:#97483e;margin:0 0 9px}.campamentos-inner h2{font-family:Fredoka,sans-serif;font-weight:500;font-size:clamp(25px,2.4vw,34px);line-height:1.2;margin:0 0 9px}.campamentos-inner p:last-child{font-size:14px;line-height:1.7;margin:0;max-width:660px}.campamentos-inner .btn{flex-shrink:0;gap:12px;background:#98463b;color:#fffaf0}.hero .hero-eyebrow{background:#ffffff0c;border-color:#e7bd7655}
+@media(min-width:1121px){.main-nav{gap:15px}.main-nav a{font-size:.80rem}}
+@media(max-width:760px){.campamentos-inner{flex-direction:column;align-items:flex-start;gap:20px}.campamentos-mark{display:none}.campamentos-nadal{padding:30px 0}.campamentos-inner .btn{width:100%}}
+[data-season=christmas] .main-nav .nav-campamentos{color:#f0cb88!important}

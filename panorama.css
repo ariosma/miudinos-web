@@ -1,0 +1,79 @@
+/* Portadas coordinadas, panorámicas e sen límites de imaxe visibles. */
+html[data-season=christmas] .site-header .container,.nav-inner.wrap{width:100%;max-width:none;padding-left:5vw;padding-right:5vw}
+html[data-season=christmas] .site-header .brand{width:170px;flex-shrink:0}
+.site-header .christmas-brand-logo,header.nav .corporate-brand img{display:block!important;width:160px!important;height:106px!important;object-fit:contain;background:none!important;border-radius:0!important}
+.nav-inner{height:116px;min-height:116px}
+html[data-season=christmas] .hero,.hero{position:relative;background:#244936!important;isolation:isolate}
+html[data-season=christmas] .hero{display:block!important;min-height:800px;padding:64px 6vw 235px!important}
+html[data-season=christmas] .hero:before,.hero:before{content:'';display:block!important;position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;opacity:1;z-index:0;pointer-events:none;background:url('images/panorama-nadal.png') center bottom/cover no-repeat!important;mask-image:none!important}
+html[data-season=christmas] .hero-inner{position:relative;z-index:2;width:68%;max-width:1120px;padding:0;margin:0!important;align-self:auto}
+html[data-season=christmas] .hero-title{font-size:clamp(48px,3.7vw,86px)!important;max-width:1100px!important;line-height:1.08;text-wrap:balance;letter-spacing:-.035em}
+html[data-season=christmas] .hero-title br{display:none}
+html[data-season=christmas] .hero-lead{max-width:800px;font-size:clamp(15px,1vw,19px);line-height:1.7;text-shadow:0 2px 8px #163525}
+html[data-season=christmas] .hero-facts{max-width:720px;background:#173d30d9;padding:18px 24px}
+html[data-season=christmas] .hero-brand-art{position:relative;width:auto;margin:22px 0 0!important;text-align:left;z-index:2}
+html[data-season=christmas] .hero-brand-art>img,html[data-season=christmas] .hero-brand-art>span{display:none!important}
+html[data-season=christmas] .hero-brand-art p{font-size:13px;color:#f5dfad}
+body>.santa-passage{display:none!important}
+/* Campamento */
+.hero-grid{display:block;max-width:none;width:100%;padding:64px 6vw 235px;min-height:800px;position:relative}
+.hero .hero-copy{width:66%;max-width:1100px;position:relative;z-index:2}
+.hero h1{color:#fff8e9;font-size:clamp(48px,3.7vw,86px);line-height:1.08;max-width:1100px}.hero h1 em{color:#efbf72}.hero h1 br{display:none}
+.hero .hero-copy>p{color:#f1ead9!important;max-width:800px;font-size:clamp(15px,1vw,19px);line-height:1.7}.hero .eyebrow{color:#efbf72}
+.hero .hero-essentials{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px 24px;max-width:850px;background:#173d30df;border:1px solid #d4b47a66;border-radius:12px;color:#fff5de;padding:18px 22px}
+.hero .hero-essentials strong{color:#fff5de!important}.hero .hero-essentials .included{color:#efcf94}
+.hero .text-link,.hero .hero-message{color:#fff2d5;border-color:#e4ce9e77}.hero-note{color:#ebdbb8}.hero .scene{display:none!important}
+.hero:after{display:none!important}
+@media(min-width:1900px){html[data-season=christmas] .hero,.hero-grid{min-height:880px;padding-top:80px!important;padding-bottom:275px!important}}
+@media(max-width:900px){html[data-season=christmas] .hero-inner,.hero .hero-copy{width:90%}.hero-grid,html[data-season=christmas] .hero{min-height:0;padding:45px 6vw 250px!important}.hero:before,html[data-season=christmas] .hero:before{background-size:auto 100%!important;background-position:35% bottom!important}.site-header .christmas-brand-logo,header.nav .corporate-brand img{width:120px!important;height:80px!important}.nav-inner{height:90px;min-height:90px}}
+@media(max-width:600px){html[data-season=christmas] .hero-inner,.hero .hero-copy{width:100%}.hero h1,html[data-season=christmas] .hero-title{font-size:42px!important}.hero .hero-copy>p,html[data-season=christmas] .hero-lead{font-size:15px}.hero .hero-essentials{flex-direction:column;font-size:13px;padding:14px}.hero-grid,html[data-season=christmas] .hero{padding-bottom:220px!important}.hero:before,html[data-season=christmas] .hero:before{background-size:auto 75%!important;background-color:#244936!important;background-position:34% bottom!important}.hero .hero-message{font-size:12px}.hero-facts{gap:10px!important}}
+
+html[data-season=christmas] .hero-brand-art{display:block!important;left:auto!important;right:auto!important;top:auto!important;transform:none!important;max-width:none!important}.hero-brand-art p{text-align:left!important}
+@media(min-width:1900px){html[data-season=christmas] .hero,.hero-grid{min-height:34vw}}
+
+.hero h1 em{display:inline-block;margin-left:.2em}.site-header .header-inner{min-height:116px}.hero-brand-art p{margin:0!important}
+@media(max-width:600px){.hero h1 em{margin-left:0}.site-header .header-inner{min-height:90px}}
+
+.panorama-center-logo{position:absolute;z-index:2;left:55%;top:16%;width:clamp(220px,15vw,440px);height:auto;object-fit:contain;pointer-events:none}.hero .hero-copy,html[data-season=christmas] .hero-inner{width:51%}
+@media(max-width:1100px){.panorama-center-logo{left:auto;right:5%;top:22%;width:210px}.hero .hero-copy,html[data-season=christmas] .hero-inner{width:65%}}
+@media(max-width:760px){.panorama-center-logo{position:relative;display:block;top:auto;left:auto;right:auto;width:220px;margin:24px auto}.hero .hero-copy,html[data-season=christmas] .hero-inner{width:100%}.hero>.panorama-center-logo{position:absolute;top:auto;bottom:30px;left:50%;transform:translateX(-50%);margin:0}.hero-grid,html[data-season=christmas] .hero{padding-bottom:240px!important}}
+
+.hero .hero-copy{width:66%}html[data-season=christmas] .hero-inner{width:68%}@media(max-width:900px){.hero .hero-copy,html[data-season=christmas] .hero-inner{width:90%}}@media(max-width:760px){.hero .hero-copy,html[data-season=christmas] .hero-inner{width:100%}}
+
+/* Menú do campamento: panel compacto e independente da altura da cabeceira. */
+header.nav .corporate-brand{background:transparent;box-shadow:none}
+@media(max-width:900px){
+ header.nav{z-index:60}
+ header.nav .nav-inner{height:88px;min-height:88px;position:relative;flex-wrap:nowrap;padding:0 20px}
+ header.nav .menu-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;margin-left:auto;border:1px solid #d8bc82;border-radius:10px;background:transparent;color:#fff2da}
+ header.nav .nav-links{display:none;position:absolute;top:calc(100% + 8px);left:12px;right:12px;width:auto;margin:0;padding:10px;gap:0;flex-direction:column;align-items:stretch;border:1px solid #d8bc8277;border-radius:14px;background:#244936;box-shadow:0 12px 30px #102b2940;max-height:calc(100dvh - 120px);overflow:auto}
+ header.nav .nav-links.is-open{display:flex}
+ header.nav .nav-links a:not(.nav-cta){display:flex;align-items:center;min-height:44px;padding:10px 14px;font-size:14px;line-height:1.4;border-radius:8px}
+ header.nav .nav-links a:hover{background:#ffffff0c}
+ header.nav .nav-links .nav-cta{display:flex;align-items:center;justify-content:center;min-height:46px;margin:8px 0 0;padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.4;box-shadow:none}
+}
+
+@media(max-width:900px){
+ header.nav{z-index:1000}
+ header.nav .nav-links{background:#fff7e7;border:1px solid #dfcda5;padding:8px 14px 14px;box-shadow:0 16px 36px #102b2966}
+ header.nav .nav-links a:not(.nav-cta){color:#244936;padding:12px 8px;border-bottom:1px solid #e6d9bd;border-radius:0;font-size:15px;min-height:48px}
+ header.nav .nav-links .nav-cta{color:#fff7e7;background:#a64c3b;margin-top:14px}
+ header.nav .menu-toggle[aria-expanded=true]{background:#fff7e7;color:#244936}
+}
+
+/* Escena móbil con personaxes, sen recortar o Nadal fóra da pantalla. */
+@media(max-width:900px){
+ html[data-season=christmas] .hero:before,.hero:before{background:#244936 url('images/pueblo-personaxes-mobile.png') center bottom/100% auto no-repeat!important}
+ html[data-season=christmas] .hero,.hero-grid{padding-bottom:calc(66.667vw + 20px)!important}
+ html[data-season=christmas] .hero-brand-art{margin-top:18px!important}
+}
+
+@media(max-width:600px){
+ html[data-season=christmas] .hero{padding-top:28px!important}
+ html[data-season=christmas] .hero-title{font-size:34px!important;line-height:1.1!important;margin-top:14px!important}
+ html[data-season=christmas] .hero-lead{line-height:1.65}
+}
+
+@media(max-width:900px){
+ html[data-season=christmas] .hero:before,.hero:before{top:auto;bottom:0;height:66.667vw;mask-image:linear-gradient(to bottom,transparent,#000 16%)!important;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 16%)!important}
+}
