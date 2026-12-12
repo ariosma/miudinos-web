@@ -27,14 +27,14 @@
  }
  function start(still=false){
   if(dialog.open)return;
-  movie.poster='recunchos.jpg';
+  movie.poster='recunchos.jpg?v=3';
   dialog.showModal();
   if(still===true||!movie.canPlayType('video/mp4')){
    timer=setTimeout(leave,3500);
    return;
   }
   movie.muted=true;
-  if(!movie.hasAttribute('src'))movie.src='recunchos.mp4';
+  if(!movie.hasAttribute('src'))movie.src='recunchos.mp4?v=3';
   else movie.currentTime=0;
   timer=setTimeout(finish,8200);
   movie.play().catch(fallback);
