@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap');
+:root{--forest:#173849;--deep:#122f3d;--cream:#fff9ed;--red:#a64c3b;--gold:#efbf72;--ink:#365958;--line:#d9d9c7}
+body{background:var(--cream);font-family:'DM Sans',sans-serif;color:var(--ink)}
+h1,h2,h3,.serif,.brand,.day .num,.day strong,.amount,.timeline time,.team-names span{font-family:Fredoka,sans-serif;font-weight:500;letter-spacing:-.025em}
+.wrap{max-width:1240px;padding-left:50px;padding-right:50px}
+.preview{background:#efe6d4;color:#6a5942;font-size:10px;padding:7px 20px;letter-spacing:1px}
+.nav{background:#fff9ee;color:#365958;border-color:#e6d7bb}
+.nav-inner{height:92px;min-height:92px}.nav-links{gap:22px;font-size:13px;font-weight:600}.nav-links a[aria-current]{color:#974334}
+.nav-cta{color:#fffaf0;background:#a64c3b;border:1px solid #a64c3b;border-radius:15px;box-shadow:0 3px 0 #7c382f;padding:13px 19px}
+.corporate-brand img{width:120px;height:80px;object-fit:contain}.menu-toggle{color:#365958;border-color:#c8cdbd}
+.hero{background:#173849;isolation:isolate}
+.hero:before{content:'';position:absolute;inset:0;background:url('../images/pueblo-nadal.png') calc(50% + 160px) bottom/1350px auto no-repeat;mask-image:linear-gradient(to right,transparent 15%,#000 56%,#000 93%,transparent 100%);pointer-events:none}
+.hero:after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:26px;background:#efe6d4;clip-path:polygon(0 65%,8% 45%,17% 60%,28% 25%,40% 55%,50% 40%,61% 60%,72% 25%,82% 55%,94% 35%,100% 55%,100% 100%,0 100%);z-index:4}
+.hero-grid{grid-template-columns:1fr 1fr;align-items:start;gap:50px;min-height:790px;padding-top:65px;padding-bottom:100px}
+.hero-copy{align-self:center;padding:0;max-width:520px;position:relative;z-index:3}
+.hero h1{font-size:clamp(46px,4.4vw,64px);line-height:1.07;letter-spacing:-1.4px;color:#fff8e9}.hero h1 em{font-style:normal;color:#efbf72}
+.hero .eyebrow{font-size:10px;letter-spacing:2px;color:#eccc8f}
+.hero-copy>p{font-size:14px;line-height:1.85;color:#e3e9e6;text-shadow:0 1px 8px #102a3a}
+.hero-essentials{display:flex;gap:8px;flex-direction:column;border-left:2px solid #dfbd7b;padding-left:17px;color:#e3e9e6;font-size:14px}.hero-essentials strong{font-size:17px}.hero-essentials .included{color:#efbf72}
+.hero .btn{background:#c05a42;border:1px solid #de8a69;box-shadow:0 4px 0 #7a372f}
+.btn{border-radius:15px;padding:14px 22px;font-size:13px;font-weight:600}
+.scene.village-logo{align-self:start;justify-self:center;width:min(100%,350px);margin:-25px 0 0;filter:none;position:relative;z-index:2;transform:none!important}
+.village-logo img{width:100%;height:auto;display:block;filter:drop-shadow(0 12px 24px #0c253e55)}.village-logo p{font-size:12px;color:#f5dfad;text-align:center;position:relative;margin-top:-5px}
+.facts{background:#efe6d4}.facts-row{padding:25px 0}.fact strong{font-size:14px;color:#365958}.fact small{color:#6a705e}
+.intro,.morning,.faq{gap:60px}h2{font-size:clamp(32px,3vw,44px);line-height:1.15;letter-spacing:-1px}
+.pricing{background:#fff9ed}.price-grid{border-radius:22px;border-color:#d4c9b2}.price{background:#fffdf5}.price:last-child{background:#173849}.price h3{font-size:26px}.price-action{color:#914635}.price:last-child .price-action{color:#efbf72}.price .amount{font-size:42px}
+.room{border-radius:22px;border-color:#d4c9b2;background:#fffdf5;overflow:hidden}.room-art{background:#e9eee2!important}.room h3{color:#365958}.room p,.activity-preview{color:#56695d}
+.calendar{background:#173849}.day,.day:hover{background:#204657;border-color:#acc6bc55;border-radius:24px}.day h3{color:#fff9ed}.mission-task,.day ul{color:#e1e8de}.tabs .tab{border-radius:12px}.day .num{color:#efbf72}.day summary{color:#f2d096}
+.closing{background:#98463b}.closing .eyebrow{color:#f5d7a7}#notice-form{border-radius:22px}#notice-form input,#notice-form select{border-radius:12px}#notice-form .btn{border-radius:13px}.location iframe,.photo-grid img{border-radius:22px}
+footer{background:#173849}.footer-tools .snow-toggle{position:fixed;left:15px;bottom:15px;z-index:50;background:#fffaf1f5;color:#365958;border:1px solid #d9c5a2;min-height:38px;padding:8px 13px}
+/* As mesmas luces e neve que na portada, sen personaxes de estilos diferentes. */
+.santa-flight,.santa-sleigh,.reis-caravan-track,.hero-characters,.visitor,.christmas-visitors{display:none!important}
+.winter-lights{opacity:.8}.winter-lights i{box-shadow:0 0 7px #ffdda9,0 0 18px #ffd59077}
+.snowfall{position:absolute;height:900px;max-height:1000px;overflow:hidden}.snowflake{opacity:.5}
+@media(min-width:1600px){.hero:before{background-position:calc(50% + 220px) bottom;background-size:1500px auto;mask-image:linear-gradient(to right,transparent 20%,#000 52%,#000 82%,transparent 98%)}.hero-grid{min-height:850px}}
+@media(max-width:1000px){.nav-links{gap:12px;font-size:12px}.wrap{padding-left:25px;padding-right:25px}.hero-grid{gap:24px}.hero h1{font-size:49px}.scene.village-logo{width:300px}}
+@media(max-width:760px){.nav-links{background:#fff9ee;color:#365958}.nav-inner{height:78px;min-height:78px}.corporate-brand img{width:100px;height:68px}.nav-links a{color:#365958}.nav-links .nav-cta{color:#fffaf0}.hero-grid{display:flex;flex-direction:column;gap:24px;min-height:0;padding-top:40px;padding-bottom:410px}.hero-copy{max-width:100%;align-self:stretch}.hero h1{font-size:44px}.hero .eyebrow{font-size:9px}.hero-copy>p{font-size:14px;max-width:100%}.hero:before{background-position:72% bottom;background-size:auto 650px;mask-image:linear-gradient(to bottom,transparent 25%,#000 65%)}.scene.village-logo{align-self:center;width:270px;margin:0}.village-logo p{font-size:11px}.intro,.morning,.faq{gap:25px}.room-grid{grid-template-columns:1fr}.facts-row{gap:20px}.fact strong{font-size:12px}.hero-essentials strong{font-size:16px}.hero-actions{gap:15px}.hero-message{max-width:100%}.snowfall{height:1450px;max-height:none}}
+@media(prefers-reduced-motion:reduce){.snowfall{display:none}.winter-lights i{animation:none!important}}
+.nav .corporate-brand{display:flex;align-items:center;gap:8px;color:#416d6b;font-family:Fredoka,sans-serif;flex-shrink:0}
+.nav .corporate-brand img{width:46px;height:46px;object-fit:contain}
+.nav .brand-wordmark{display:flex;flex-direction:column;line-height:1}.nav .brand-wordmark>span{font-size:31px;font-weight:500;letter-spacing:-1px}.nav .brand-wordmark small{font:700 8px 'DM Sans',sans-serif;letter-spacing:2px;margin-top:7px}
+.footer-tools .snow-toggle{right:auto;width:auto;max-width:calc(100% - 30px);box-shadow:0 3px 14px #17384915;gap:7px;display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:760px){.nav .corporate-brand img{width:38px;height:38px}.nav .brand-wordmark>span{font-size:27px}.nav .brand-wordmark small{font-size:6px;letter-spacing:1.8px}.footer-tools .snow-toggle{left:8px;bottom:8px;font-size:10px}}
+/* Conservar íntegro o HTML orixinal: só substituír a ilustración decorativa. */
+.hero .scene{align-self:start;justify-self:center;width:min(100%,350px);margin:-25px 0 0;filter:none;position:relative;z-index:2;transform:none!important}
+.hero .scene>svg{display:none!important}
+.hero .scene:before{content:'';display:block;width:100%;aspect-ratio:3/2;background:url('../miudinos-logo-christmas-20261025.png') center/contain no-repeat;filter:drop-shadow(0 12px 24px #0c253e55)}
+@media(max-width:760px){.hero .scene{align-self:center;width:270px;margin:0}}
+
+header.nav .corporate-brand img{width:120px;height:80px}
+@media(max-width:760px){header.nav .corporate-brand img{width:100px;height:68px}}
+/* Mesma paleta que a principal, conservando o contido do campamento. */
+:root{--forest:#244936;--deep:#1b382a;--cream:#fff7e7;--red:#a64c3b;--gold:#dfba72;--ink:#36533e}
+.nav{background:#244936;color:#fff1d7;border-color:#d2ac63}.nav-links a{color:#fff1d7}.nav-cta{color:#fff6e2;background:#a64c3b;border-color:#d6aa6b}.menu-toggle{color:#fff2da;border-color:#d8bc82}.nav .corporate-brand img{background:#fff7e7;border-radius:14px}
+.hero{background:#244936}.hero:before{background-image:url('../images/pueblo-nadal-verde.png')}.hero-copy>p{color:#f1ead9;text-shadow:0 1px 8px #173322}
+.calendar{background:#244936 url('../images/estampado-nadal.svg') center/160px 160px}.day,.day:hover{background:#315b44;border-color:#d8bd7a66}.day h3{color:#fff4dd}.mission-task,.day ul{color:#f0e8d4}
+.pricing{background:#fff4df url('../images/estampado-nadal.svg') center/160px 160px}.price:last-child{background:#244936}.room{border-color:#d8b875}.room-art{background:#e8e6cd!important}.room:nth-child(2n) .room-art{background:#f1dfcf!important}
+.price-grid{border-color:#d8b875}.closing{background:#8a352e url('../images/estampado-nadal.svg') center/160px 160px}.calendar,.pricing,.closing{position:relative;padding-top:100px}.calendar:before,.pricing:before,.closing:before{content:'';display:block;position:absolute;top:0;left:0;right:0;height:64px;background:url('../images/guirnalda-nadal.svg') center top/320px 64px repeat-x;pointer-events:none;opacity:1}
+footer{background:#244936}.footer-tools .snow-toggle{background:#fffaf1f5;color:#365958}.hero .scene:before{filter:drop-shadow(0 12px 24px #17332255)}
+@media(max-width:760px){.nav-links{background:#244936;border-color:#d2ac63}.nav-links a{color:#fff1d7}.calendar,.pricing,.closing{padding-top:80px}.calendar:before,.pricing:before,.closing:before{height:50px;background-size:250px 50px}}
