@@ -44,7 +44,7 @@ const ACTIVITIES = [
     id: 'cumpleanos', emoji: '🎂', name: "Cumpleaños en Miudiños",
     tagline: 'Una celebración a su manera',
     desc: "¿Qué le hace ilusión a quien cumple años? Cuéntanos su idea, la fecha y cuántos peques vendrían. Preparamos un presupuesto para el grupo.",
-    minAge: 0, maxAge: null, ages: "De 3 a 8 años",
+    minAge: 0, maxAge: 8, ages: "De 0 a 8 años",
     duration: "Viernes, horario a convenir", price: null, priceUnit: "",
     features: ["Los viernes", "Horario a convenir", "Presupuesto según el grupo"],
     days: [5], slots: ['16:30'], maxChildren: 20
