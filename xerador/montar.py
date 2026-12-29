@@ -1,9 +1,10 @@
-"""Monta as 16 páxinas de Miudiños a partir das escenas e dos textos."""
+"""Monta as 18 páxinas de Miudiños a partir das escenas e dos textos."""
 import json
 import re
 from pathlib import Path
 from urllib.parse import quote
 
+import conto as K
 import escenas as E
 
 AQUI = Path(__file__).resolve().parent
@@ -11,7 +12,7 @@ REPO = AQUI.parent
 BASE = 'https://www.xn--miudios-8za.gal/'
 MAPA = 'https://www.google.com/maps/search/?api=1&amp;query=42.9564872,-9.1886793'
 INSTA = 'https://www.instagram.com/miudinos.cee/'
-V = '2'
+V = '3'
 
 FICH = {
     'inicio': ('index.html', 'es.html'),
@@ -22,6 +23,7 @@ FICH = {
     'aniversarios': ('aniversarios-cee.html', 'cumpleanos-infantiles-cee.html'),
     'obradoiros': ('obradoiros-infantis-cee.html', 'talleres-infantiles-cee.html'),
     'campamentos': ('campamentos-infantis-cee.html', 'campamentos-infantiles-cee.html'),
+    'conto': ('conto.html', 'conto-es.html'),
 }
 META = {
     'inicio': (('Miudiños | Espazo infantil en Cee · Bebeteca e obradoiros', 'Espazo infantil en Cee para crianzas de 0 a 8 anos. Bebeteca en familia, tardes de xogo, obradoiros, aniversarios e campamentos.'),
@@ -40,16 +42,18 @@ META = {
                    ('Talleres infantiles en Cee | Miudiños', 'Juego libre y talleres infantiles en Cee para niños de 3 a 8 años. Arte y experimentación, tardes completas u horas sueltas en Miudiños. Próxima apertura.')),
     'campamentos': (('Campamentos infantís en Cee | Miudiños', 'Campamentos nas vacacións para crianzas de 3 a 8 anos en Miudiños, Cee. Consulta datas, horarios, actividades, prezos e dispoñibilidade co espazo.'),
                     ('Campamentos infantiles en Cee | Miudiños', 'Campamentos en vacaciones para niños de 3 a 8 años en Miudiños, Cee. Consulta fechas, horarios, actividades, precios y disponibilidad con el espacio.')),
+    'conto': (('A caixa que petou na porta | Un conto de Miudiños, Cee', 'Un conto ilustrado para ler xuntos e tocar: unha caixa de cartón que é barco, tellado, ceo e faro. Os ruídos facédelos vós.'),
+              ('La caja que llamó a la puerta | Un cuento de Miudiños, Cee', 'Un cuento ilustrado para leer juntos y tocar: una caja de cartón que es barco, tejado, cielo y faro. Los ruidos los hacéis vosotros.')),
 }
 NOME = {
     'inicio': ('Inicio', 'Inicio'), 'espazo': ('O espazo', 'El espacio'), 'actividades': ('Actividades', 'Actividades'), 'tarifas': ('Tarifas e bonos', 'Tarifas y bonos'),
-    'contacto': ('Contacto', 'Contacto'), 'aniversarios': ('Aniversarios', 'Cumpleaños'), 'obradoiros': ('Obradoiros', 'Talleres'), 'campamentos': ('Campamentos', 'Campamentos'),
+    'contacto': ('Contacto', 'Contacto'), 'aniversarios': ('Aniversarios', 'Cumpleaños'), 'obradoiros': ('Obradoiros', 'Talleres'), 'campamentos': ('Campamentos', 'Campamentos'), 'conto': ('Un conto', 'Un cuento'),
 }
 COR = {'espazo': '#3f7f83', 'actividades': '#e77556', 'tarifas': '#e9ae3a', 'contacto': '#8fbdba', 'aniversarios': '#e9ae3a', 'obradoiros': '#e77556', 'campamentos': '#989d65'}
 PORTAS = {
     'inicio': ('espazo', 'actividades', 'aniversarios', 'campamentos'), 'espazo': ('actividades', 'obradoiros', 'contacto'), 'actividades': ('tarifas', 'espazo', 'contacto'),
     'tarifas': ('actividades', 'obradoiros', 'aniversarios'), 'contacto': ('espazo', 'actividades', 'tarifas'), 'aniversarios': ('obradoiros', 'campamentos', 'espazo'),
-    'obradoiros': ('tarifas', 'aniversarios', 'campamentos'), 'campamentos': ('obradoiros', 'aniversarios', 'espazo'),
+    'obradoiros': ('tarifas', 'aniversarios', 'campamentos'), 'campamentos': ('obradoiros', 'aniversarios', 'espazo'), 'conto': ('espazo', 'obradoiros', 'actividades'),
 }
 
 CASA, CABO, CAIXA = ((AQUI / 'fragmentos' / f).read_text().strip() for f in ('casa.svg', 'cabo.svg', 'caixa.html'))
@@ -133,9 +137,15 @@ def cabeza(p, l):
   <link rel="apple-touch-icon" href="images/miudinos-favicon-2026.png">
   <link rel="preload" href="fonts/fredoka-latin-500-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/andika-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="miudinos.css?v={V}">
+  <link rel="stylesheet" href="miudinos.css?v={V}">{CONTO_CABEZA if p == 'conto' else ''}
 </head>
 '''
+
+
+TITULO = ('A caixa que petou na porta', 'La caja que llamó a la puerta')
+CONTO_CABEZA = f'''
+  <link rel="stylesheet" href="conto.css?v={V}">
+  <script src="conto.js?v={V}"></script>'''
 
 
 def avisar(l):
@@ -187,7 +197,7 @@ def portas(p, l):
 
 
 def pe(p, l):
-    ligazons = ''.join(f'<a href="{l.url(q)}">{NOME[q][l.i]}</a>' for q in ('espazo', 'actividades', 'obradoiros', 'aniversarios', 'campamentos', 'tarifas', 'contacto') if q != p)
+    ligazons = ''.join(f'<a href="{l.url(q)}">{NOME[q][l.i]}</a>' for q in ('espazo', 'actividades', 'obradoiros', 'aniversarios', 'campamentos', 'tarifas', 'contacto', 'conto') if q != p)
     datos = '' if p == 'contacto' else f'''
   <div class="ancho datos">
     <div>
@@ -205,7 +215,7 @@ def pe(p, l):
 <footer class="onde{'' if datos else ' breve'}">{datos}
   {E.pe_cidade()}
   <div class="pe">
-    <div class="ancho">{ligazons}{'' if p in ('inicio', 'actividades') else parar(l, False)}<span class="ano">© 2026 Miudiños</span></div>
+    <div class="ancho">{ligazons}{'' if p in ('inicio', 'actividades', 'conto') else parar(l, False)}<span class="ano">© 2026 Miudiños</span></div>
   </div>
 </footer>
 
@@ -300,6 +310,7 @@ def inicio(l):
         <div class="accions"><button class="boton outra" type="button">{l('E agora?', '¿Y ahora?')}</button></div>
         <p class="porque">{l('Unha caixa non trae instrucións. Por iso nos gusta deixar tempo para o xogo libre, tamén nas tardes de obradoiro.', 'Una caja no trae instrucciones. Por eso nos gusta dejar tiempo para el juego libre, también en las tardes de taller.')}</p>
         <p><a href="{l.url('espazo')}">{l('Así xogamos en Miudiños', 'Así jugamos en Miudiños')}</a></p>
+        <p><a class="ao-conto" href="{l.url('conto')}">{K.mini()}{l('Ler o conto', 'Leer el cuento')}: {l(*TITULO)}</a></p>
       </div>
     </div>
   </section>
@@ -335,7 +346,8 @@ def espazo(l):
     ))
     onde = ((44, 136, 120, 66), (228, 334, 92, 62), (62, 162, 104, 62), (126, 138, 120, 66), (158, 330, 104, 68))
     pct = lambda x, y, w, h: f'left:{x / 4:.1f}%;top:{y / 4.32:.1f}%;width:{w / 4:.1f}%;height:{h / 4.32:.1f}%'
-    sala = ''.join(f'\n      <li><div class="cadro">{s}<button class="cazar" type="button" style="{pct(*o)}" data-di="{g}" aria-label="{l("Gaivota", "Gaviota")}" hidden></button></div><div class="lenda-recuncho"><h2>{a}</h2><p>{b}</p></div></li>' for s, (a, b), g, o in zip(E.recunchos(), textos, gaivota, onde))
+    ler = f'<p><a href="{l.url("conto")}">{l("Ler un agora", "Leer uno ahora")}</a></p>'
+    sala = ''.join(f'\n      <li><div class="cadro">{s}<button class="cazar" type="button" style="{pct(*o)}" data-di="{g}" aria-label="{l("Gaivota", "Gaviota")}" hidden></button></div><div class="lenda-recuncho"><h2>{a}</h2><p>{b}</p>{lig}</div></li>' for s, (a, b), g, o, lig in zip(E.recunchos(), textos, gaivota, onde, (ler, '', '', '', '')))
     xeito = l((
         ('Poder escoller', 'Os contos, as pezas e os xoguetes están ao seu alcance. Así poden decidir por onde comezar e onde gardar cada cousa ao rematar.'),
         ('Facer sitio aos demais', 'Se dúas crianzas queren o mesmo xoguete, paramos un intre. Escoitamos o que quere cada unha e axudámolas a xogar por quendas ou a inventar un xogo para as dúas.'),
@@ -657,8 +669,100 @@ def campamentos(l):
         )), ())
 
 
+CONTO = (
+    # nome da lámina, pasos do xesto, descrición, texto, xesto, texto de despois
+    ('cuberta', 0, ('Noite de chuvia: a porta de Miudiños, con luz dentro, e unha caixa de cartón no felpudo', 'Noche de lluvia: la puerta de Miudiños, con luz dentro, y una caja de cartón en el felpudo'), (), (), ()),
+    ('porta', 1, ('A entrada de Miudiños por dentro: unha nena cun barquiño mira cara á porta', 'La entrada de Miudiños por dentro: una niña con un barquito mira hacia la puerta'),
+     ('Fóra chovía a mares. E alguén petou na porta: toc, toc, toc.', 'Fuera llovía a mares. Y alguien llamó a la puerta: toc, toc, toc.'), ('Abre a porta', 'Abre la puerta'),
+     ('Non había ninguén. Só unha caixa.', 'No había nadie. Solo una caja.')),
+    ('achis', 3, ('A caixa enriba dun charco e a nena sentada ao lado, coas mans na cara', 'La caja encima de un charco y la niña sentada al lado, con las manos en la cara'),
+     ('A caixa estaba mollada, tremía un pouco e facía achís.', 'La caja estaba mojada, temblaba un poco y hacía achís.'), ('Toca a caixa', 'Toca la caja'),
+     ('Dentro había unha gaivota!', '¡Dentro había una gaviota!')),
+    ('toalla', 3, ('A gaivota enriba da caixa, a nena cunha toalla e, pola ventá, un faro apagado', 'La gaviota encima de la caja, la niña con una toalla y, por la ventana, un faro apagado'),
+     ('Vivía nun faro, pero alguén esquecera acendelo. Así non hai quen atope a casa.', 'Vivía en un faro, pero alguien había olvidado encenderlo. Así no hay quien encuentre la casa.'), ('Sécalle as plumas', 'Sécale las plumas'),
+     ('Moito mellor. Un pouco despeiteada.', 'Mucho mejor. Un poco despeinada.')),
+    ('barco', 4, ('A nena e a gaivota navegan na caixa, cunha toalla por vela; detrás vense as casas de Cee', 'La niña y la gaviota navegan en la caja, con una toalla por vela; detrás se ven las casas de Cee'),
+     ('—Nós levámoste —dixo a nena. Meteuse na caixa, e a caixa botou a navegar.', '—Nosotros te llevamos —dijo la niña. Se metió en la caja, y la caja echó a navegar.'), ('Sopra', 'Sopla'),
+     ('Adeus, Cee! Volvemos para a merenda.', '¡Adiós, Cee! Volvemos para la merienda.')),
+    ('onda', 1, ('Unha onda enorme e, nunha rocha, a nena, a gaivota e a caixa chea de auga', 'Una ola enorme y, en una roca, la niña, la gaviota y la caja llena de agua'),
+     ('Entón chegou unha onda das grandes, e a caixa deixou de ser un barco.', 'Entonces llegó una ola de las grandes, y la caja dejó de ser un barco.'), ('Dálle a volta', 'Dale la vuelta'),
+     ('Do revés era un tellado. E salvou da chuvia un cangrexo que quedara sen casa.', 'Del revés era un tejado. Y salvó de la lluvia a un cangrejo que se había quedado sin casa.')),
+    ('estrelas', 6, ('Noite no mar: a nena e a gaivota a carón da caixa, con luz dentro; na escuridade, un polbo encollido cos ollos moi abertos', 'Noche en el mar: la niña y la gaviota junto a la caja, con luz dentro; en la oscuridad, un pulpo encogido con los ojos muy abiertos'),
+     ('Fíxose de noite. A nena acendeu a lanterna e meteuna na caixa.', 'Se hizo de noche. La niña encendió la linterna y la metió en la caja.'), ('Faille buracos', 'Hazle agujeros'),
+     ('A caixa encheuse de estrelas, e un polbo que lle tiña medo á noite quedou durmido.', 'La caja se llenó de estrellas, y un pulpo que tenía miedo a la noche se quedó dormido.')),
+    ('faro', 4, ('Noite pechada: desde o alto do faro, a caixa bota un feixe de luz sobre o mar', 'Noche cerrada: desde lo alto del faro, la caja lanza un haz de luz sobre el mar'),
+     ('Subírona ao máis alto do faro. A luz viuse ata en Fisterra.', 'La subieron a lo más alto del faro. La luz se vio hasta en Fisterra.'), ('Move a luz', 'Mueve la luz'),
+     ('Esa noite non se perdeu ninguén.', 'Esa noche no se perdió nadie.')),
+    ('caixa', 1, ('A sala de Miudiños: a caixa, torta e con buracos, e a nena merendando', 'La sala de Miudiños: la caja, torcida y con agujeros, y la niña merendando'),
+     ('A gaivota quedou no seu faro. A nena chegou tarde á merenda. E a caixa?', 'La gaviota se quedó en su faro. La niña llegó tarde a la merienda. ¿Y la caja?'), ('Mira dentro', 'Mira dentro'),
+     ('Estaba baleira. Ben, case: o cangrexo xa tiña casa.', 'Estaba vacía. Bueno, casi: el cangrejo ya tenía casa.')),
+    ('fin', 0, ('Unha páxina en branco co contorno dunha caixa. A gaivota, o cangrexo, o polbo e a balea pequena asoman polos bordos e miran o oco', 'Una página en blanco con el contorno de una caja. La gaviota, el cangrejo, el pulpo y la ballena pequeña asoman por los bordes y miran el hueco'),
+     ('A última páxina non está aquí. Buscade unha caixa. A quen vai salvar a vosa?', 'La última página no está aquí. Buscad una caja. ¿A quién va a salvar la vuestra?'), (), ('Xa podedes apagar a pantalla.', 'Ya podéis apagar la pantalla.')),
+)
+ATOPADOS = (('Unha balea pequena que se perdera.', 'Una ballena pequeña que se había perdido.'), ('A súa nai, que a andaba buscando.', 'Su madre, que la andaba buscando.'),
+            ('O polbo, que seguía durmindo.', 'El pulpo, que seguía durmiendo.'), ('Miudiños, coa luz acesa.', 'Miudiños, con la luz encendida.'))
+RUIDOS = {'porta': ('toc, toc, toc', 'toc, toc, toc'), 'achis': ('achís', 'achís')}
+
+
+def conto(l):
+    frecha = lambda d: f'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{d}"/></svg>'
+    s = ''
+    for k, (nome, pasos, alt, texto, xesto, despois) in enumerate(CONTO):
+        lam = K.l2(l(*alt), l('achís!', '¡achís!')) if k == 2 else getattr(K, f'l{k}')(l(*alt))
+        feitos = ''.join(f' p{n}' for n in range(1, pasos + 1))
+        extra = ' v0 v1 v2 v3 xuntas bico' if nome == 'faro' else ''
+        abre = f"""
+      <article class="paxina c-{nome} feito{feitos}{extra}" data-paxina="{nome}"{f' data-pasos="{pasos}"' if pasos else ''} role="group" aria-label="{l(f'Páxina {k + 1} de {len(CONTO)}', f'Página {k + 1} de {len(CONTO)}')}">
+        <div class="lamina">{lam}</div>"""
+        if nome == 'cuberta':
+            a, b, c = l(('A caixa', 'que <b>petou</b>', 'na porta'), ('La caja', 'que <b>llamó</b>', 'a la puerta'))
+            s += abre + f"""
+        <div class="rotulo">
+          <h1 id="t-conto"><span>{a}</span> <span>{b}</span> <span>{c}</span></h1>
+          <p>{l('Un conto para ler xuntos. Os ruídos facédelos vós.', 'Un cuento para leer juntos. Los ruidos los hacéis vosotros.')}</p>
+          <button class="boton comezar" type="button" hidden>{l('Abrir o conto', 'Abrir el cuento')}</button>
+        </div>
+      </article>"""
+            continue
+        ruido = f' data-ruido="{l(*RUIDOS[nome])}"' if nome in RUIDOS else ''
+        le = f'<p class="le"{ruido}{" tabindex=" + chr(34) + "-1" + chr(34) if nome == "fin" else ""}>{l(*texto)}</p>'
+        if nome == 'fin':
+            resto = f"""<p class="apagar">{l(*despois)}</p>
+            <button class="boton segundo outra-vez" type="button" hidden>{l('Ler outra vez', 'Leer otra vez')}</button>"""
+        else:
+            resto = f"""<button class="boton facer" type="button" hidden>{l(*xesto)}</button>
+            <p class="logo" tabindex="-1">{l(*despois)}</p>"""
+        lista = '\n          <ul class="atopados">' + ''.join(f'<li><span>{l(*t)}</span></li>' for t in ATOPADOS) + '</ul>' if nome == 'faro' else ''
+        abre_d, pecha_d = (f'\n          <div class="dereita-f">{lista}', '\n          </div>') if lista else ('', '')
+        s += abre + f"""
+        <div class="franxa">
+          {le}{abre_d}
+          <div class="xesto">
+            {resto}
+          </div>{pecha_d}
+        </div>
+      </article>"""
+    return f"""  <section class="libro" aria-labelledby="t-conto">
+    <div class="paxinas" aria-live="polite">{s}
+    </div>
+    <nav class="pasar" aria-label="{l('Páxinas do conto', 'Páginas del cuento')}">
+      <button class="boton segundo adiante" type="button"><span>{l('Seguinte', 'Siguiente')}</span>{frecha('M5 12h14M13 5l7 7-7 7')}</button>
+      <div class="puntos"><span class="oculto" data-texto="{l('Páxina # de', 'Página # de')} {len(CONTO)}"></span>{'<i></i>' * len(CONTO)}{K.marcador()}</div>
+      <button class="boton segundo atras" type="button">{frecha('M19 12H5M11 5l-7 7 7 7')}<span>Anterior</span></button>
+    </nav>
+  </section>
+
+  <section class="nota-conto">
+    <div class="ancho">
+      <p>{l('Para ler no colo ou no chan. Non fai falta tocar todo: tamén podedes pasar as páxinas e contalo ao voso xeito.', 'Para leer en el regazo o en el suelo. No hace falta tocarlo todo: también podéis pasar las páginas y contarlo a vuestra manera.')}</p>
+      {parar(l, False)}
+    </div>
+  </section>
+"""
+
+
 if __name__ == '__main__':
-    fns = dict(inicio=inicio, espazo=espazo, actividades=actividades, tarifas=tarifas, contacto=contacto, aniversarios=aniversarios, obradoiros=obradoiros, campamentos=campamentos)
+    fns = dict(inicio=inicio, espazo=espazo, actividades=actividades, tarifas=tarifas, contacto=contacto, aniversarios=aniversarios, obradoiros=obradoiros, campamentos=campamentos, conto=conto)
     for p, fn in fns.items():
         for i in (0, 1):
             l = L(i)
