@@ -42,8 +42,8 @@ META = {
                    ('Talleres infantiles en Cee | Miudiños', 'Juego libre y talleres infantiles en Cee para niños de 3 a 8 años. Arte y experimentación, tardes completas u horas sueltas en Miudiños. Próxima apertura.')),
     'campamentos': (('Campamentos infantís en Cee | Miudiños', 'Campamentos nas vacacións para crianzas de 3 a 8 anos en Miudiños, Cee. Consulta datas, horarios, actividades, prezos e dispoñibilidade co espazo.'),
                     ('Campamentos infantiles en Cee | Miudiños', 'Campamentos en vacaciones para niños de 3 a 8 años en Miudiños, Cee. Consulta fechas, horarios, actividades, precios y disponibilidad con el espacio.')),
-    'conto': (('A caixa que petou na porta | Un conto de Miudiños, Cee', 'Un conto ilustrado para ler xuntos e tocar: unha caixa de cartón que é barco, tellado, ceo e faro. Os ruídos facédelos vós.'),
-              ('La caja que llamó a la puerta | Un cuento de Miudiños, Cee', 'Un cuento ilustrado para leer juntos y tocar: una caja de cartón que es barco, tejado, cielo y faro. Los ruidos los hacéis vosotros.')),
+    'conto': (('A caixa que petou na porta de Miudiños | Un conto para ler xuntos', 'A caixa que petou na porta de Miudiños, un conto ilustrado para ler xuntos e tocar. Unha caixa de cartón que é barco, tellado, ceo e faro.'),
+              ('La caja que llamó a la puerta de Miudiños | Un cuento para leer juntos', 'La caja que llamó a la puerta de Miudiños, un cuento ilustrado para leer juntos y tocar. Una caja de cartón que es barco, tejado, cielo y faro.')),
 }
 NOME = {
     'inicio': ('Inicio', 'Inicio'), 'espazo': ('O espazo', 'El espacio'), 'actividades': ('Actividades', 'Actividades'), 'tarifas': ('Tarifas e bonos', 'Tarifas y bonos'),
@@ -142,7 +142,7 @@ def cabeza(p, l):
 '''
 
 
-TITULO = ('A caixa que petou na porta', 'La caja que llamó a la puerta')
+TITULO = ('A caixa que petou na porta de Miudiños', 'La caja que llamó a la puerta de Miudiños')
 CONTO_CABEZA = f'''
   <link rel="stylesheet" href="conto.css?v={V}">
   <script src="conto.js?v={V}"></script>'''
@@ -346,7 +346,7 @@ def espazo(l):
     ))
     onde = ((44, 136, 120, 66), (228, 334, 92, 62), (62, 162, 104, 62), (126, 138, 120, 66), (158, 330, 104, 68))
     pct = lambda x, y, w, h: f'left:{x / 4:.1f}%;top:{y / 4.32:.1f}%;width:{w / 4:.1f}%;height:{h / 4.32:.1f}%'
-    ler = f'<p><a href="{l.url("conto")}">{l("Ler un agora", "Leer uno ahora")}</a></p>'
+    ler = f'<p><a href="{l.url("conto")}">{l("Ler un agora", "Leer uno ahora")}: {l(*TITULO)}</a></p>'
     sala = ''.join(f'\n      <li><div class="cadro">{s}<button class="cazar" type="button" style="{pct(*o)}" data-di="{g}" aria-label="{l("Gaivota", "Gaviota")}" hidden></button></div><div class="lenda-recuncho"><h2>{a}</h2><p>{b}</p>{lig}</div></li>' for s, (a, b), g, o, lig in zip(E.recunchos(), textos, gaivota, onde, (ler, '', '', '', '')))
     xeito = l((
         ('Poder escoller', 'Os contos, as pezas e os xoguetes están ao seu alcance. Así poden decidir por onde comezar e onde gardar cada cousa ao rematar.'),
@@ -718,7 +718,7 @@ def conto(l):
             a, b, c = l(('A caixa', 'que <b>petou</b>', 'na porta'), ('La caja', 'que <b>llamó</b>', 'a la puerta'))
             s += abre + f"""
         <div class="rotulo">
-          <h1 id="t-conto"><span>{a}</span> <span>{b}</span> <span>{c}</span></h1>
+          <h1 id="t-conto"><span>{a}</span> <span>{b}</span> <span>{c}</span> <span class="placa">de Miudiños</span></h1>
           <p>{l('Un conto para ler xuntos. Os ruídos facédelos vós.', 'Un cuento para leer juntos. Los ruidos los hacéis vosotros.')}</p>
           <button class="boton comezar" type="button" hidden>{l('Abrir o conto', 'Abrir el cuento')}</button>
         </div>
@@ -732,7 +732,7 @@ def conto(l):
         else:
             resto = f"""<button class="boton facer" type="button" hidden>{l(*xesto)}</button>
             <p class="logo" tabindex="-1">{l(*despois)}</p>"""
-        lista = '\n          <ul class="atopados">' + ''.join(f'<li><span>{l(*t)}</span></li>' for t in ATOPADOS) + '</ul>' if nome == 'faro' else ''
+        lista = ('\n          <div class="achado"><span class="conta" aria-hidden="true">' + '<i></i>' * len(ATOPADOS) + '</span><ul class="atopados">' + ''.join(f'<li>{l(*t)}</li>' for t in ATOPADOS) + '</ul></div>') if nome == 'faro' else ''
         abre_d, pecha_d = (f'\n          <div class="dereita-f">{lista}', '\n          </div>') if lista else ('', '')
         s += abre + f"""
         <div class="franxa">

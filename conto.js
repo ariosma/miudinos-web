@@ -58,6 +58,35 @@
       elemento.classList.add(clase);
     };
 
+    // Encadre: a acción de cada lámina vese enteira e o máis grande posible; o fondo enche o resto
+    const encadrar = paxina => {
+      const [lamina, debuxo] = [$('.lamina', paxina), $('.debuxo', paxina)];
+      const [ancho, alto] = [lamina.clientWidth, lamina.clientHeight];
+      if (!ancho || !alto) return;
+      const [ax, ay, aw, ah] = debuxo.dataset.accion.split(' ').map(Number);
+      let [esq, arriba, der, abaixo] = [0, 0, 0, 0];
+      const cuberta = $('.rotulo', paxina);
+      if (cuberta) {
+        // Na portada, o debuxo vai onde non hai letras: debaixo do rótulo ou á súa dereita
+        const marco = lamina.getBoundingClientRect();
+        const caixa = selector => $(selector, cuberta).getBoundingClientRect();
+        if (getComputedStyle(libro).getPropertyValue('--en-columna').trim()) {
+          arriba = caixa('p').bottom - marco.top + 8;
+          abaixo = marco.bottom - caixa('.comezar').top + 8;
+        } else esq = cuberta.offsetWidth + Math.min(40, ancho * .02);
+      } else if (paxina.classList.contains('c-fin')) {
+        const lado = Math.min(ancho, alto);
+        [esq, der, arriba, abaixo] = [lado * .11, lado * .11, lado * .13, lado * .27];
+      }
+      const escala = Math.min((ancho - esq - der) / aw, (alto - arriba - abaixo) / ah);
+      const [w, h] = [ancho / escala, alto / escala];
+      // En pantallas anchas a composición vólvese centrar na lámina completa
+      const centro = ax + aw / 2 + (cuberta ? 0 : (600 - ax - aw / 2) * limitar((w / aw - 1.3) / .6, 0, 1));
+      const x = centro - (esq + (ancho - esq - der) / 2) / escala;
+      const y = ay + ah - (alto - abaixo) / escala;
+      debuxo.setAttribute('viewBox', [x, y, w, h].map(valor => valor.toFixed(1)).join(' '));
+    };
+
     // Punto da pantalla → coordenadas da lámina
     const punto = (paxina, evento) => {
       const debuxo = $('.debuxo', paxina);
@@ -258,7 +287,7 @@
     escenas.onda = (paxina => {
       const caixa = $('.caixa-c', paxina);
       return {
-        reiniciar: () => solapas(caixa, 244, 168),
+        reiniciar: () => solapas(caixa, 78, 102),
         paso: () => {
           reactivar(paxina, 'salpica');
           moverSolapas(caixa, 157, 157, 1500, suave);
@@ -294,14 +323,15 @@
       const debuxo = $('.debuxo', paxina);
       const lamina = $('.lamina', paxina);
       const formas = $$('.feixe-l', paxina);
-      const frases = $$('.atopados span', paxina);
+      const frases = $$('.atopados li', paxina);
+      const estrelas = $$('.conta i', paxina);
       const [fx, fy] = debuxo.dataset.foco.split(' ').map(Number);
       const cara = (x, y) => {
         const graos = Math.atan2(y - fy, x - fx) * 180 / Math.PI;
         return x < fx && y < fy ? -42 : limitar(graos, -42, 84);
       };
       const alvos = debuxo.dataset.alvos.match(/\S+ \S+/g).map(par => cara(...par.split(' ').map(Number)));
-      const XUNTAS = cara(634, 596);
+      const XUNTAS = cara(620, 594);
       const COMEZO = -24;
       const vistos = new Set();
       let [angulo, meta, ancho, anchoMeta] = [COMEZO, COMEZO, 7.5, 7.5];
@@ -316,7 +346,8 @@
         if (vistos.has(k)) return;
         vistos.add(k);
         paxina.classList.add(`v${k}`);
-        frases[k].hidden = false;
+        frases.forEach((frase, i) => { frase.hidden = i !== k; });
+        estrelas.forEach((estrela, i) => estrela.classList.toggle('si', i < vistos.size));
         dar(paxina, true);
       };
       const buscar = agora => {
@@ -364,6 +395,7 @@
           vistos.clear();
           paxina.classList.remove('v0', 'v1', 'v2', 'v3', 'xuntas', 'bico');
           frases.forEach(frase => { frase.hidden = true; });
+          estrelas.forEach(estrela => estrela.classList.remove('si'));
           [angulo, meta, ancho, anchoMeta, modo, mirando, viva] = [COMEZO, COMEZO, 7.5, 7.5, 'libre', -1, false];
           pintar();
         },
@@ -465,6 +497,17 @@
       contador.textContent = contador.dataset.texto.replace('#', actual + 1);
       reactivar(puntos, 'chouta-punto');
     };
+    // Se a cabeceira e o libro non caben xuntos, o libro sobe ata arriba de todo
+    const situar = () => {
+      const barra = document.querySelector('.falar').getBoundingClientRect();
+      const fondo = barra.width > innerWidth / 2 && barra.bottom <= innerHeight + 1 && barra.top > 0 && getComputedStyle(document.querySelector('.falar')).position === 'fixed' ? barra.top : innerHeight;
+      const comezo = libro.getBoundingClientRect().top + scrollY;
+      const altura = libro.offsetHeight;
+      const xuntos = comezo + altura <= fondo + 1;
+      const destino = xuntos ? 0 : comezo;
+      const vese = scrollY <= comezo + 1 && comezo + altura - scrollY <= fondo + 1;
+      if (xuntos ? !vese : Math.abs(scrollY - destino) > 1) scrollTo({ top: destino, behavior: quieto() ? 'instant' : 'smooth' });
+    };
     const ir = destino => {
       if (destino < 0 || destino > ultima || destino === actual) return;
       rematarFolla();
@@ -472,11 +515,13 @@
       const [vella, nova] = [paxinas[actual], paxinas[destino]];
       const cara = destino > actual;
       const foco = document.activeElement;
+      const altura = vella.clientHeight;
       escenaDe(vella).sair?.();
       actual = destino;
       reiniciar(nova);
       nova.hidden = false;
       marcar();
+      encadrar(nova);
       escenaDe(nova).entrar?.();
 
       // Se o botón que se premeu xa non está, o foco pasa ao seguinte que toca
@@ -484,14 +529,14 @@
         gardaDoFoco = performance.now();
         ($('.facer:not([hidden]), .comezar', nova) || $('.le', nova)).focus({ preventScroll: true });
       }
-      const caixaLibro = libro.getBoundingClientRect();
-      if (caixaLibro.top < -4 || caixaLibro.bottom > innerHeight + 4) libro.scrollIntoView({ block: 'nearest', behavior: quieto() ? 'auto' : 'smooth' });
+      situar();
 
       if (quieto()) { vella.hidden = true; return; }
       const [folla, debaixo] = cara ? [vella, nova] : [nova, vella];
       folla.classList.add(cara ? 'vira-folla' : 'volve-folla');
       debaixo.classList.add('debaixo');
       vella.inert = true;
+      vella.style.cssText = `bottom: auto; height: ${altura}px`;
       const tope = setTimeout(() => rematarFolla(), 950);
       const acabar = evento => { if (evento.target === folla) rematarFolla(); };
       folla.addEventListener('animationend', acabar);
@@ -501,6 +546,7 @@
         folla.classList.remove('vira-folla', 'volve-folla');
         debaixo.classList.remove('debaixo');
         vella.inert = false;
+        vella.style.cssText = '';
         vella.hidden = true;
         rematarFolla = () => {};
       };
@@ -550,6 +596,11 @@
       }).observe(libro);
     }
 
+    // Que unha liña non remate nunha raia de diálogo nin nunha palabra dunha letra
+    $$('.le, .logo, .atopados li').forEach(texto => {
+      const nodo = texto.firstChild;
+      nodo.data = nodo.data.replace(/—(?=\S)/g, '—\u2060').replace(/(^|\s)([aeoy]|[¿¡]?[aeoy]) (?=\S)/gi, '$1$2\u00a0').replace(/([.!?:] \S{1,2}) (?=\S)/g, '$1\u00a0');
+    });
     // As onomatopeas do texto, coa letra dos ruídos
     $$('[data-ruido]').forEach(texto => {
       const nodo = texto.firstChild;
@@ -567,26 +618,33 @@
     lista.classList.add('listas');
     marcar();
 
-    // A altura da franxa sae do texto máis longo, para que nada bote ao pasar do botón á frase
+    // A altura da franxa sae do texto máis longo de cada páxina, para que nada bote ao pasar do botón á frase
     const medir = () => {
       const alto = elemento => elemento ? elemento.getBoundingClientRect().height : 0;
+      const franxas = $$('.franxa');
+      libro.style.removeProperty('--franxa');
+      franxas.forEach(franxa => ['--franxa', '--oco', '--achado'].forEach(nome => franxa.style.removeProperty(nome)));
       lista.classList.add('medindo');
-      const medidas = $$('.franxa').map(franxa => {
-        const [le, atopados, xesto] = ['.le', '.atopados', '.xesto'].map(selector => $(selector, franxa));
-        const oco = $('.facer', franxa) ? Math.max(alto($('.facer', franxa)), alto($('.logo', franxa))) : alto(xesto);
+      const medidas = franxas.map(franxa => {
+        const [le, boton, frase, xesto, dereita] = ['.le', '.facer', '.logo', '.xesto', '.dereita-f'].map(selector => $(selector, franxa));
         const estilo = getComputedStyle(franxa);
-        const xunta = atopados ? alto(atopados) + 10 : 0;
-        const enColumnas = estilo.gridTemplateColumns.split(' ').length > 1;
-        const contido = enColumnas ? Math.max(alto(le), xunta + oco) : alto(le) + parseFloat(estilo.rowGap) + xunta + oco;
-        return { franxa, oco, total: Math.ceil(contido + parseFloat(estilo.paddingTop) + parseFloat(estilo.paddingBottom)), propia: Boolean(atopados) };
+        const enColumnas = estilo.display === 'grid';
+        const oco = boton ? Math.max(alto(boton), alto(frase)) : alto(xesto);
+        const achado = dereita ? Math.max(alto($('.conta', franxa)), ...$$('.atopados li', franxa).map(alto)) : 0;
+        const outra = achado ? achado + parseFloat(getComputedStyle(dereita).rowGap) + oco : oco;
+        const contido = enColumnas ? Math.max(alto(le), outra) : alto(le) + parseFloat(estilo.rowGap) + outra;
+        return { franxa, oco, achado, enColumnas, total: Math.ceil(contido + parseFloat(estilo.paddingTop) + parseFloat(estilo.paddingBottom)) };
       });
       lista.classList.remove('medindo');
-      const comun = Math.max(...medidas.filter(medida => !medida.propia).map(medida => medida.total));
-      libro.style.setProperty('--franxa', `${comun}px`);
-      medidas.forEach(({ franxa, oco, total, propia }) => {
+      const comun = Math.max(...medidas.map(medida => medida.total));
+      if (medidas[0].enColumnas) libro.style.setProperty('--franxa', `${comun}px`);
+      medidas.forEach(({ franxa, oco, achado, total, enColumnas }) => {
+        // O botón afúndese 4 px: conta como parte do oco
         franxa.style.setProperty('--oco', `${Math.ceil(oco)}px`);
-        if (propia) franxa.style.setProperty('--franxa', `${Math.max(total, comun)}px`);
+        if (achado) franxa.style.setProperty('--achado', `${Math.ceil(achado)}px`);
+        if (!enColumnas) franxa.style.setProperty('--franxa', `${total}px`);
       });
+      encadrar(paxinas[actual]);
     };
     medir();
     document.fonts?.ready.then(medir);

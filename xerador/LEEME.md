@@ -2,7 +2,7 @@
 
 As páxinas HTML da raíz xéranse desde aquí. Para cambiar un texto, unha páxina ou un debuxo, edita estes ficheiros, non o HTML.
 
-- `montar.py`: textos en galego e castelán, metadatos, cabeceira, pé e as 16 páxinas.
+- `montar.py`: textos en galego e castelán, metadatos, cabeceira, pé e as 18 páxinas.
 - `escenas.py`: as escenas de cada páxina.
 - `pezas.py`: a biblioteca de ilustración (personaxes, mobles, faro, gaivota…).
 - `fragmentos/`: a casa, o cabo e a caixa da portada.

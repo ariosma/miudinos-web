@@ -324,8 +324,9 @@ GOTAS = 'M22 18l-12 24M78 52l-15 30M132 20l-10 20M48 122l-11 22M112 128l-14 28M2
 ESTRELA_C = G(66, -92, P(estrela(0, 0, 17, 12), CART, f' stroke="{CART}" stroke-width="4" stroke-linejoin="round"') + liña('M-6 3l9 3', CART_E, 2.5))
 
 
-def lamina(dentro, alt, cls=''):
-    return f'<svg class="debuxo{" " + cls if cls else ""}" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" role="img" aria-label="{alt}">{dentro}</svg>'
+def lamina(dentro, alt, accion=(300, 210, 600, 490)):
+    """accion: o rectángulo que ten que verse sempre enteiro; conto.js achega o encadre ata el."""
+    return f'<svg class="debuxo" data-accion="{" ".join(map(str, accion))}" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" role="img" aria-label="{alt}">{dentro}</svg>'
 
 
 def choiva(x0, y0, x1, y1, preto=.5, lonxe=.26):
@@ -377,7 +378,7 @@ def nena_busto(esq, der, antes=None, despois=None, por_diante=''):
 
 
 # ---------- A porta en arco ----------
-VAN = (482, 718, 214, 600)
+VAN = (482, 718, 228, 600)
 OLLO = (600, 400, 1000)
 
 
@@ -394,7 +395,7 @@ def folla_formas(dentro=True):
     cadro = lambda a, b, c, d: [(a, b), (c, b), (c, d), (a, d)]
     contorno = [(0, y1), (0, y0 + r)] + [(r - r * math.cos(math.pi * k / 16), y0 + r - r * math.sin(math.pi * k / 16)) for k in range(1, 16)] + [(w, y0 + r), (w, y1)]
     return [('canto', contorno, MOST_E, 12), ('folla-p', contorno, MOST, 0), ('panel', cadro(34, 456, 106, 568), MOST_E, 0), ('panel', cadro(130, 456, 202, 568), MOST_E, 0),
-            ('marco-v', redondo(118, 340, 62), PAREDE, 0), ('vidro', redondo(118, 340, 49), CEO if dentro else '#f9cf74', 0), ('cruz', cadro(115, 291, 121, 389), PAREDE, 0), ('cruz', cadro(69, 337, 167, 343), PAREDE, 0), ('pomo', redondo(212, 440, 8, 12), NATA, 0)]
+            ('marco-v', redondo(118, 352, 60), PAREDE, 0), ('vidro', redondo(118, 352, 47), CEO if dentro else '#f9cf74', 0), ('cruz', cadro(115, 305, 121, 399), PAREDE, 0), ('cruz', cadro(71, 349, 165, 355), PAREDE, 0), ('pomo', redondo(212, 440, 8, 12), NATA, 0)]
 
 
 def proxecta(puntos, ang, grosor=0):
@@ -446,24 +447,24 @@ def l0(alt):
     s += g(liña('M882 592q26 6 34 30M876 598q14 10 18 28', '#8fbdba', 7), 'chorro') + f'<ellipse cx="908" cy="640" rx="76" ry="10" fill="{AUGA}" opacity=".5"/>'
     # a porta
     s += P(arco(x0 - 22, x1 + 22, y0 - 22, y1), PAREDE) + P(arco(x0, x1, y0, y1), MOST_E) + folla(0, False)
-    s += recorta(C(600, 340, 49, '#000'), grilanda(540, 660, 306, 9, 6) + G(612, 396, tipi(False), .3))
-    s += liña('M600 291v98M551 340h98', PAREDE, 6, ' style="stroke-linecap:butt"')
+    s += recorta(C(600, 352, 47, '#000'), grilanda(540, 660, 319, 9, 6) + G(612, 408, tipi(False), .3))
+    s += liña('M600 305v94M553 352h94', PAREDE, 6, ' style="stroke-linecap:butt"')
     s += R(x0 - 44, y1 - 2, x1 - x0 + 88, 22, '#8d978f', 4)
-    s += G(424, 372, R(-24, -17, 48, 34, NATA, 6) + f'<text y="8.500" text-anchor="middle" {SERIF} font-size="24" fill="{TEAL_E}">57</text>'.replace('8.500', '8.5'))
+    s += G(424, 384, R(-24, -17, 48, 34, NATA, 6) + f'<text y="8.500" text-anchor="middle" {SERIF} font-size="24" fill="{TEAL_E}">57</text>'.replace('8.500', '8.5'))
     s += G(790, 622, par_botas(CORAL, CORAL_E), .78) + G(446, 616, paraugas(), 1.05, rot=-9)
     # o felpudo e a caixa
     s += f'<ellipse cx="340" cy="668" rx="70" ry="10" fill="{AUGA}" opacity=".4"/>'
     s += P('M470 640H730L748 676H452Z', MAD_E) + liña('M480 649H720M474 662H728', MAD, 3.5, ' stroke-dasharray="10 9"')
     s += G(600, 664, G(0, 0, caixa(196, 136, mollada=True), cls='chouta'))
     s += choiva(-900, -900, 2100, 760, .42, .24)
-    return lamina(s, alt)
+    return lamina(s, alt, (420, 200, 360, 486))
 
 
 # ---------- 1. Toc, toc, toc ----------
 def l1(alt):
     x0, x1, y0, y1 = VAN
     s = R(-1500, -900, 4200, 1600, '#f7cdb8')
-    s += grilanda(-60, 420, 60, 30, 9) + grilanda(420, 900, 60, 30, 9) + grilanda(900, 1380, 60, 30, 9)
+    s += grilanda(-60, 420, 112, 26, 9) + grilanda(420, 900, 112, 26, 9) + grilanda(900, 1380, 112, 26, 9)
     # colgadoiro
     s += R(36, 262, 250, 14, MAD_E, 7) + ''.join(C(x, 269, 7, NATA) for x in (80, 160, 240))
     s += G(98, 274, P('M-10 0Q0-8 10 0L38 40 24 58 26 156H-26L-24 58-38 40Z', MOST) + P('M-13 2Q0 24 13 2Q0-8-13 2Z', '#d99a24') + liña('M0 22V150', '#d99a24', 3) + ''.join(C(0, k, 3.5, NATA) for k in (52, 82, 112)))
@@ -481,13 +482,13 @@ def l1(alt):
     s += folla(104)
     # os golpes
     raios = lambda x, y, f: liña(''.join(f'M{n1(x + f * a)} {n1(y + b)}l{n1(f * c)} {n1(d)}' for a, b, c, d in ((0, -16, -11, -9), (-5, 0, -14, 0), (0, 16, -11, 9))), '#a8432a', 5)
-    s += g(ruido(396, 470, 'toc', 46, '#a8432a', -10, 'toc toc1') + ruido(378, 378, 'toc', 60, '#a8432a', 7, 'toc toc2') + ruido(402, 276, 'toc', 76, '#a8432a', -8, 'toc toc3'), 'antes tocs')
+    s += g(ruido(394, 476, 'toc', 46, '#a8432a', -10, 'toc toc1') + ruido(376, 390, 'toc', 60, '#a8432a', 7, 'toc toc2') + ruido(396, 292, 'toc', 74, '#a8432a', -8, 'toc toc3'), 'antes tocs')
     # a nena
     barquiño = P('M-20-4H20L13 9H-13Z', CORAL) + P('M-1-34V-6H-18Z', NATA) + P('M3-28V-6H16Z', MOST)
-    s += G(842, 648, nena(1.66, (-36, -78, -13, -98), (40, -66, 30, -44), dict(boca='o', dx=-5), dict(boca='o', dx=-5, rot=-6), por_diante=G(34, -44, barquiño, .8, rot=8)))
+    s += G(806, 648, nena(1.6, (-36, -78, -13, -98), (40, -66, 30, -44), dict(boca='o', dx=-5), dict(boca='o', dx=-5, rot=-6), por_diante=G(31, -43, barquiño, .74, rot=8)))
     # vento de fóra
     s += g(liña('M742 420q60-20 110 4t70-26M738 500q70-14 120 6', '#fffaec', 5, ' opacity=".8"'), 'refacho')
-    return lamina(s, alt)
+    return lamina(s, alt, (318, 200, 572, 500))
 
 
 def pingas(x, y, puntos, cor='#cfe3df', t=1, cls='pingas'):
@@ -505,17 +506,17 @@ ALGA_TOUCA = P('M14-196C12-214 34-222 50-214 66-212 72-198 66-188 60-192 56-200 
 # ---------- 2. Achís ----------
 def l2(alt, achis='achís!'):
     s = R(-1500, -900, 4200, 1600, '#8fbdba')
-    s += grilanda(-60, 420, 54, 30, 9) + grilanda(420, 900, 54, 30, 9) + grilanda(900, 1380, 54, 30, 9)
+    s += grilanda(-60, 420, 112, 26, 9) + grilanda(420, 900, 112, 26, 9) + grilanda(900, 1380, 112, 26, 9)
     s += G(168, 330, xanela(170, 160)) + G(1096, 612, libreria(), 1.16)
     s += chan()
     s += G(120, 638, cesto(), 1.25) + G(1236, 640, aneis(), 1.1) + G(236, 652, C(0, -20, 20, CORAL) + liña('M-18-24q18 9 36 0', NATA, 4))
-    s += f'<ellipse cx="596" cy="648" rx="226" ry="24" fill="#cfe3df"/><ellipse cx="400" cy="676" rx="42" ry="8" fill="#cfe3df" opacity=".8"/>'
-    dentro = recorta(P('M-500-900H500V-222H158V8H-158V-222H-500Z', '#000'), g(G(-22, -56, gaivota_mollada() + ALGA_TOUCA, 1.78), 'asoma'))
-    s += G(600, 648, g(caixa(330, 220, esq=124, dentro=dentro, mollada=True), 'chouta'), cls='treme')
-    s += pingas(600, 420, ((-210, -90), (-150, -170), (-80, -210), (90, -205), (165, -160), (215, -80), (-250, -20), (250, -10), (20, -235)), '#e8f3f1', 1.3)
-    s += G(864, 656, g(nena_sentada((-40, -44, -17, -68), (40, -44, 17, -68), dict(boca='o', dx=-6), dict(boca='aberta', dx=-6, rot=-7)), '', ' transform="scale(1.62)"'))
-    s += ruido(392, 452, achis, 54, '#a8432a', -9, 'ruido-a a1') + ruido(836, 372, achis, 72, '#a8432a', 8, 'ruido-a a2') + ruido(396, 326, achis, 92, '#a8432a', -10, 'ruido-a a3')
-    return lamina(s, alt)
+    s += f'<ellipse cx="572" cy="648" rx="212" ry="23" fill="#cfe3df"/><ellipse cx="388" cy="676" rx="40" ry="8" fill="#cfe3df" opacity=".8"/>'
+    dentro = recorta(P('M-500-900H500V-206H144V-3H-144V-206H-500Z', '#000'), g(G(-20, -52, gaivota_mollada() + ALGA_TOUCA, 1.66), 'asoma'))
+    s += G(572, 648, g(caixa(302, 204, esq=124, dentro=dentro, mollada=True), 'chouta'), cls='treme')
+    s += pingas(572, 430, ((-200, -90), (-140, -170), (-76, -210), (86, -205), (156, -160), (205, -80), (-236, -20), (236, -10), (18, -235)), '#e8f3f1', 1.25)
+    s += G(812, 656, g(nena_sentada((-40, -44, -17, -68), (40, -44, 17, -68), dict(boca='o', dx=-6), dict(boca='aberta', dx=-6, rot=-7)), '', ' transform="scale(1.56)"'))
+    s += ruido(388, 462, achis, 50, '#a8432a', -9, 'ruido-a a1') + ruido(792, 384, achis, 66, '#a8432a', 8, 'ruido-a a2') + ruido(398, 300, achis, 80, '#a8432a', -10, 'ruido-a a3')
+    return lamina(s, alt, (330, 214, 554, 486))
 
 
 # ---------- 3. A toalla ----------
@@ -552,7 +553,7 @@ def l3(alt):
     s += G(856, 656, nena(1.62, (-44, -92, -66, -104), (-6, -62, -58, -66), dict(boca='sorriso', dx=-6), dict(boca='aberta', dx=-6, rot=-5)))
     s += G(700, 520, G(0, 0, toalla(120, 128)), cls='toalla')
     s += G(856, 656, C(-66, -104, 7.5, P1) + C(-58, -66, 7.5, P1), 1.62)
-    return lamina(s, alt)
+    return lamina(s, alt, (364, 208, 552, 492))
 
 
 # ---------- 4. O barco ----------
@@ -572,7 +573,7 @@ def cee():
     """A mesma rúa do porto de Contacto, de día e vista desde o mar. O faro da gaivota non está aí."""
     s, y = E.cidade(False)
     s = _sen_grupo(s, '<g transform="translate(1392 ')
-    return s
+    return re.sub(r'<path d="M1250 [^>]*/>', '', s)
 
 
 def nube(x, y, s=1, c=NATA):
@@ -587,7 +588,7 @@ def l4(alt):
     s = R(-1500, -900, 4200, 1600, '#cfe3df') + C(842, 268, 46, '#fce6ad')
     s += g(nube(212, 300, 1) + nube(1010, 262, 1.15) + nube(460, 120, 1.1) + nube(800, 70, .9), 'nubes')
     s += g(G(0, 0, P('M-160 6q60-34 150-34t190 34Z', '#79aaab') + G(8, -22, faro_lonxe(104))), 'illa', ' transform="translate(1040 440)"')
-    s += G(600, 440, g(G(-236, -178, cee(), .5), 'cee'))
+    s += G(600, 440, g(G(-88, -178, cee(), .5), 'cee'))
     s += R(-1500, 436, 4200, 400, '#79aaab') + ondas_trazo(458, 170, '#cfe3df', w=3, op=.8, dy=14)
     s += g(P(onda_d(528, 7, 150), '#5f9599'), 'corre c1')
     tea = g(toalla(196, 122), 'vela-toalla')
@@ -597,7 +598,7 @@ def l4(alt):
     s += G(596, 652, g(caixa(270, 158, esq=140, dentro=barco + gente), 'abanea'), cls='avanza')
     s += g(P(onda_d(622, 10, 190), TEAL) + ondas_trazo(656, 190, '#5f9599', x0=-1500, x1=2700, w=4, dy=0), 'corre c2') + g(P(onda_d(672, 12, 240), TEAL_E), 'corre c3')
     s += g(liña('M250 300q70-34 150-8t120-34q26-20 6-34t-30 10M300 372q80-22 170 0M210 424q60 20 140-4t96-10', NATA, 7), 'sopro')
-    return lamina(s, alt)
+    return lamina(s, alt, (352, 196, 538, 504))
 
 
 # ---------- 5. Do revés ----------
@@ -640,9 +641,9 @@ def l5(alt):
     s += G(790, 470, g(peixe(MOST), ''), cls='peixe-voa') + pingas(752, 440, ((-120, -110), (-70, -170), (0, -190), (70, -170), (130, -100), (160, -30), (-160, -40)), '#8fbdba', 1.4)
     s += g(salpicaduras(((534, 292), (590, 292), (668, 292), (726, 292))) + g(liña('M405 476v15M856 476v15M411 540v11M850 552v11', '#dcebe8', 5), 'pinga-beira'), 'despois')
     molla = liña('M-46-6v9M-20 0v8M30-1v9M50-8v8', '#8fbdba', 4) + P('M-30-58c4 6 5 8 5 11a5 5 0 0 1-10 0c0-3 1-5 5-11ZM22-40c3 5 4 7 4 9a4 4 0 0 1-8 0c0-2 1-4 4-9Z', '#e8f3f1')
-    s += f'<ellipse class="despois" cx="782" cy="630" rx="84" ry="7" fill="{AUGA}" opacity=".45"/>'
-    s += g(G(774, 628, g(G(62, -12, maleta(), .92, rot=5) + cangrexo(-3, 'muda') + g(molla, 'molla-c'), 'paso', '') , .98), 'chega') + beira_mar
-    return lamina(s, alt)
+    s += f'<ellipse class="despois" cx="772" cy="630" rx="96" ry="7" fill="{AUGA}" opacity=".45"/>'
+    s += g(G(746, 628, g(cangrexo(-3, 'muda') + G(92, 1, maleta(), 1.02, rot=4) + g(molla, 'molla-c'), 'paso', '') , .98), 'chega') + beira_mar
+    return lamina(s, alt, (400, 206, 512, 494))
 
 
 # ---------- 6. Estrelas ----------
@@ -693,21 +694,21 @@ def l6(alt):
     # o polbo, detrás da gaivota: só se lle ven os ollos ata que hai luz
     olla = lambda e, cls: g(ollos_polbo(e), cls)
     medo = g(P(CORPO_P, '#1b3a45') + ''.join(liña(d, '#1b3a45', 16) for d in ('M-30-34C-52-24-50-2-28-2', 'M30-34C52-24 50-2 28-2')), 'escuro')
-    calma = g(''.join(liña(d, '#e58f6f', 16) for d in ('M-28-30C-56-24-66-4-46 2', 'M-20-18C-34 2-20 8-4 4')) + polbo(True, None, False, False), 'claro')
-    s += G(340, 646, g(medo + calma + g(liña('M-6-42q3-5 6 0t6 0', NATA, 3.2), 'boca-medo') + g(liña('M-7-44q7 6 14 0', T, 3.4), 'boca-calma') + olla('asustado', 'ol0') + olla('aberto', 'ol2') + olla('medio', 'ol4') + olla('durmido', 'ol6'), 'encolle'), .98)
-    s += G(434, 652, g(gaivota_fofa(None) + G(32, -120, testa('fofa'), cls='antes') + G(32, -120, testa('resignada'), cls='despois'), 'bafo'), .7)
+    calma = g(''.join(liña(d, '#e58f6f', 16) for d in ('M-28-30C-48-24-54-2-36 2', 'M-20-18C-34 2-20 8-4 4')) + polbo(True, None, False, False), 'claro')
+    s += G(356, 646, g(medo + calma + g(liña('M-6-42q3-5 6 0t6 0', NATA, 3.2), 'boca-medo') + g(liña('M-7-44q7 6 14 0', T, 3.4), 'boca-calma') + olla('asustado', 'ol0') + olla('aberto', 'ol2') + olla('medio', 'ol4') + olla('durmido', 'ol6'), 'encolle'), .98)
+    s += G(448, 652, g(gaivota_fofa(None) + G(32, -120, testa('fofa'), cls='antes') + G(32, -120, testa('resignada'), cls='despois'), 'bafo'), .7)
     abrazo = lambda d, n: f'<path class="abrazo b{n}" d="{d}" fill="none" stroke="{("#e58f6f", "#d97f60", "#e58f6f")[n - 1]}" stroke-width="15" stroke-linecap="round" pathLength="1"/>'
-    s += abrazo('M342 618C372 654 430 660 476 634 492 624 486 606 474 612', 1) + abrazo('M346 596C376 624 420 630 456 616 470 608 464 594 454 599', 2) + abrazo('M352 556C372 516 410 498 446 510 460 516 456 532 444 528', 3)
-    s += g(ruido(330, 482, 'z', 34, '#8fbdba', -8, 'zz z1') + ruido(352, 452, 'z', 44, '#8fbdba', 6, 'zz z2') + ruido(326, 414, 'z', 56, '#8fbdba', -6, 'zz z3'), 'despois')
-    s += G(842, 654, g(nena_sentada((-42, -46, -60, -62), (36, -34, 30, -14), dict(boca='sorriso', dx=-6), dict(boca='sorriso', dx=-6, rot=-7), G(-60, -62, liña('M0 6-16-18', MAD_E, 6), cls='antes')), '', ' transform="scale(1.46)"'))
+    s += abrazo('M358 618C388 654 444 660 490 634 506 624 500 606 488 612', 1) + abrazo('M362 596C392 624 434 630 470 616 484 608 478 594 468 599', 2) + abrazo('M368 556C388 516 424 498 460 510 474 516 470 532 458 528', 3)
+    s += g(ruido(338, 486, 'z', 34, '#8fbdba', -8, 'zz z1') + ruido(362, 460, 'z', 42, '#8fbdba', 6, 'zz z2') + ruido(334, 428, 'z', 52, '#8fbdba', -6, 'zz z3'), 'despois')
+    s += G(828, 654, g(nena_sentada((-40, -46, -52, -62), (36, -34, 30, -14), dict(boca='sorriso', dx=-6), dict(boca='sorriso', dx=-6, rot=-7), G(-52, -62, liña('M0 6-14-18', MAD_E, 6), cls='antes')), '', ' transform="scale(1.46)"'))
     s += G(566, 692, G(66, -4, maleta(), .9, rot=6) + cangrexo(-4), .54)
-    return lamina(s, alt)
+    return lamina(s, alt, (286, 212, 610, 488))
 
 
 # ---------- 7. O feixe ----------
 FOCO = (424, 360)
 # a cría, a nai, o polbo e a casa: a onde hai que apuntar
-ALVOS = ((522, 654), (786, 496), (838, 640), (806, 348))
+ALVOS = ((522, 654), (766, 498), (822, 640), (800, 348))
 
 def feixe_d(ang, medio=7.5, longo=1700, x=FOCO[0], y=FOCO[1]):
     a, m = math.radians(ang), math.radians(medio)
@@ -722,7 +723,7 @@ def l7(alt, frases=None):
     fisterra = 'M476 470q34-26 62-22t40 22Z'
     casas = lambda c, on, esc: ''.join(G(x, 398, E.edificio(w, h, c, p, k, False, a if on else (), escuro=esc)) for x, w, h, p, k, a in ((922, 58, 92, 3, 2, (1,)), (988, 60, 124, 4, 2, (3, 4)), (1056, 56, 80, 3, 2, (0,)), (1122, 62, 136, 5, 2, (2, 7)), (1192, 60, 100, 3, 2, (5,)), (1262, 62, 122, 4, 2, (1, 6)), (1334, 60, 88, 3, 2, ())))
     defs = f'<defs><g id="a-cria">{balea_cria()}</g><g id="a-cria-x">{balea_cria(True, True)}</g><g id="a-nai">{balea()}</g><g id="a-nai-x">{balea(True, True)}</g><g id="a-polbo">{polbo_durmido()}</g><g id="a-casa">{casa_mini(.74)}</g></defs>'
-    pos = (('cria', 520, 678, .4, 1), ('nai', 790, 528, .62, -1), ('polbo', 838, 674, .6, 1), ('casa', 806, 398, 1, 1))
+    pos = (('cria', 520, 678, .4, 1), ('nai', 770, 530, .62, -1), ('polbo', 822, 674, .58, 1), ('casa', 800, 398, 1, 1))
     usa = lambda k, x='': f'<g transform="translate({pos[k][1]} {pos[k][2]}) scale({n1(pos[k][3] * pos[k][4]) if pos[k][3] == 1 else round(pos[k][3] * pos[k][4], 2)} {pos[k][3]})"><use href="#a-{pos[k][0]}{x}"/></g>'
     # noite pechada
     s = defs + R(-1500, -900, 4200, 1600, NEGRA) + R(-1500, 470, 4200, 400, '#0e2730') + ondas_trazo(498, 170, '#16353f', w=3.5, dy=30) + ondas_trazo(592, 210, '#16353f', w=4, dy=34)
@@ -733,7 +734,7 @@ def l7(alt, frases=None):
     noite_p = polbo_durmido()
     for a, b in (('#e58f6f', '#1b3a45'), ('#d97f60', '#1f414c'), (CORAL, '#1f414c'), (NATA, '#22454f'), (CART_E, '#1b3a45'), (CART, '#22454f'), (T, '#0f2a33')):
         noite_p = noite_p.replace(a, b)
-    s += g(G(520, 678, balea_cria(False), .4), 'sombra s0') + g(f'<g transform="translate(790 528) scale(-.62 .62)">{balea(False)}</g>', 'sombra s1') + g(G(838, 674, noite_p, .6), 'sombra s2') + g(G(806, 398, escura), 'sombra s3')
+    s += g(G(520, 678, balea_cria(False), .4), 'sombra s0') + g(f'<g transform="translate(770 530) scale(-.62 .62)">{balea(False)}</g>', 'sombra s1') + g(G(822, 674, noite_p, .58), 'sombra s2') + g(G(800, 398, escura), 'sombra s3')
     # o mesmo mundo, con luz: só se ve dentro do feixe
     luz = R(-1500, -900, 4200, 1600, '#4b7781') + ''.join(nube(x, y, e, '#79aaab') for x, y, e in ((700, 262, .8), (980, 226, 1), (560, 180, .9), (840, 120, 1), (1240, 280, 1)))
     luz += R(-1500, 470, 4200, 400, TEAL) + ondas_trazo(498, 170, '#8fbdba', w=3.5, dy=30) + ondas_trazo(592, 210, '#8fbdba', w=4, dy=34)
@@ -745,9 +746,9 @@ def l7(alt, frases=None):
     auga_l = lambda x, y, w: f'<ellipse cx="{x}" cy="{y}" rx="{w}" ry="{n1(w * .13)}" fill="{TEAL_E}"/>' + liña(f'M{n1(x - w * .7)} {y + 4}q8-7 16 0t16 0M{n1(x + w * .36)} {y + 3}q8-7 16 0t16 0', AUGA, 3)
     s += g(P('M690 430C706 414 726 404 756 398 800 392 846 394 878 400 900 408 912 420 922 432 850 452 760 452 690 430Z', '#5d7a52') + usa(3), 'atopado a3')
     chafariz = lambda x, y, e: g(liña(f'M{x} {y}q-3-26-24-30M{x} {y}q3-26 24-30M{x} {y}v-34', '#cfe3df', 5), 'chafariz', f' style="transform-origin:{x}px {y}px"')
-    s += g(g(g(usa(1), 'soa') + g(usa(1, '-x') + chafariz(786, 456, 1), 'xunta') + auga_l(800, 529, 114), 'nada nai'), 'atopado a1')
+    s += g(g(g(usa(1), 'soa') + g(usa(1, '-x') + chafariz(766, 458, 1), 'xunta') + auga_l(780, 531, 114), 'nada nai'), 'atopado a1')
     s += g(g(g(usa(0), 'soa') + g(usa(0, '-x') + chafariz(524, 630, .6), 'xunta') + auga_l(518, 679, 58), 'nada cria'), 'atopado a0')
-    s += g(usa(2) + auga_l(838, 676, 70) + ruido(878, 596, 'z', 22, '#8fbdba', 8, 'zz z1') + ruido(894, 572, 'z', 30, '#8fbdba', -6, 'zz z2'), 'atopado a2')
+    s += g(usa(2) + auga_l(822, 676, 68) + ruido(860, 598, 'z', 22, '#8fbdba', 8, 'zz z1') + ruido(876, 574, 'z', 30, '#8fbdba', -6, 'zz z2'), 'atopado a2')
     s += g(casas('#234750', True, '#17323a').replace('#8d978f', '#2b4d56').replace('#8c4a3a', '#2b4d56'), 'despois vila-7')
     # o faro
     s += P('M-1500 800V640C-600 640 40 650 180 640 270 632 320 642 400 650 450 654 462 676 470 800Z', '#122f39') + liña('M-1500 640C-600 640 40 650 180 640 270 632 320 642 400 650 440 653 456 668 462 696', '#1d414c', 6)
@@ -762,7 +763,7 @@ def l7(alt, frases=None):
     s += G(466, 393, G(66, -4, maleta(), .9, rot=6) + cangrexo(4), .3) + G(398, 294, g(gaivota_c(), 'contenta'), .56)
     s += g(''.join(astro(r.randint(300, 900), r.randint(16, 190), 6 + k % 4) for k in range(14)) + ''.join(astro(r.randint(480, 1290), r.randint(208, 300), 5 + k % 4) for k in range(14)) + ''.join(astro(r.randint(-90, 280), r.randint(210, 460), 5 + k % 4) for k in range(9)), 'despois ceo-7')
     alvos = ' '.join(f'{x} {y}' for x, y in ALVOS)
-    return lamina(s, alt).replace('<svg ', f'<svg data-foco="{FOCO[0]} {FOCO[1]}" data-alvos="{alvos}" ', 1)
+    return lamina(s, alt, (290, 202, 610, 498)).replace('<svg ', f'<svg data-foco="{FOCO[0]} {FOCO[1]}" data-alvos="{alvos}" ', 1)
 
 
 # ---------- 8. Case baleira ----------
@@ -782,10 +783,10 @@ def l8(alt):
     # a mesa da merenda
     vaso = P('M-14-40h28l-4 40h-20Z', '#eef5f3') + P('M-12.500-26h25l-2.500 24h-20Z'.replace('.500', '.5'), NATA)
     prato = f'<ellipse cy="-4" rx="44" ry="8" fill="{AUGA}"/>'
-    s += G(806, 540, nena_busto((-46, -30, -22, -40), (42, -24, 30, -6), dict(boca='sorriso', dx=-6), dict(boca='o', dx=-7, rot=-6)) + liña('M-15-72.5q9-6 18 0', '#fff', 5), 1.52)
-    s += G(806, 640, mesa(262, 104, CORAL))
-    s += G(806, 530, G(-88, 0, prato + ''.join(C(x, -8, 2.4, CART_E) for x in (-22, -8, 4, 20))) + G(84, 0, vaso) + G(-34, -62, P('M-19-9H19V7Q0 13-19 7Z', '#c98f4f') + P('M-15-13H15V-7H-15Z', '#5d3b22'), rot=-10))
-    s += G(806, 540, C(-22, -40, 7.5, P1) + C(30, -6, 7.5, P1), 1.52)
+    s += G(772, 540, nena_busto((-46, -30, -22, -40), (42, -24, 30, -6), dict(boca='sorriso', dx=-6), dict(boca='o', dx=-7, rot=-6)) + liña('M-15-72.5q9-6 18 0', '#fff', 5), 1.52)
+    s += G(772, 640, mesa(226, 104, CORAL))
+    s += G(772, 530, G(-74, 0, prato + ''.join(C(x, -8, 2.4, CART_E) for x in (-22, -8, 4, 20))) + G(80, 0, vaso) + G(-34, -62, P('M-19-9H19V7Q0 13-19 7Z', '#c98f4f') + P('M-15-13H15V-7H-15Z', '#5d3b22'), rot=-10))
+    s += G(772, 540, C(-22, -40, 7.5, P1) + C(30, -6, 7.5, P1), 1.52)
     # a caixa: a mesma, con todo o que lle pasou
     ocos = ((-88, -130, 21, -10), (-50, -84, 24, 8), (-90, -36, 18, 20), (56, -132, 22, 14), (6, -52, 22, -6), (90, -98, 20, -16))
     buracos = ''.join(P(estrela(x, y, q, a), CART_D) for x, y, q, a in ocos)
@@ -797,10 +798,10 @@ def l8(alt):
     fogar = g(fogar + g(cortina(-50, -84, 24) + cortina(56, -132, 22) + testo(6, -26) + testo(90, -76), 'enfeites'), 'fogar')
     calcetin = lambda x, y, c, r: G(x, y, P('M-4 0H5V11Q5 14 9 15T9 21H0Q-4 20-4 14Z', c) + P('M-4 0H5V4H-4Z', NATA) + R(-1.5, -5, 4, 8, MAD_E, 1), rot=r)
     corda = g(liña('M-176-272Q-4-238 166-278', MAD_E, 3) + ''.join(calcetin(x, y, c, r) for x, y, c, r in ((-138, -263, TEAL, 5), (-108, -258, CORAL, -4), (-78, -255, MOST, 3), (-48, -253, TEAL, -3), (40, -256, CORAL, 4), (70, -259, MOST, -5), (100, -263, TEAL, 3), (130, -268, CORAL, -3))), 'tendal')
-    dentro = corda + recorta(P('M-500-900H500V-172H120V8H-120V-172H-500Z', '#000'), g(G(84, -158, maleta(True), .98, rot=4), 'asoma-m') + g(G(-22, -122, cangrexo(-3, 'aberta'), 1.12), 'asoma-c'))
+    dentro = corda + recorta(P('M-500-900H500V-172H120V-3H-120V-172H-500Z', '#000'), g(G(84, -158, maleta(True), .98, rot=4), 'asoma-m') + g(G(-22, -122, cangrexo(-3, 'aberta'), 1.12), 'asoma-c'))
     corpo_c = caixa(250, 170, esq=116, der=112, dentro=dentro, mollada=True, cara=buracos + ollo(-50, -84, 1) + ollo(6, -52, 2) + fogar + P('M-118-168q10 22 2 44 10 8 4 26-12-6-12-24-6-22 6-46Z', ALGA))
-    s += f'<ellipse cx="500" cy="654" rx="150" ry="13" fill="#c08f4e" opacity=".5"/>' + G(500, 652, g(g(corpo_c, 'chouta'), '', ' transform="rotate(-3) skewX(4)"'))
-    return lamina(s, alt)
+    s += f'<ellipse cx="486" cy="654" rx="150" ry="13" fill="#c08f4e" opacity=".5"/>' + G(486, 652, g(g(corpo_c, 'chouta'), '', ' transform="rotate(-3) skewX(4)"'))
+    return lamina(s, alt, (284, 206, 614, 494))
 
 
 # ---------- 9. A última ----------
@@ -810,18 +811,21 @@ def l9(alt):
     traz = f' stroke="{CART_E}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="15 13" fill="none"'
     k = lambda p: f'<path d="{p}"{traz}/>'
     s = k(f'M{-w / 2} {-h}H{w / 2}V0H{-w / 2}Z') + k(solapa_d(-1, w, h, ang, d, e)) + k(solapa_d(1, w, h, ang, d, e)) + k(f'M{-w / 2 + e} {-h - d}H{w / 2 - e}')
-    oco = f'<svg class="debuxo" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">{G(x, y, s, cls="recorte")}</svg>'
+    oco = f'<svg class="debuxo" data-accion="350 266 500 340" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">{G(x, y, s, cls="recorte")}</svg>'
     beira = lambda cls, vw, vh, dentro: f'<svg class="beira {cls}" viewBox="0 0 {vw} {vh}" aria-hidden="true"><g class="asomado">{dentro}</g></svg>'
     # a gaivota, desde a esquerda
-    gv = G(-34, 196, P('M-60 40V-70C-30-96 20-104 62-112 96-120 112-92 92-72 60-44 30-10-10 40Z', NATA, f' stroke="#eadfc2" stroke-width="5"') + G(74, -96, testa(), 1.16) + P('M-60-6C-24-24 0-14 14 8L-10 40H-60Z', PLUMA))
+    traza = f' stroke="{PLUMA}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"'
+    crista = 'M-20-14-35-27-19-26-26-46-8-31-4-51 6-30 19-43 17-19Z'
+    gv = G(0, 200, P('M-60 60V-30C-30-52 14-58 40-84 62-108 116-118 122-84 126-44 86 14 40 60Z', NATA, traza) + P('M-60-14C-26-34 28-30 58-6 34 22 0 44-60 52Z', PLUMA) + liña('M-40 6q30-10 62 0M-40 24q22-6 42 0', '#7f9d9f', 4.5)
+           + G(98, -104, P(crista, NATA, traza) + C(0, 0, 26, NATA, traza) + P(crista, NATA) + C(0, 0, 25, NATA) + P('M-22 8 8 23 18 40-30 40Z', NATA) + PICO + C(-3, 11, 6.5, CORAL, ' opacity=".5"') + g(C(9, -7, 5.4, T), 'meniñas'), 1.22))
     # o cangrexo, desde a dereita
-    cg = G(118, 176, cangrexo(-5), 1.3)
+    cg = G(126, 176, cangrexo(-5), 1.3)
     # o polbo, pendurado de arriba
     pb = G(120, -34, g(''.join(liña(d2, '#e58f6f', 17) for d2 in ('M-40-20C-70-46-74-92-60-112-50-124-38-112-46-102', 'M40-20C70-46 78-84 66-108 58-122 44-112 52-100', 'M-54-8C-92-22-104-56-96-76-88-88-76-80-82-70', 'M54-8C92-26 108-50 100-70')) + P('M-46-8C-58-84-36-128 0-128S58-84 46-8Z', '#e58f6f') + C(-22, -108, 5, NATA, ' opacity=".55"') + C(-6, -116, 3.5, NATA, ' opacity=".55"') + C(26, -102, 4, NATA, ' opacity=".55"')
            + C(-31, -48, 6.5, CORAL, ' opacity=".6"') + C(31, -48, 6.5, CORAL, ' opacity=".6"') + C(-16, -66, 12, NATA) + C(16, -66, 12, NATA) + g(C(-16, -70, 5.4, T) + C(16, -70, 5.4, T), 'meniñas') + liña('M-7-42q7-6 14 0', T, 3.4)), rot=180)
     # a balea pequena, desde abaixo
-    bl = G(118, 128, g(P('M-94 40C-100-68-48-116 18-116C82-116 118-74 118-14L116 40Z', AUGA) + P('M10 40C6-10 66-32 118-20L116 40Z', NATA) + liña('M44 40v-52M70 40v-60M94 40v-61', AUGA, 3.5) + C(54, -62, 19, NATA) + g(C(57, -70, 10.5, T) + C(61, -75, 3.4, NATA), 'meniñas') + liña('M58-34q16 10 34 0', T, 4.5) + C(32, -40, 10, CORAL, ' opacity=".5"')) + g(liña('M6-120q-3-20-20-22M6-120q3-20 20-22M6-120v-26', '#79aaab', 5), 'chafariz'))
-    return f'<div class="bordos" role="img" aria-label="{alt}">{oco}{beira("b-gaivota", 190, 240, gv)}{beira("b-cangrexo", 170, 180, cg)}{beira("b-polbo", 240, 170, pb)}{beira("b-balea", 250, 170, bl)}</div>'
+    bl = G(118, 128, g(P('M-94 40C-100-68-48-116 18-116C82-116 118-74 118-14L116 40Z', AUGA) + P('M10 40C6-10 66-32 118-20L116 40Z', NATA) + liña('M44 40v-52M70 40v-60M94 40v-61', AUGA, 3.5) + C(54, -62, 19, NATA) + g(C(57, -70, 10.5, T) + C(61, -75, 3.4, NATA), 'meniñas') + liña('M58-34q16 10 34 0', T, 4.5) + C(32, -40, 10, CORAL, ' opacity=".5"')) + g(liña('M6-120q-3-20-20-22M6-120q3-20 20-22M6-120v-26', '#79aaab', 5), 'chafariz') + liña('M-124 38q13-13 26 0t26 0t26 0t26 0t26 0t26 0t26 0t26 0t26 0', TEAL, 7))
+    return f'<div class="bordos" role="img" aria-label="{alt}">{oco}{beira("b-gaivota", 210, 240, gv)}{beira("b-cangrexo", 170, 180, cg)}{beira("b-polbo", 240, 170, pb)}{beira("b-balea", 250, 170, bl)}</div>'
 
 
 # ---------- Miniaturas ----------

@@ -147,6 +147,7 @@ test('contact form opens an email draft with the entered name and message', () =
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://www.xn--miudios-8za.gal/';
 const PAGES = [
+  ['conto.html', 'conto-es.html'],
   ['index.html', 'es.html'],
   ['espazo.html', 'espazo-es.html'],
   ['actividades.html', 'actividades-es.html'],
@@ -196,11 +197,11 @@ test('internal links, anchors and images resolve', () => {
   }
 });
 
-test('all pages share one style sheet and script, without the Christmas campaign', () => {
+test('all pages load the shared assets and only the story loads its own assets, without the Christmas campaign', () => {
   for (const file of ALL_PAGES) {
     const html = read(file);
-    assert.deepEqual([...html.matchAll(/<link rel="stylesheet" href="(?!https:)([^"?]+)/g)].map(match => match[1]), ['miudinos.css'], file);
-    assert.deepEqual([...html.matchAll(/<script src="([^"?]+)/g)].map(match => match[1]), ['miudinos.js'], file);
+    assert.deepEqual([...html.matchAll(/<link rel="stylesheet" href="(?!https:)([^"?]+)/g)].map(match => match[1]), file.startsWith('conto') ? ['miudinos.css', 'conto.css'] : ['miudinos.css'], file);
+    assert.deepEqual([...html.matchAll(/<script src="([^"?]+)/g)].map(match => match[1]), file.startsWith('conto') ? ['conto.js', 'miudinos.js'] : ['miudinos.js'], file);
     assert.doesNotMatch(html, /nadal|navidad|christmas|papanoel|papá noel|seasonal/i, file);
   }
 });
