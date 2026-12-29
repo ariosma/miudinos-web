@@ -1,0 +1,6 @@
+<svg class="cabo" viewBox="0 0 340 110" aria-hidden="true">
+        <path class="feixe" d="M150 16-70-14V46Z" fill="#fce6ad"/>
+        <path d="M0 110c56-4 84-30 132-42s92-6 130 12 56 28 78 30Z" fill="#2c515a"/>
+        <path d="m139 70 4-44h14l4 44Z" fill="#e8ece2"/><path d="M141.500 44h17l.9 10h-18.800Z" fill="#e77556"/>
+        <path d="M138 23h24v5h-24z" fill="#17323a"/><path d="M144 11h12v12h-12z" fill="#fce6ad"/><path d="M142 11q8-10 16 0Z" fill="#e77556"/>
+      </svg>
