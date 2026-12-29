@@ -216,6 +216,7 @@ test('ages, timetables and prices agree in both languages', () => {
     for (const expected of texts) assert.ok(text.includes(expected), `${file}: ${expected}`);
   }
   for (const file of ALL_PAGES) assert.doesNotMatch(plain(read(file)), /0 a 2 an|0 a 2 añ/, file);
+  for (const file of ALL_PAGES) assert.doesNotMatch(plain(read(file)), /\b20(?:2[7-9]|[3-9]\d)\b/, `${file} mentions a future date`);
 });
 
 test('WhatsApp and Instagram shortcuts stay visible on all screens', () => {
