@@ -1,0 +1,4 @@
+RewriteEngine On
+RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/
+RewriteCond %{HTTP_HOST} ^(?:xn--miudios-8za\.gal|(?:www\.)?miudinos\.com)$ [NC]
+RewriteRule ^ https://www.xn--miudios-8za.gal%{REQUEST_URI} [R=301,L,NE]

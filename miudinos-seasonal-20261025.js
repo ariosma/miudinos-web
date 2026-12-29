@@ -1,0 +1,88 @@
+/* Miudiños · calendario anual, Europe/Madrid. Sen cookies nin conexións externas. */
+(function (root) {
+  'use strict';
+  function seasonAt(date) {
+    const parts = new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/Madrid',month:'2-digit',day:'2-digit'}).formatToParts(date);
+    const month = Number(parts.find(p=>p.type==='month').value);
+    const day = Number(parts.find(p=>p.type==='day').value);
+    if (month===10 || (month===11 && day===1)) return 'halloween';
+    if (month===12 || (month===1 && day<=6)) return 'christmas';
+    return 'normal';
+  }
+  if (typeof module !== 'undefined' && module.exports) { module.exports = {seasonAt}; return; }
+  const preview = ['localhost','127.0.0.1'].includes(location.hostname);
+  const options = ['auto','halloween','christmas','normal'];
+  const requested = new URLSearchParams(location.search).get('theme');
+  let selection = preview && options.includes(requested) ? requested : 'auto';
+  let paused = false;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const svg = (body,view='0 0 100 100') => `<svg viewBox="${view}" aria-hidden="true" focusable="false">${body}</svg>`;
+  const pumpkin = svg('<path d="M50 23q-7-14 5-19" fill="none" stroke="#789365" stroke-width="7" stroke-linecap="round"/><ellipse cx="50" cy="57" rx="43" ry="34" fill="#d66c30"/><ellipse cx="50" cy="57" rx="27" ry="34" fill="#ee8b3c"/><ellipse cx="50" cy="57" rx="12" ry="34" fill="#f4a34e"/><path d="m28 49 9-10 7 13m12 0 7-13 9 10M30 65q20 24 40 0l-11 5-9-3-9 3Z" fill="#42283f"/>');
+  const bat = svg('<path d="M50 45 43 30l-8 10C21 21 6 26 1 15q-4 28 19 43 2-12 14-2 5-10 16 7 11-17 16-7 12-10 14 2 23-15 19-43-5 11-34 25l-8-10Z" fill="currentColor"/><circle cx="45" cy="45" r="2" fill="#f6d59e"/><circle cx="55" cy="45" r="2" fill="#f6d59e"/>');
+  const ghost = svg('<path d="M20 87V40a30 30 0 0 1 60 0v47L65 77 50 88 35 77Z" fill="#fff8e7"/><ellipse cx="40" cy="43" rx="4" ry="6" fill="#553c5c"/><ellipse cx="60" cy="43" rx="4" ry="6" fill="#553c5c"/><path d="M43 58q7 9 14 0" stroke="#553c5c" stroke-width="3" fill="none"/><circle cx="28" cy="53" r="5" fill="#f2bea8"/><circle cx="72" cy="53" r="5" fill="#f2bea8"/>');
+  const tree = svg('<path d="M45 79h10v18H45" fill="#9d7653"/><path d="m50 3 28 34H64l24 27H72l24 23H4l24-23H12l24-27H22Z" fill="#608d73"/><path d="m50 3 28 34H64l24 27H72l24 23H50Z" fill="#39745c"/><path d="m50 4 18 23H32Z" fill="#e4eadc"/><g fill="#f2c976"><circle cx="38" cy="48" r="3"/><circle cx="61" cy="62" r="3"/><circle cx="30" cy="76" r="3"/></g>');
+  const moon = svg(`<defs><radialGradient id="moon-surface" cx="33%" cy="28%"><stop stop-color="#fff4ce"/><stop offset=".65" stop-color="#f2d79b"/><stop offset="1" stop-color="#d8ab6a"/></radialGradient><radialGradient id="moon-halo"><stop offset=".45" stop-color="#e5bb7b" stop-opacity=".16"/><stop offset="1" stop-color="#e5bb7b" stop-opacity="0"/></radialGradient></defs><circle cx="160" cy="150" r="145" fill="url(#moon-halo)"/><circle cx="160" cy="145" r="93" fill="url(#moon-surface)"/><path d="M200 63a93 93 0 0 1-71 169 93 93 0 0 0 71-169Z" fill="#b98d5e" opacity=".26"/><g fill="#b78a59" opacity=".22"><ellipse cx="116" cy="112" rx="16" ry="12" transform="rotate(-35 116 112)"/><circle cx="183" cy="93" r="9"/><ellipse cx="193" cy="172" rx="22" ry="18"/><circle cx="130" cy="192" r="10"/><circle cx="169" cy="138" r="6"/><circle cx="101" cy="155" r="5"/><circle cx="211" cy="132" r="8"/></g><g stroke="#fff3ce" stroke-opacity=".35" fill="none" stroke-width="2"><path d="M102 113q11-17 27-10"/><path d="M176 174q8-21 31-13"/></g><g class="moon-cloud cloud-back" fill="#695775" opacity=".55"><path d="M23 191q-3-15 19-17 3-22 24-13 15-20 34-1 20-4 24 12 31 0 34 19Z"/></g><g class="moon-cloud cloud-front" fill="#968091" opacity=".66"><path d="M151 220q-3-14 18-16 5-19 24-14 14-22 37-4 17-8 30 9 27-3 31 25Z"/></g>`, '0 0 320 300');
+  const spider = svg('<path d="M50 0v40" stroke="#b599ba" stroke-width="1.5"/><g stroke="#755782" stroke-width="3" fill="none" stroke-linecap="round"><path d="m41 53-16-9-10 9m24 6L20 60 9 71m32-6L27 77l1 13m31-37 16-9 10 9m-24 6 19 1 11 11M59 65l14 12-1 13"/></g><ellipse cx="50" cy="59" rx="16" ry="19" fill="#654575"/><circle cx="44" cy="55" r="3" fill="#fff6e7"/><circle cx="56" cy="55" r="3" fill="#fff6e7"/><circle cx="45" cy="55" r="1.3" fill="#302238"/><circle cx="55" cy="55" r="1.3" fill="#302238"/><path d="M45 65q5 5 10 0" stroke="#f4cda0" stroke-width="2" fill="none"/>');
+  const bauble = svg('<path d="M50 0v23" stroke="#b1945c" stroke-width="2"/><path d="M42 27v-6q8-8 16 0v6" fill="none" stroke="#b1945c" stroke-width="3"/><rect x="38" y="26" width="24" height="8" rx="2" fill="#d1af69"/><circle cx="50" cy="62" r="30" fill="#a44c42"/><path d="M23 49q27 15 54 0M23 75q27-15 54 0" fill="none" stroke="#e5bd73" stroke-width="2"/><path d="m50 46 3 10 10 3-10 3-3 10-3-10-10-3 10-3Z" fill="#f5dca7"/><ellipse cx="35" cy="47" rx="4" ry="7" fill="#e7a58d" opacity=".6" transform="rotate(30 35 47)"/>');
+  const gift = svg('<rect x="13" y="40" width="74" height="50" rx="5" fill="#a74b42"/><rect x="8" y="32" width="84" height="17" rx="4" fill="#be6654"/><path d="M45 32h11v58H45" fill="#e6c78c"/><path d="M50 32C17 34 13 10 28 10c12 0 21 18 22 22Zm0 0c33 2 37-22 22-22-12 0-21 18-22 22Z" fill="none" stroke="#e6c78c" stroke-width="6"/><path d="m51 34-17 22m17-22 17 22" fill="none" stroke="#e6c78c" stroke-width="5"/>');
+  const holly = svg('<path d="M51 65C28 63 12 42 10 20l17 5 8-14 10 20 18 2-13 15 7 13Z" fill="#426f52"/><path d="M50 64c23-1 40-22 42-44l-17 5-8-14-10 20-18 2 13 15-7 13Z" fill="#6c8a60"/><path d="m22 31 30 33 28-33" fill="none" stroke="#b4bb7a" stroke-width="2"/><g fill="#b55046" stroke="#f5e4c6" stroke-width="1.5"><circle cx="44" cy="66" r="9"/><circle cx="60" cy="66" r="9"/><circle cx="52" cy="80" r="9"/></g>');
+  const witch = svg(`<g transform="rotate(-6 125 95)"><path d="M20 112h197" stroke="#bd905a" stroke-width="5" stroke-linecap="round"/><path d="m207 98 27 4-5 22-28-1Z" fill="#d5ac62"/><path d="m212 102 17 4m-20 3 20 4m-23 3 20 4" stroke="#a77842" stroke-width="1.5"/><path d="m129 80 28 23 22-1 1 8-33 2-32-21" fill="#332939"/><path d="m98 54-34 37q30-9 55 12l22-22-24-28Z" fill="#8b6199"/><path d="m100 59-21 28 38 8 15-17" fill="#664a7f"/><path d="M107 65q-3 17 11 25l28 3" fill="none" stroke="#edc291" stroke-width="9" stroke-linecap="round"/><path d="m138 89 11 5" stroke="#edc291" stroke-width="7" stroke-linecap="round"/><path d="M104 25q28-1 27 23l8 5-9 4q-3 15-17 11l-14-8Z" fill="#f2cd9d"/><path d="M102 28q-18 15-7 34l13-2q-9-13 0-20" fill="#b66a46"/><path d="m111 32 4 26-18-3q-11-16 2-29" fill="#ba704c"/><path d="M113 57q7 3 12-2" fill="none" stroke="#955745" stroke-width="2" stroke-linecap="round"/><circle cx="123" cy="44" r="2" fill="#3d2c45"/><circle cx="122" cy="51" r="4" fill="#df9a7a" opacity=".6"/><path d="M85 30 109 0l7 17 16 13Z" fill="#523b68"/><path d="m91 22 34 2 4 9-43 1Z" fill="#dcaa58"/><path d="M73 36q35-17 70 0-30 15-70 0" fill="#483254"/><path d="M107 23h9v8h-9Z" fill="none" stroke="#f1d18a" stroke-width="2"/></g><g fill="#e6c98c"><path d="m43 75 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/><circle cx="20" cy="87" r="2"/><circle cx="58" cy="58" r="1.5"/></g>`, '0 0 250 140');
+  const werewolf = svg(`<path d="M35 139q2-38 26-41 29 0 34 41" fill="#657d79"/><path d="m38 130-13 26 15 7 13-27m25-4 5 29 17-5-7-29" fill="#5c6f70"/><path d="m28 156-4 9h22v-9m38 0v9h23l-9-11" fill="#a8a8a1"/><path d="M41 101 25 119 14 105" fill="none" stroke="#9a9f99" stroke-width="12" stroke-linecap="round"/><path d="M89 102 105 87 113 68" fill="none" stroke="#9a9f99" stroke-width="12" stroke-linecap="round"/><path d="m108 69-1-10m7 8 2-11m3 13 6-8" stroke="#b8bab0" stroke-width="4" stroke-linecap="round"/><path d="M40 40 30 13 54 28q16-7 31 2l22-15-5 31 7 17-7 6 4 13-14 3-6 14-17-3-16 4-9-12-15-4 5-14-6-9Z" fill="#9a9f99"/><path d="m38 25 7 20 10-9m39-9-3 18-10-10" fill="#ceaa97"/><path d="M44 62q23-20 48 0l-7 22-16 9-18-8Z" fill="#e3d8bd"/><ellipse cx="69" cy="66" rx="8" ry="5" fill="#3e3845"/><path d="M69 70v7m-12-1q12 13 24-1" stroke="#4d4351" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="m59 80 3 5 3-3m9-1 3 4 3-6" fill="#fff7e5"/><ellipse cx="51" cy="54" rx="3" ry="4" fill="#343440"/><ellipse cx="86" cy="54" rx="3" ry="4" fill="#343440"/><path d="m45 44 12-3m24 0 12 4" stroke="#727e79" stroke-width="4" stroke-linecap="round"/><path d="m53 106 12 12 13-13m-13 13-2 22" stroke="#abc0a1" stroke-width="3" fill="none"/><path d="m50 123 25 11m-25 0 25-11" stroke="#abc0a1" stroke-width="1.5" opacity=".5"/>`, '0 0 140 175');
+  const kings = svg(`<path d="M19 143h261" stroke="#c2a673" stroke-width="2" opacity=".55"/><g><path d="M24 140V99q0-24 28-24t28 24v41" fill="#9d5446"/><path d="m50 86-15 54h30L56 86" fill="#e8c87d"/><ellipse cx="52" cy="54" rx="21" ry="25" fill="#efcfa6"/><path d="M31 56q-5 30 21 43 26-13 21-43-6 20-21 10-12 9-21-10" fill="#f0e7d2"/><path d="m31 29-3-17 15 8 9-17 10 17 15-8-4 17v9H31Z" fill="#d5ac5d"/><circle cx="52" cy="28" r="3" fill="#ab5344"/><circle cx="44" cy="52" r="2" fill="#4b3940"/><circle cx="60" cy="52" r="2" fill="#4b3940"/><rect x="40" y="109" width="25" height="20" rx="3" fill="#cb9d4b"/><path d="M52 109v20" stroke="#f4dc9d" stroke-width="3"/></g><g transform="translate(95)"><path d="M24 140V99q0-24 28-24t28 24v41" fill="#4c7c71"/><path d="m50 86-15 54h30L56 86" fill="#e8c87d"/><ellipse cx="52" cy="54" rx="21" ry="25" fill="#d4a06e"/><path d="M31 57q-3 28 21 38 24-10 21-38-8 16-21 9-11 8-21-9" fill="#985d3d"/><path d="m31 29-3-17 15 8 9-17 10 17 15-8-4 17v9H31Z" fill="#d5ac5d"/><circle cx="52" cy="28" r="3" fill="#4f7d73"/><circle cx="44" cy="52" r="2" fill="#4b3940"/><circle cx="60" cy="52" r="2" fill="#4b3940"/><rect x="40" y="109" width="25" height="20" rx="3" fill="#b66451"/><path d="M52 109v20" stroke="#f4dc9d" stroke-width="3"/></g><g transform="translate(190)"><path d="M24 140V99q0-24 28-24t28 24v41" fill="#77618a"/><path d="m50 86-15 54h30L56 86" fill="#e8c87d"/><ellipse cx="52" cy="54" rx="21" ry="25" fill="#78513e"/><path d="M31 40q-3-23 21-23t21 23" fill="#f6e9cd"/><path d="M29 29h46v9H29Z" fill="#d5ac5d"/><path d="m52 6 6 9-6 9-6-9Z" fill="#d5ac5d"/><path d="m32 68 9 18 20 1 11-18q-21 14-40-1" fill="#4b3434"/><circle cx="44" cy="52" r="2" fill="#fff2da"/><circle cx="60" cy="52" r="2" fill="#fff2da"/><path d="M46 65q6 4 12 0" fill="none" stroke="#e8bd93" stroke-width="2"/><rect x="40" y="109" width="25" height="20" rx="3" fill="#749285"/><path d="M52 109v20" stroke="#f4dc9d" stroke-width="3"/></g><path d="m149 0 5 13 14 3-14 4-5 13-4-13-14-4 14-3Z" fill="#f5d18a"/>`, '0 0 300 155');
+  function apply() {
+    const theme = selection==='auto' ? seasonAt(new Date()) : selection;
+    document.documentElement.dataset.season=theme;
+    if (!document.body) return;
+    document.body.classList.toggle('season-paused',paused||reduced.matches);
+    document.querySelectorAll('[data-season-decoration]').forEach(e=>e.remove());
+    const art=document.querySelector('.hero-brand-art img');
+    if (art) {
+      if (!art.dataset.originalSrc) art.dataset.originalSrc=art.getAttribute('src');
+      art.src=theme==='normal'?art.dataset.originalSrc:`miudinos-logo-${theme}-20261025.png`;
+    }
+    if (theme!=='normal') {
+      const brand=document.querySelector('.site-header .brand');
+      const symbol=brand?.querySelector('.brand-symbol');if(symbol){if(!symbol.dataset.originalSrc)symbol.dataset.originalSrc=symbol.getAttribute('src');symbol.src=`miudinos-brand-${theme}-20261025.svg`; }
+      const hero=document.querySelector('.hero');
+      const scene=document.createElement('div'); scene.className='season-scene';scene.dataset.seasonDecoration='';scene.setAttribute('aria-hidden','true');
+      scene.innerHTML=theme==='halloween'?`<span class="season-moon illustrated-moon">${moon}</span><span class="witch-flight">${witch}</span><span class="season-werewolf">${werewolf}</span><div class="season-fog fog-one"></div><div class="season-fog fog-two"></div><span class="season-bat bat-one">${bat}</span><span class="season-bat bat-two">${bat}</span><span class="season-bat bat-three">${bat}</span><span class="season-ghost">${ghost}</span><div class="season-garden"><span>${pumpkin}</span><span>${pumpkin}</span><span>${pumpkin}</span></div>`:`<span class="season-moon"></span><div class="season-lights">${Array.from({length:18},(_,i)=>`<i style="--n:${i}"></i>`).join('')}</div><div class="season-trees">${tree}${tree}${tree}</div><span class="season-kings">${kings}</span>`;
+      hero?.append(scene);
+      const particles=document.createElement('div');particles.className='season-particles';particles.dataset.seasonDecoration='';particles.setAttribute('aria-hidden','true');
+      particles.innerHTML=Array.from({length:theme==='christmas'?20:22},(_,i)=>`<i style="--x:${(i*43+7)%100};--d:${8+i%6}s;--delay:-${i*1.7}s;--size:${theme==='christmas'?3+i%4:2+i%3}px"></i>`).join('');
+      hero?.append(particles);
+      if(theme==='halloween') {
+        document.querySelectorAll('main > .section').forEach((section,i)=>{
+          const ornament=document.createElement('div');ornament.dataset.seasonDecoration='';ornament.className='section-season-art section-art-'+i%3;ornament.setAttribute('aria-hidden','true');
+          ornament.innerHTML=i%3===0?spider:i%3===1?ghost:pumpkin;section.append(ornament);
+        });
+        const ambient=document.createElement('div');ambient.dataset.seasonDecoration='';ambient.className='halloween-ambient';ambient.setAttribute('aria-hidden','true');ambient.innerHTML=Array.from({length:8},(_,i)=>`<i style="--edge:${i%2===0?'2%':'96%'};--delay:-${i*3}s;--duration:${17+i}s"></i>`).join('');document.body.append(ambient);
+        const footer=document.querySelector('.site-footer');
+        if(footer){const garden=document.createElement('div');garden.dataset.seasonDecoration='';garden.className='footer-pumpkins';garden.setAttribute('aria-hidden','true');garden.innerHTML=pumpkin+pumpkin+ghost;footer.prepend(garden);}
+      } else if(theme==='christmas') {
+        document.querySelectorAll('main > .section').forEach((section,i)=>{
+          const ornament=document.createElement('div');ornament.dataset.seasonDecoration='';ornament.className='christmas-section-art christmas-art-'+i%3;ornament.setAttribute('aria-hidden','true');ornament.innerHTML=i===4?kings:i%3===0?holly:i%3===1?bauble:gift;if(i===4)ornament.classList.add('kings-section-art');section.append(ornament);
+        });
+        const snow=document.createElement('div');snow.dataset.seasonDecoration='';snow.className='christmas-ambient';snow.setAttribute('aria-hidden','true');snow.innerHTML=Array.from({length:14},(_,i)=>`<i style="--edge:${i%2===0?2+i%3:94+i%3}%;--delay:-${i*1.9}s;--duration:${12+i%7}s;--flake:${3+i%3}px"></i>`).join('');document.body.append(snow);
+        const footer=document.querySelector('.site-footer');if(footer){const forest=document.createElement('div');forest.dataset.seasonDecoration='';forest.className='footer-christmas';forest.setAttribute('aria-hidden','true');forest.innerHTML=tree+gift+tree;footer.prepend(forest);}
+      }
+    }
+    if(theme==='normal'){const symbol=document.querySelector('.site-header .brand-symbol');if(symbol?.dataset.originalSrc)symbol.src=symbol.dataset.originalSrc;}
+    const footerLogo=document.querySelector('.brand-footer-logo img');
+    if(footerLogo){if(!footerLogo.dataset.originalSrc)footerLogo.dataset.originalSrc=footerLogo.getAttribute('src');footerLogo.src=theme==='normal'?footerLogo.dataset.originalSrc:`miudinos-logo-${theme}-20261025.png`;}
+    const toggle=document.querySelector('#season-motion');
+    if(toggle) {toggle.hidden=theme==='normal';toggle.setAttribute('aria-pressed',String(paused||reduced.matches));toggle.disabled=reduced.matches;const es=document.documentElement.lang==='es';toggle.textContent=reduced.matches?(es?'Movimiento reducido':'Movemento reducido'):(paused?(es?'▷ Activar efectos':'▷ Activar efectos'):(es?'Ⅱ Pausar efectos':'Ⅱ Pausar efectos'));}
+    const label=document.querySelector('#preview-season-label');
+    if(label)label.textContent={halloween:'Halloween · 1 out — 1 nov',christmas:'Nadal · 1 dec — 6 xan',normal:'Deseño habitual'}[theme];
+  }
+  apply();
+  document.addEventListener('DOMContentLoaded',()=>{
+    const motion=document.createElement('button');motion.id='season-motion';motion.type='button';motion.className='season-motion';motion.addEventListener('click',()=>{paused=!(paused||reduced.matches);if(reduced.matches)paused=true;apply();});document.body.append(motion);
+    if(preview){
+      const bar=document.createElement('aside');bar.className='season-preview';bar.setAttribute('aria-label','Vista previa das temáticas');
+      bar.innerHTML='<span class="preview-title">VISTA PREVIA</span><label for="theme-select">Temática</label><select id="theme-select"><option value="auto">Automática · data actual</option><option value="halloween">Halloween / Samaín</option><option value="christmas">Nadal</option><option value="normal">Habitual</option></select><span id="preview-season-label"></span>';
+      document.body.prepend(bar);const select=bar.querySelector('select');select.value=selection;select.addEventListener('change',()=>{selection=select.value;const url=new URL(location.href);url.searchParams.set('theme',selection);history.replaceState(null,'',url);apply();});
+    }
+    apply();setInterval(()=>{if(selection==='auto' && document.documentElement.dataset.season!==seasonAt(new Date()))apply();},60000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)apply();});reduced.addEventListener('change',apply);
+  });
+})(typeof window!=='undefined'?window:this);
