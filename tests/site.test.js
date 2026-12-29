@@ -218,19 +218,24 @@ test('ages, timetables and prices agree in both languages', () => {
   for (const file of ALL_PAGES) assert.doesNotMatch(plain(read(file)), /0 a 2 an|0 a 2 añ/, file);
 });
 
-test('WhatsApp shortcut stays visible on all screens and opens the chat', () => {
-  for (const [gl, es] of PAGES) {
-    for (const [file, label] of [[gl, 'Abrir o chat de Miudiños en WhatsApp'], [es, 'Abrir el chat de Miudiños en WhatsApp']]) {
-      const shortcut = read(file).match(/<a class="falar"[^>]*>/)?.[0];
-      assert.ok(shortcut, file);
-      assert.match(shortcut, /href="https:\/\/wa\.me\/34665369101"/);
-      assert.match(shortcut, /target="_blank" rel="noopener"/);
-      assert.ok(shortcut.includes(`aria-label="${label}"`), file);
-    }
+test('WhatsApp and Instagram shortcuts stay visible on all screens', () => {
+  const labels = [
+    { whatsapp: 'Abrir o chat de Miudiños en WhatsApp', instagram: 'Abrir o Instagram de Miudiños' },
+    { whatsapp: 'Abrir el chat de Miudiños en WhatsApp', instagram: 'Abrir el Instagram de Miudiños' }
+  ];
+  const urls = { whatsapp: 'https://wa.me/34665369101', instagram: 'https://www.instagram.com/miudinos.cee/' };
+  for (const pair of PAGES) {
+    pair.forEach((file, version) => {
+      const shortcuts = read(file).match(/<aside class="falar"[\s\S]*?<\/aside>/)?.[0];
+      assert.ok(shortcuts, file);
+      for (const network of ['whatsapp', 'instagram']) {
+        assert.ok(shortcuts.includes(`<a class="${network}" href="${urls[network]}" target="_blank" rel="noopener" aria-label="${labels[version][network]}"><svg`), `${file}: ${network}`);
+      }
+    });
   }
   const css = read('miudinos.css');
   assert.match(css.match(/\.falar \{([^}]+)\}/)?.[1], /position: fixed/);
-  assert.doesNotMatch(css, /\.falar[^{]*\{[^}]*display: none/);
+  assert.doesNotMatch(css, /\.falar(?: a| \.\w+)? \{[^}]*display: none/);
 });
 
 test('search metadata, local business data and sitemap refer to the published pages', () => {

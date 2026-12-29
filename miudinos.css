@@ -20,14 +20,16 @@
   --madeira: #d6a462;
   --titulo: "Fredoka", "Arial Rounded MT Bold", sans-serif;
   --texto: "Andika", "Trebuchet MS", sans-serif;
-  --marxe: clamp(20px, 4vw, 64px);
+  --marxe: max(clamp(20px, 4vw, 64px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --banda: calc(60px + env(safe-area-inset-bottom, 0px));
   --aire: clamp(56px, 7vw, 108px);
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-bottom: calc(var(--banda) + 12px); -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
+  padding-bottom: var(--banda);
   background: var(--papel);
   color: var(--tinta);
   font: 400 1.0625rem/1.6 var(--texto);
@@ -54,6 +56,7 @@ button { cursor: pointer; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 10px;
   min-height: 54px;
   padding: 10px 26px;
   border: 0;
@@ -133,7 +136,7 @@ button { cursor: pointer; }
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  min-height: clamp(540px, calc(100svh - 108px), 820px);
+  min-height: clamp(540px, calc(100svh - 108px - var(--banda)), 820px);
   padding-block: 40px clamp(120px, 13vw, 190px);
 }
 .portada h1 { font-size: clamp(2.9rem, 5.3vw, 5.1rem); line-height: 1; }
@@ -422,6 +425,8 @@ button { cursor: pointer; }
 .peirao .ancho { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); align-items: center; gap: clamp(28px, 5vw, 88px); padding-block: clamp(36px, 4.6vw, 72px) clamp(20px, 2.4vw, 36px); }
 .vias { display: grid; gap: 12px; justify-items: start; margin-top: 28px; }
 .vias .boton { margin-bottom: 14px; }
+.vias a:not(.boton) { display: inline-flex; align-items: center; gap: 12px; }
+.vias svg, .boton svg { flex: none; }
 .postal {
   position: relative;
   display: grid;
@@ -515,24 +520,36 @@ button { cursor: pointer; }
 .pe a:hover { text-decoration: underline; }
 .pe .ano { margin-left: auto; }
 
-/* ---------- WhatsApp sempre a man ---------- */
+/* ---------- WhatsApp e Instagram sempre a man, sen tapar o texto ---------- */
 .falar {
   position: fixed;
   z-index: 30;
-  right: clamp(14px, 2vw, 28px);
-  bottom: clamp(14px, 2vw, 28px);
-  display: grid;
-  place-items: center;
-  width: 58px;
-  height: 58px;
-  border: 3px solid var(--nata);
-  border-radius: 50%;
-  background: var(--mostaza);
-  color: var(--tinta);
-  box-shadow: 0 6px 18px #0f232959;
-  transition: transform .15s;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: var(--banda);
+  padding: 0 var(--marxe) env(safe-area-inset-bottom, 0px);
+  border-top: 4px solid var(--madeira);
+  background: var(--papel);
 }
-.falar:hover { transform: scale(1.07); }
+.falar p { margin-right: auto; font-family: var(--titulo); font-weight: 600; font-size: 1.125rem; }
+.falar a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: #fff; transition: transform .15s; }
+.falar a:hover { transform: scale(1.08); }
+.falar .whatsapp { background: #128c4b; }
+.falar .instagram { background: linear-gradient(135deg, #7638b5, #bf286e 55%, #c95127); }
+@media (min-width: 1400px) and (min-height: 461px) {
+  :root { --banda: 0px; }
+  .falar { inset: auto clamp(6px, calc((100vw - 1400px) / 2 - 66px), 28px) 26px auto; flex-direction: column; height: auto; padding: 0; border: 0; background: none; }
+  .falar p { display: none; }
+  .falar a { width: 46px; height: 46px; box-shadow: 0 0 0 3px var(--nata), 0 6px 16px 2px #0f232959; }
+  .recorrido li:last-child .lenda-recuncho { padding-right: clamp(66px, 5.8vw, 94px); }
+  .pe .ano { margin-right: 16px; }
+}
+@media (max-height: 460px) {
+  .falar { position: static; }
+  body { padding-bottom: 0; }
+}
 
 /* ---------- Pantallas medianas ---------- */
 @media (max-width: 1120px) {
@@ -601,7 +618,6 @@ button { cursor: pointer; }
   .primeira .texto { order: -1; padding-bottom: 0; }
   .primeira .chuvia { mask-image: linear-gradient(#0003 48%, #000 66%); }
   .pe .ano { margin-left: 0; width: 100%; }
-  .pe .ancho { padding-right: 60px; }
 }
 
 @media (max-width: 700px) {
