@@ -63,17 +63,23 @@
       const [lamina, debuxo] = [$('.lamina', paxina), $('.debuxo', paxina)];
       const [ancho, alto] = [lamina.clientWidth, lamina.clientHeight];
       if (!ancho || !alto) return;
-      const [ax, ay, aw, ah] = debuxo.dataset.accion.split(' ').map(Number);
-      let [esq, arriba, der, abaixo] = [0, 0, 0, 0];
       const cuberta = $('.rotulo', paxina);
+      const enColumna = getComputedStyle(libro).getPropertyValue('--en-columna').trim();
+      let [ax, ay, aw, ah] = debuxo.dataset.accion.split(' ').map(Number);
+      let [esq, arriba, der, abaixo] = [0, 0, 0, 0];
       if (cuberta) {
         // Na portada, o debuxo vai onde non hai letras: debaixo do rótulo ou á súa dereita
         const marco = lamina.getBoundingClientRect();
         const caixa = selector => $(selector, cuberta).getBoundingClientRect();
-        if (getComputedStyle(libro).getPropertyValue('--en-columna').trim()) {
+        if (enColumna) {
           arriba = caixa('p').bottom - marco.top + 8;
           abaixo = marco.bottom - caixa('.comezar').top + 8;
-        } else esq = cuberta.offsetWidth + Math.min(40, ancho * .02);
+        } else {
+          esq = cuberta.offsetWidth + Math.min(40, ancho * .02);
+          // Se hai sitio, entra tamén a fiestra acesa
+          const ancha = debuxo.dataset.ancha.split(' ').map(Number);
+          if ((ancho - esq) / ancha[2] > .72 * alto / ancha[3]) [ax, ay, aw, ah] = ancha;
+        }
       } else if (paxina.classList.contains('c-fin')) {
         const lado = Math.min(ancho, alto);
         [esq, der, arriba, abaixo] = [lado * .11, lado * .11, lado * .13, lado * .27];
@@ -191,8 +197,8 @@
     escenas.toalla = (paxina => {
       const [lamina, toalla, pluma, testa] = ['.lamina', '.toalla', '.pluma', '.testa-m'].map(selector => $(selector, paxina));
       const [cx, cy] = pluma.dataset.c.split(' ').map(Number);
-      const lista = nome => pluma.dataset[nome].split(' ').map(par => par.split(',').map(Number));
-      const [molladas, fofas] = [lista('mol'), lista('fofa')];
+      const raios = nome => pluma.dataset[nome].split(' ').map(par => par.split(',').map(Number));
+      const [molladas, fofas] = [raios('mol'), raios('fofa')];
       const total = molladas.length;
       const CENTRO = { x: 566, y: 388 };
       const REPOUSO = { x: 700, y: 520 };
@@ -336,6 +342,7 @@
       const vistos = new Set();
       let [angulo, meta, ancho, anchoMeta] = [COMEZO, COMEZO, 7.5, 7.5];
       let [viva, modo, presa, mirando, desde, antes, mexido] = [false, 'libre', -1, -1, 0, 0, 0];
+      let [pendentes, finReencontro] = [0, 0];
 
       const pintar = () => {
         const xy = (raio, graos) => `${(fx + raio * Math.cos(graos * Math.PI / 180)).toFixed(1)} ${(fy + raio * Math.sin(graos * Math.PI / 180)).toFixed(1)}`;
@@ -381,10 +388,24 @@
       };
       const xuntar = () => {
         [modo, meta, anchoMeta] = ['xuntas', XUNTAS, 11];
+        finReencontro = performance.now() + pausa(4600);
         if (quieto()) { [angulo, ancho] = [meta, 11]; pintar(); }
         agardar(pausa(500), () => paxina.classList.add('xuntas'));
         agardar(pausa(3100), () => paxina.classList.add('bico'));
-        agardar(pausa(5200), () => { anchoMeta = 7.5; if (modo === 'xuntas') modo = 'libre'; mexido = performance.now(); });
+        agardar(pausa(5000), () => {
+          [modo, anchoMeta, mexido] = ['libre', 7.5, performance.now()];
+          for (let k = 0; k < pendentes; k++) agardar(pausa(k * 1100), mover);
+          pendentes = 0;
+        });
+      };
+      // Desde o botón: a luz vai soa ata o seguinte
+      const mover = () => {
+        if (modo === 'boton') descubrir(presa);
+        if (modo === 'xuntas') { pendentes = Math.min(2, pendentes + 1); return; }
+        const k = alvos.findIndex((_, i) => !vistos.has(i));
+        if (k < 0) return;
+        [modo, presa, meta, anchoMeta] = ['boton', k, alvos[k], 7.5];
+        if (quieto()) { angulo = meta; pintar(); modo = 'libre'; descubrir(k); }
       };
       ['pointerdown', 'pointermove'].forEach(tipo => lamina.addEventListener(tipo, evento => {
         const p = punto(paxina, evento);
@@ -397,22 +418,16 @@
           frases.forEach(frase => { frase.hidden = true; });
           estrelas.forEach(estrela => estrela.classList.remove('si'));
           [angulo, meta, ancho, anchoMeta, modo, mirando, viva] = [COMEZO, COMEZO, 7.5, 7.5, 'libre', -1, false];
+          [pendentes, finReencontro] = [0, 0];
           pintar();
         },
         entrar: () => { viva = true; antes = performance.now(); mexido = 0; requestAnimationFrame(cadro); },
         sair: () => { viva = false; },
-        boton: () => {
-          if (modo === 'boton') descubrir(presa);
-          const k = alvos.findIndex((_, i) => !vistos.has(i));
-          if (k < 0) return;
-          [modo, presa, meta, anchoMeta] = ['boton', k, alvos[k], 7.5];
-          if (quieto()) { angulo = meta; pintar(); modo = 'libre'; descubrir(k); }
-        },
+        boton: mover,
         frecha: graos => apuntar(limitar(meta + graos, -42, 84)),
         paso: n => {
-          const reencontro = vistos.has(0) && vistos.has(1) && !paxina.classList.contains('xuntas') && modo !== 'xuntas';
-          if (reencontro) xuntar();
-          return n === 4 ? (reencontro ? 4400 : 900) : 0;
+          if (vistos.has(0) && vistos.has(1) && !finReencontro) xuntar();
+          return n === 4 ? Math.max(900, finReencontro - performance.now()) : 0;
         },
         propio: true
       };
@@ -525,7 +540,7 @@
       escenaDe(nova).entrar?.();
 
       // Se o botón que se premeu xa non está, o foco pasa ao seguinte que toca
-      if (foco === document.body || !libro.contains(foco) ? false : foco.closest('.paxina') === vella || foco.hidden || actual === 0) {
+      if (libro.contains(foco) && (foco.closest('.paxina') === vella || foco.hidden || actual === 0)) {
         gardaDoFoco = performance.now();
         ($('.facer:not([hidden]), .comezar', nova) || $('.le', nova)).focus({ preventScroll: true });
       }
@@ -574,9 +589,9 @@
     libro.addEventListener('keydown', evento => {
       if (evento.repeat && (evento.key === 'Enter' || evento.key === ' ') && evento.target.closest('button')) evento.preventDefault();
     });
-    let áVista = true;
+    let aVista = true;
     document.addEventListener('keydown', evento => {
-      if (evento.defaultPrevented || evento.altKey || evento.ctrlKey || evento.metaKey || evento.shiftKey || !áVista) return;
+      if (evento.defaultPrevented || evento.altKey || evento.ctrlKey || evento.metaKey || evento.shiftKey || !aVista) return;
       if (evento.target.closest?.('input, textarea, select, [contenteditable], [role="slider"], .menu')) return;
       const pasar = { ArrowRight: 1, ArrowLeft: -1 }[evento.key];
       const luz = { ArrowUp: -6, ArrowDown: 6 }[evento.key];
@@ -591,15 +606,16 @@
     });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([entrada]) => {
-        áVista = entrada.isIntersecting;
-        libro.classList.toggle('lonxe-da-vista', !áVista);
+        aVista = entrada.isIntersecting;
+        libro.classList.toggle('lonxe-da-vista', !aVista);
       }).observe(libro);
     }
 
     // Que unha liña non remate nunha raia de diálogo nin nunha palabra dunha letra
     $$('.le, .logo, .atopados li').forEach(texto => {
       const nodo = texto.firstChild;
-      nodo.data = nodo.data.replace(/—(?=\S)/g, '—\u2060').replace(/(^|\s)([aeoy]|[¿¡]?[aeoy]) (?=\S)/gi, '$1$2\u00a0').replace(/([.!?:] \S{1,2}) (?=\S)/g, '$1\u00a0');
+      const unir = frase => frase.replace(/(^|\s)([¿¡]?[aeoyáó]) (?=\S)/gi, '$1$2\u00a0');
+      nodo.data = unir(unir(nodo.data)).replace(/—(?=\S)/g, '—\u2060').replace(/([.!?:] \S{1,2}) (?=\S)/g, '$1\u00a0');
     });
     // As onomatopeas do texto, coa letra dos ruídos
     $$('[data-ruido]').forEach(texto => {

@@ -257,6 +257,10 @@ button { cursor: pointer; }
 .caixa .accions { margin-top: 16px; }
 .porque { margin-top: 32px; max-width: 34rem; }
 .porque + p { margin-top: 14px; }
+.ao-conto { display: inline-flex; align-items: center; gap: 12px; margin-top: 16px; font-family: var(--titulo); font-weight: 500; font-size: clamp(1.125rem, 1.5vw, 1.35rem); line-height: 1.25; text-wrap: balance; }
+.ao-conto svg { flex: none; overflow: visible; }
+.ao-conto .curiosa { transform: translateY(5px); transition: transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+.ao-conto:hover .curiosa, .ao-conto:focus-visible .curiosa { transform: translateY(-4px); }
 
 /* ---------- Portas ---------- */
 .corredor {

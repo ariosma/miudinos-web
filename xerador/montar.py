@@ -95,6 +95,9 @@ def boton(href, texto, cls='boton'):
 
 def datos_ld(p, l):
     blocos = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', (REPO / FICH[p][l.i]).read_text(), re.S)]
+    if p == 'conto':
+        blocos = [b for b in blocos if b.get('@type') != 'ShortStory']
+        blocos.append({'@context': 'https://schema.org', '@type': 'ShortStory', 'name': l(*TITULO), 'description': META[p][l.i][1], 'inLanguage': l.lang, 'url': BASE + FICH[p][l.i], 'isAccessibleForFree': True, 'publisher': {'@id': BASE + '#miudinos'}})
     imaxe = BASE + 'images/' + l('miudinos-compartir.jpg', 'miudinos-compartir-es.jpg')
     for b in blocos:
         if 'image' in b:
@@ -712,7 +715,7 @@ def conto(l):
         feitos = ''.join(f' p{n}' for n in range(1, pasos + 1))
         extra = ' v0 v1 v2 v3 xuntas bico' if nome == 'faro' else ''
         abre = f"""
-      <article class="paxina c-{nome} feito{feitos}{extra}" data-paxina="{nome}"{f' data-pasos="{pasos}"' if pasos else ''} role="group" aria-label="{l(f'Páxina {k + 1} de {len(CONTO)}', f'Página {k + 1} de {len(CONTO)}')}">
+      <article class="paxina c-{nome} feito{feitos}{extra}" data-paxina="{nome}"{f' data-pasos="{pasos}"' if pasos else ''} aria-label="{l(f'Páxina {k + 1} de {len(CONTO)}', f'Página {k + 1} de {len(CONTO)}')}">
         <div class="lamina">{lam}</div>"""
         if nome == 'cuberta':
             a, b, c = l(('A caixa', 'que <b>petou</b>', 'na porta'), ('La caja', 'que <b>llamó</b>', 'a la puerta'))
