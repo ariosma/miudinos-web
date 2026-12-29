@@ -76,6 +76,7 @@ button { cursor: pointer; }
 .boton:active { transform: translateY(5px); box-shadow: 0 0 0 #b97f17; }
 .boton.segundo { background: var(--nata); box-shadow: 0 5px 0 #17323a38; }
 .boton.segundo:hover { box-shadow: 0 3px 0 #17323a38; }
+.boton[hidden] { display: none; }
 .accions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 30px; }
 
 /* ---------- Cabeceira ---------- */

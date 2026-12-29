@@ -1,0 +1,400 @@
+/* ---------- A caixa que petou na porta de Miudiños ----------
+   Sen conto.js lese enteiro, cara abaixo. Con conto.js (.con-conto) é un álbum: unha páxina por pantalla. */
+.libro {
+  --cabeceira: 108px;
+  --marxe-c: max(var(--marxe), calc((100% - 1400px) / 2));
+  --lado: calc(var(--marxe-c) + 172px);
+  --franxa: 204px;
+  --arriba: 22px;
+  --abaixo: 50px;
+  position: relative;
+  overflow: hidden;
+  background: var(--papel);
+}
+.lamina { position: relative; overflow: hidden; background: var(--fondo); }
+.c-cuberta { --fondo: var(--mar); }
+.c-porta { --fondo: var(--pexego); }
+.c-achis { --fondo: var(--auga); }
+.c-toalla { --fondo: var(--luz); }
+.c-barco { --fondo: var(--brisa); }
+.c-onda { --fondo: var(--ceo); }
+.c-estrelas { --fondo: #12303b; }
+.c-faro { --fondo: #0c2129; }
+.c-caixa { --fondo: var(--salvia); }
+.c-fin { --fondo: var(--papel); }
+.debuxo { width: 100%; height: auto; overflow: visible; }
+.debuxo text { user-select: none; -webkit-user-select: none; }
+
+.franxa { width: min(860px, 100% - 2 * var(--marxe)); margin-inline: auto; padding-block: 28px clamp(48px, 7vw, 88px); }
+.le, .logo { font-size: clamp(1.3rem, 1rem + 1.1vw, 1.9rem); line-height: 1.42; text-wrap: balance; }
+.logo { margin-top: 14px; }
+:is(.le, .logo):focus-visible { outline: none; }
+.ruido { font-family: var(--titulo); font-weight: 600; font-style: normal; color: #a8432a; }
+.atopados { margin-top: 10px; font-size: clamp(1.1875rem, 1rem + .4vw, 1.375rem); line-height: 1.36; }
+.apagar { margin-top: 8px; font-size: 1.0625rem; }
+.conta, .pasar { display: none; }
+
+/* Rótulo da portada: «de Miudiños» é a placa esmaltada da casa, coma o 57 */
+.rotulo { padding: 36px var(--marxe) 12px; background: var(--mar); color: var(--papel); }
+.rotulo h1 { font-size: clamp(2.6rem, 5.5vw, 5.4rem); line-height: 1; text-wrap: initial; }
+.rotulo h1 span { display: block; }
+.rotulo h1 span:first-child { transform: rotate(-1.5deg); transform-origin: 0 100%; }
+.rotulo h1 b { display: inline-block; font-weight: inherit; color: var(--mostaza); transform: rotate(-4deg); }
+.rotulo h1 .placa {
+  position: relative;
+  width: fit-content;
+  margin: .2em 0 0 -.06em;
+  padding: .1em .62em .2em;
+  border-radius: .24em;
+  background: radial-gradient(circle at .3em 50%, #17323a66 .07em, #0000 .085em), radial-gradient(circle at calc(100% - .3em) 50%, #17323a66 .07em, #0000 .085em), var(--nata);
+  color: #2f666c;
+  font-size: .74em;
+  white-space: nowrap;
+  transform: rotate(-2deg);
+  transform-origin: .3em 50%;
+}
+.rotulo p { max-width: 24rem; margin-top: 22px; font-size: clamp(1.0625rem, 1.35vw, 1.25rem); line-height: 1.45; text-wrap: balance; }
+.rotulo .boton { margin-top: 26px; }
+.rotulo :focus-visible { outline-color: var(--papel); }
+
+/* ---------- O álbum ---------- */
+.con-conto .libro { height: max(420px, calc(100svh - var(--cabeceira) - var(--banda))); }
+.con-conto .paxinas { height: 100%; perspective: 2600px; perspective-origin: 50% 44%; }
+.con-conto .paxinas:not(.listas) .paxina + .paxina { display: none; }
+.con-conto .paxina { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--papel); transform-origin: 0 50%; }
+.con-conto .paxina[hidden] { display: none; }
+/* conto.js pon o viewBox: a acción sempre enteira e o máis grande posible, e o fondo enche o resto */
+.con-conto .lamina { flex: 1 1 0; min-height: 0; touch-action: pan-y; }
+.con-conto .debuxo { position: absolute; inset: 0; width: 100%; height: 100%; }
+.con-conto .c-faro .lamina { touch-action: none; cursor: crosshair; }
+.con-conto .paxina:not(.feito)[data-pasos]:not(.c-faro) .lamina { cursor: pointer; }
+.con-conto .c-toalla:not(.feito) .lamina { cursor: grab; }
+.con-conto .c-toalla .lamina.fregando { cursor: grabbing; }
+
+/* A franxa mide o mesmo antes e despois do xesto: conto.js calcula --franxa e --oco co texto máis longo.
+   Hai un só oco, en fluxo normal: primeiro o botón e, cando xa marchou, a frase. */
+.con-conto .franxa {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 0 clamp(44px, 5vw, 96px);
+  width: auto;
+  height: var(--franxa);
+  margin: 0;
+  padding: var(--arriba) var(--lado) var(--abaixo);
+}
+.con-conto .franxa::before { content: ""; position: absolute; left: 50%; top: calc(var(--arriba) + 2px); bottom: calc(var(--abaixo) + 2px); width: 2px; margin-left: -1px; border-radius: 1px; background: #17323a1a; }
+.xesto { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+.con-conto .xesto { flex: none; min-height: var(--oco, 0px); }
+.con-conto .logo { margin: 0; transition: opacity .3s ease-out, transform .38s cubic-bezier(.2, .8, .3, 1); }
+.con-conto .logo.agarda { opacity: 0; transform: translateY(5px); transition: none; }
+.con-conto .facer.sae { pointer-events: none; animation: marchar .2s ease-in both; }
+.con-conto .c-fin .xesto { flex-flow: row wrap; align-items: center; justify-content: flex-start; gap: 10px 24px; }
+.con-conto .c-fin .apagar { margin: 0; }
+.con-conto .medindo .paxina[hidden] { display: flex; visibility: hidden; }
+.con-conto .medindo .franxa { height: auto; }
+.con-conto .medindo :is(.facer, .logo, .atopados li)[hidden] { display: block; }
+
+/* Páxina do faro: a última frase atopada e catro estrelas de progreso */
+.con-conto .dereita-f { display: grid; gap: 10px; }
+.con-conto .achado { display: flex; align-items: center; gap: 12px; min-height: var(--achado, 0px); }
+.con-conto .atopados { margin: 0; text-wrap: balance; }
+.con-conto .conta { display: grid; flex: none; grid-template-columns: repeat(2, 17px); gap: 2px; }
+.conta i { width: 17px; height: 17px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cpath d='m0-9 2.7 5.6 6.1.8-4.5 4.3 1.2 6.1L0 4.9l-5.5 2.9 1.2-6.1-4.5-4.3 6.1-.8Z' fill='none' stroke='%2317323a' stroke-opacity='.42' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.conta i.si { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cpath d='m0-9 2.7 5.6 6.1.8-4.5 4.3 1.2 6.1L0 4.9l-5.5 2.9 1.2-6.1-4.5-4.3 6.1-.8Z' fill='%23e9ae3a' stroke='%23b97f17' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E"); animation: burato .45s cubic-bezier(.3, 1.6, .5, 1); }
+.con-conto .atopados li:not([hidden]) { animation: entrar-frase .35s cubic-bezier(.2, .8, .3, 1); }
+
+/* Pasar as páxinas: frechas, puntos e a caixiña que os vai choutando */
+.con-conto .pasar { position: absolute; z-index: 5; inset: auto 0 0; display: block; height: var(--franxa); pointer-events: none; }
+.pasar .boton { position: absolute; top: 50%; min-width: 54px; padding-inline: 18px; margin-top: -46px; pointer-events: auto; }
+.atras { left: var(--marxe-c); }
+.adiante { right: var(--marxe-c); }
+.libro .boton { touch-action: manipulation; }
+.libro .boton.segundo { background: var(--nata); box-shadow: inset 0 0 0 2px #17323a24, 0 5px 0 #17323a2b; }
+.libro .boton.segundo:hover { box-shadow: inset 0 0 0 2px #17323a24, 0 3px 0 #17323a2b; }
+.libro .boton.segundo:active { box-shadow: inset 0 0 0 2px #17323a24; }
+.libro .adiante.lista { background: var(--mostaza); box-shadow: 0 5px 0 #b97f17; }
+.libro .adiante.lista:hover { box-shadow: 0 3px 0 #b97f17; }
+.libro .adiante.lista:active { box-shadow: 0 0 0 #b97f17; }
+.puntos { --p: 9px; position: absolute; left: 50%; bottom: 19px; display: flex; justify-content: space-between; width: 208px; padding-inline: 10px; transform: translateX(-50%); }
+.puntos i { flex: none; width: var(--p); height: var(--p); border-radius: 50%; background: #17323a38; }
+.puntos i.lida { background: var(--auga); }
+.caixiña { position: absolute; left: calc(10px + var(--p) / 2 + var(--n, 0) * (100% - 20px - var(--p)) / 9); bottom: -3px; margin-left: -14px; overflow: visible; transition: left .5s cubic-bezier(.4, 0, .3, 1); }
+.caixiña .oca, .ultima .caixiña .chea { display: none; }
+.ultima .caixiña .oca { display: inline; }
+.chouta-punto .caixiña .chea { animation: chouto-punto .5s ease-out; }
+.na-cuberta .pasar { visibility: hidden; }
+
+/* A portada ocupa a pantalla enteira: rótulo á esquerda, porta e caixa á dereita */
+.con-conto .c-cuberta .lamina { position: absolute; inset: 0; }
+.con-conto .c-cuberta .rotulo { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; width: fit-content; height: 100%; padding: 0 0 2vh var(--marxe-c); background: none; pointer-events: none; }
+.con-conto .c-cuberta .rotulo > * { pointer-events: auto; }
+
+/* Debaixo do conto */
+.nota-conto { padding-block: clamp(26px, 3vw, 44px); border-top: 2px solid #17323a1f; }
+.nota-conto .ancho { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 40px; }
+.nota-conto p { max-width: 62ch; }
+.nota-conto .parar { min-height: 44px; border-color: #17323a40; background: none; color: var(--tinta); }
+.nota-conto .parar:hover { background: var(--tinta); color: var(--papel); }
+
+/* A última páxina: cada quen asoma pegado ao seu bordo e mira o oco */
+.bordos { position: relative; overflow: hidden; container-type: inline-size; }
+.con-conto .bordos { position: absolute; inset: 0; container-type: size; }
+.beira { position: absolute; width: auto; overflow: visible; }
+.b-gaivota { left: 0; bottom: 25%; height: 40cqmin; aspect-ratio: 210 / 240; }
+.b-cangrexo { right: 0; bottom: 20%; height: 27cqmin; aspect-ratio: 170 / 180; }
+.b-polbo { left: 52%; top: 0; height: 37cqmin; aspect-ratio: 240 / 170; transform: translateX(-50%); }
+.b-balea { left: 13%; bottom: 0; height: 25cqmin; aspect-ratio: 250 / 170; }
+
+/* ---------- Pantallas baixas: o libro recupera o sitio da cabeceira ----------
+   A portada cabe debaixo dela; ao abrir o conto, conto.js sobe o libro ata arriba de todo. */
+@media (max-width: 900px), (max-height: 760px) {
+  .con-conto .libro { height: calc(100svh - var(--banda)); }
+  .con-conto .libro.na-cuberta { height: max(300px, calc(100svh - var(--cabeceira) - var(--banda))); }
+}
+@media (max-width: 900px) { .libro { --cabeceira: 80px; } }
+
+/* ---------- Móbil e tableta en vertical: debuxo arriba, texto debaixo, unha fila de botóns ---------- */
+@media (max-width: 900px) and (min-height: 461px) {
+  .libro { --en-columna: 1; --arriba: 14px; --abaixo: clamp(58px, 10svh, 72px); --lado: var(--marxe); }
+  .con-conto :is(.le, .logo, .atopados) { font-size: clamp(1.1875rem, .75rem + 1.75vw, 1.75rem); line-height: 1.32; }
+  .con-conto .franxa { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+  .con-conto .franxa::before { display: none; }
+  .con-conto .xesto { justify-content: flex-start; }
+  .con-conto .dereita-f { gap: 6px; }
+  .libro .franxa .boton { min-height: 46px; padding: 8px 22px; font-size: 1.0625rem; box-shadow: 0 4px 0 #b97f17; }
+  .libro .franxa .boton.segundo { box-shadow: inset 0 0 0 2px #17323a24, 0 4px 0 #17323a2b; }
+
+  .con-conto .pasar { display: flex; align-items: center; gap: 14px; height: 54px; padding: 0 var(--marxe) 8px; }
+  .pasar .boton { position: static; flex: none; min-width: 48px; min-height: 44px; margin: 0; padding: 6px 13px; font-size: 1.0625rem; }
+  .atras { order: 1; }
+  .puntos { --p: 7px; position: relative; order: 2; flex: 0 1 208px; left: auto; bottom: auto; min-width: 0; margin-inline: auto; transform: none; }
+  .adiante { order: 3; }
+  .atras span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  .con-conto .c-cuberta .rotulo { justify-content: flex-start; width: auto; padding: 20px var(--marxe) 16px; }
+  .rotulo h1 { font-size: clamp(1.9rem, 9.4vw, 4.8rem); line-height: 1.04; }
+  .rotulo h1 span { display: inline; }
+  .rotulo h1 span:first-child { transform: none; }
+  .rotulo h1 .placa { display: inline-block; margin: .06em 0 0; vertical-align: .04em; }
+  .rotulo p { margin-top: 10px; }
+  .con-conto .c-cuberta .rotulo .boton { align-self: center; margin-top: auto; }
+}
+@media (max-width: 399px) and (min-height: 461px) {
+  .adiante span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-width: 360px) {
+  .libro { --marxe: max(16px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); --arriba: 12px; }
+  .con-conto :is(.le, .logo, .atopados) { line-height: 1.26; }
+  .con-conto .c-faro .franxa { gap: 5px; }
+  .con-conto .dereita-f { gap: 5px; }
+}
+
+/* ---------- Móbil apaisado: debuxo á esquerda e texto á dereita ---------- */
+@media (max-height: 460px) {
+  .libro { --banda: 0px; --debuxo: 57%; }
+  .con-conto .libro { height: 100svh; }
+  .con-conto .paxina:not(.c-cuberta) { flex-direction: row; }
+  .con-conto .lamina { flex: none; width: var(--debuxo); }
+  .con-conto .c-cuberta .lamina { width: auto; }
+  .con-conto .franxa { flex: 1; display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 10px; min-width: 0; height: auto; padding: 12px var(--marxe) 62px 22px; }
+  .con-conto .franxa::before { display: none; }
+  .con-conto :is(.le, .logo, .atopados) { font-size: clamp(1.1875rem, .9rem + .8vw, 1.4rem); line-height: 1.32; }
+  .libro .franxa .boton { min-height: 46px; padding: 8px 22px; font-size: 1.0625rem; }
+
+  .con-conto .pasar { left: var(--debuxo); display: flex; align-items: center; gap: 12px; height: 60px; padding: 0 var(--marxe) 10px 22px; }
+  .pasar .boton { position: static; flex: none; min-width: 48px; min-height: 44px; margin: 0; padding: 6px 13px; }
+  .pasar .boton span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .atras { order: 1; }
+  .puntos { --p: 6px; position: relative; order: 2; flex: 0 1 190px; left: auto; bottom: auto; min-width: 0; margin-inline: auto; transform: none; }
+  .adiante { order: 3; }
+
+  .rotulo h1 { width: 48vw; font-size: clamp(1.7rem, 5vw, 2.9rem); line-height: 1.06; }
+  .rotulo h1 span { display: inline; }
+  .rotulo h1 span:first-child { transform: none; }
+  .rotulo h1 .placa { display: inline-block; margin: .06em 0 0; vertical-align: .04em; }
+  .rotulo p { margin-top: 12px; font-size: 1.0625rem; }
+  .rotulo .boton { min-height: 48px; margin-top: 18px; }
+}
+
+/* ---------- Estados ---------- */
+.antes { display: inline; }
+.feito .antes, .paxina:not(.feito) .despois { display: none; }
+.con-conto .desde:not(.si) { display: none; }
+.pingas, .peixe-voa { opacity: 0; }
+.sopro, .refacho { opacity: 0; }
+
+.c-achis:not(.p3) .asoma { transform: translateY(300px); }
+.asoma { transition: transform .62s cubic-bezier(.28, 1.75, .5, 1); }
+.c-achis .ruido-a { opacity: 0; }
+.p1:not(.p2) .a1, .p2:not(.p3) .a2, .c-achis.p3 .a3 { opacity: 1; }
+
+.c-toalla:not(.feito) .testa-f, .c-toalla:not(.p2) .ala-f, .c-toalla.feito .testa-m, .c-toalla.p2 .ala-m { display: none; }
+
+.cee, .illa g { transition: transform 1.25s cubic-bezier(.25, .7, .3, 1); }
+.p1 .cee { transform: translateX(-80px) scale(.88); }
+.p2 .cee { transform: translateX(-165px) scale(.74); }
+.p3 .cee { transform: translateX(-250px) scale(.6); }
+.p4 .cee { transform: translateX(-330px) scale(.47); }
+.illa { transform: translate(1070px, 440px); transition: transform 1.25s cubic-bezier(.25, .7, .3, 1); }
+.p1 .illa { transform: translate(1034px, 441px) scale(1.1); }
+.p2 .illa { transform: translate(980px, 442px) scale(1.2); }
+.p3 .illa { transform: translate(916px, 443px) scale(1.3); }
+.p4 .illa { transform: translate(848px, 444px) scale(1.42); }
+
+.vira { transform: translate(776px, 620px) rotate(6deg); }
+.c-onda.feito .vira { transform: translate(630px, 300px) rotate(180deg); }
+.ondona { transition: transform 2.4s cubic-bezier(.4, 0, .3, 1); }
+.c-onda.feito .ondona { transform: translate(-190px, 150px); }
+.c-onda.feito .patas-5 { display: none; }
+.senta { transition: transform .5s ease-in-out .5s; }
+.c-onda.feito .senta { transform: translateY(52px); }
+.c-onda:not(.feito) .chega { display: none; }
+.chega .boca-t { opacity: 0; }
+
+.encolle { transition: transform .9s cubic-bezier(.3, 1.3, .5, 1); transform: translate(12px, 14px) scale(.8, .74); }
+.c-estrelas .claro { opacity: 0; transition: opacity .8s; }
+.p1 .encolle { transform: translate(10px, 12px) scale(.83, .79); } .p1 .claro { opacity: .2; }
+.p2 .encolle { transform: translate(8px, 10px) scale(.87, .84); } .p2 .claro { opacity: .42; }
+.p3 .encolle { transform: translate(6px, 7px) scale(.91, .9); } .p3 .claro { opacity: .62; }
+.p4 .encolle { transform: translate(3px, 4px) scale(.95, .95); } .p4 .claro { opacity: .8; }
+.p5 .encolle { transform: translate(1px, 2px) scale(.98); } .p5 .claro { opacity: .92; }
+.p6 .encolle { transform: rotate(7deg); } .p6 .claro { opacity: 1; }
+.ol2, .ol4, .ol6, .boca-calma, .p2 .ol0, .p4 .ol2, .p6 .ol4, .p3 .boca-medo { display: none; }
+.p2:not(.p4) .ol2, .p4:not(.p6) .ol4, .p6 .ol6, .p5 .boca-calma { display: inline; }
+.abrazo { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset .9s cubic-bezier(.3, .8, .3, 1), opacity .1s; }
+.p4 .b1, .p5 .b2, .p6 .b3 { stroke-dashoffset: 0; opacity: 1; }
+
+.atopado, .soa, .xunta { display: none; }
+.v0 .a0, .v1 .a1, .v2 .a2, .v3 .a3 { display: inline; }
+.v0 :is(.s0, .l0), .v1 :is(.s1, .l1), .v2 :is(.s2, .l2), .v3 :is(.s3, .l3) { display: none; }
+.paxina:not(.bico) .soa, .bico .xunta { display: inline; }
+.nada { transition: transform 2.6s cubic-bezier(.45, .05, .35, 1); }
+.xuntas .nada.nai { transform: translate(-70px, 90px); }
+.xuntas .nada.cria { transform: translate(44px, -58px); }
+
+.asoma-c { transition: transform .7s cubic-bezier(.3, 1.6, .5, 1) .75s; }
+.asoma-m { transition: transform .6s cubic-bezier(.3, 1.5, .5, 1) 1.15s; }
+.c-caixa:not(.feito) .asoma-c, .c-caixa:not(.feito) .asoma-m { transform: translateY(150px); transition: none; }
+.c-caixa:not(.feito) :is(.tendal, .fogar) { opacity: 0; }
+.c-caixa.feito .espreita { display: none; }
+.libro .feixe { opacity: .6; }
+
+/* ---------- Movemento ---------- */
+.cae { animation: caer 1.25s linear infinite; }
+.cae.lonxe { animation: caer-lonxe 1.5s linear infinite; }
+.toc { animation: toc 4.6s linear infinite both; }
+.toc2 { animation-delay: .46s; }
+.toc3 { animation-delay: .92s; }
+.c-porta:not(.feito) .folla3d { animation: petar 4.6s linear infinite; }
+.feito .refacho { animation: refacho 1.5s .25s ease-out; stroke-dasharray: 150; }
+.treme { animation: tremer 2.4s linear infinite; }
+.c-achis.p3 .treme { animation-duration: 4.8s; }
+.ruido-a { transition: opacity .1s; }
+.p1:not(.p2) .a1, .p2:not(.p3) .a2, .c-achis.p3 .a3 { animation: berro 1.7s cubic-bezier(.2, .8, .3, 1) both; }
+.salpica .pingas > g { animation: pinga .85s cubic-bezier(.2, .7, .5, 1) both; }
+.salpica .pingas { opacity: 1; }
+.c-toalla:not(.feito) .gaivota-seca { animation: tremer 2s linear infinite; }
+.sacude .gaivota-seca { animation: sacudir .9s linear; }
+.abanea { animation: abanear 2.9s ease-in-out infinite alternate; }
+.c1 { animation: correr-150 9s linear infinite; }
+.c2 { animation: correr-190 6.4s linear infinite; }
+.c3 { animation: correr-240 5.2s linear infinite; }
+.nubes { animation: abalar 14s ease-in-out infinite alternate; }
+.sopra .sopro { animation: soprar 1.15s ease-out; stroke-dasharray: 210 900; }
+.sopra .avanza { animation: avanzar 1.15s cubic-bezier(.3, .7, .3, 1); }
+.sopra .vela-toalla { animation: inchar 1.15s cubic-bezier(.3, .7, .3, 1); }
+.grimpola { transform-origin: 2px -412px; animation: abanear 1.1s ease-in-out infinite alternate; }
+.preto { animation: abalar 5s ease-in-out infinite alternate; }
+.c-onda:not(.feito) .ondona { animation: ondear 4.6s ease-in-out infinite alternate; }
+.c-onda.vai .vira { animation: virar 1.15s cubic-bezier(.4, 0, .4, 1); }
+.c-onda.vai .peixe-voa { animation: peixe 1.1s linear; }
+.c-onda.vai .chega { animation: chegar 2.5s linear .7s both; }
+.c-onda.vai .paso { animation: paso .3s linear 9 .7s; }
+.c-onda.vai .boca-t { animation: boca-triste 3.4s step-end; }
+.c-onda.vai .boca-s { animation: boca-triste 3.4s step-end reverse; }
+.molla-c { animation: pingar 1.1s ease-in infinite; }
+.pinga-beira { animation: pingar .9s ease-in infinite; }
+.con-conto .burato { animation: burato .45s cubic-bezier(.3, 1.6, .5, 1); }
+.con-conto .raio-e { animation: aparecer .5s ease-out; }
+.con-conto .ceo-e { animation: aparecer .7s .25s ease-out both; }
+.c-estrelas:not(.p3) .encolle { animation: none; }
+.c-estrelas:not(.p2) :is(.ol0, .boca-medo, .escuro) { animation: tremer-pouco .5s linear infinite; }
+.p6 .claro { animation: respirar 3.6s ease-in-out infinite alternate; }
+.zz { animation: zz 3.6s ease-in-out infinite both; }
+.z2 { animation-delay: .5s; }
+.z3 { animation-delay: 1s; }
+.bafo { animation: respirar 2.6s ease-in-out infinite alternate; }
+.pestanexa { transform-box: fill-box; transform-origin: 50% 50%; animation: pestanexar 4.4s linear infinite; }
+.pestanexa.lento { animation-duration: 6.1s; }
+.atopado { animation: aparecer .5s ease-out; }
+.bico .chafariz { animation: chafariz 2.4s ease-out infinite; }
+.bico .nada { animation: nada-xuntas 3.4s ease-in-out infinite alternate; }
+.e1 { animation: espreitar 6s linear infinite; }
+.e2 { animation: espreitar 6s linear -3s infinite; }
+.c-caixa.vai .tendal { animation: aparecer .6s 1.7s ease-out both; }
+.c-caixa.vai .acende { animation: acender .5s 1.25s linear both; }
+.c-caixa.vai .i1 { animation-delay: 1.4s; } .c-caixa.vai .i3 { animation-delay: 1.55s; } .c-caixa.vai .i4 { animation-delay: 1.7s; } .c-caixa.vai .i5 { animation-delay: 1.85s; }
+.c-caixa.vai .enfeites { animation: aparecer .5s 2s ease-out both; }
+.con-conto .c-fin .asomado { animation: asomar-x .8s cubic-bezier(.3, 1.4, .5, 1) both; }
+.con-conto .c-fin .b-gaivota .asomado { --de: translateX(-190px); animation-delay: .5s; }
+.con-conto .c-fin .b-cangrexo .asomado { --de: translateX(170px); animation-delay: 1.15s; }
+.con-conto .c-fin .b-polbo .asomado { --de: translateY(-160px); animation-delay: 1.8s; }
+.con-conto .c-fin .b-balea .asomado { --de: translateY(170px); animation-delay: 2.45s; }
+.ao-conto:hover .chouta, .ao-conto:focus-visible .chouta { animation: chouto-punto .5s ease-out; }
+
+@keyframes marchar { 0%, 45% { opacity: 1; transform: translateY(4px); box-shadow: 0 0 0 #b97f17; } 100% { opacity: 0; transform: translateY(4px) scale(.94); box-shadow: 0 0 0 #b97f17; } }
+@keyframes entrar-frase { from { opacity: 0; transform: translateX(-6px); } }
+@keyframes caer { to { transform: translate(-150px, 300px); } }
+@keyframes caer-lonxe { to { transform: translate(-90px, 180px); } }
+@keyframes toc { 0% { opacity: 0; transform: scale(.4) rotate(-14deg); } 1% { opacity: 1; } 4% { transform: scale(1.2) rotate(3deg); } 7%, 56% { opacity: 1; transform: none; } 63%, 100% { opacity: 0; transform: scale(.94); } }
+@keyframes petar { 0%, 3.4%, 10%, 13.4%, 20%, 23.4%, 100% { transform: none; } .9%, 10.9%, 20.9% { transform: translate(3px, -1px); } 2.1%, 12.1%, 22.1% { transform: translate(-2px, 1px); } }
+@keyframes refacho { from { opacity: 1; stroke-dashoffset: 150; } 60% { opacity: .9; } to { opacity: 0; stroke-dashoffset: -170; } }
+@keyframes tremer { 0%, 4%, 8%, 12%, 16%, 20%, 24%, 100% { transform: rotate(0); } 2%, 10%, 18% { transform: rotate(-1.1deg) translateX(-2px); } 6%, 14%, 22% { transform: rotate(1.1deg) translateX(2px); } }
+@keyframes tremer-pouco { 0%, 50%, 100% { transform: none; } 25% { transform: translateX(-1.6px); } 75% { transform: translateX(1.6px); } }
+@keyframes berro { 0% { opacity: 0; transform: scale(.2) rotate(-16deg); } 14% { opacity: 1; transform: scale(1.22) rotate(4deg); } 26%, 72% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-14px); } }
+@keyframes pinga { 0% { opacity: 1; transform: scale(.3); } 55% { opacity: 1; transform: translate(var(--x), var(--y)) scale(1); } 100% { opacity: 0; transform: translate(calc(var(--x) * 1.2), calc(var(--y) + 130px)) scale(.9); } }
+@keyframes sacudir { 0%, 100% { transform: none; } 12%, 36%, 60% { transform: rotate(-9deg) scale(1.03, .98); } 24%, 48%, 72% { transform: rotate(9deg) scale(1.03, .98); } 86% { transform: rotate(-3deg); } }
+@keyframes abanear { from { transform: rotate(-2.6deg); } to { transform: rotate(2.6deg) translateY(-7px); } }
+@keyframes correr-150 { to { transform: translateX(-150px); } }
+@keyframes correr-190 { to { transform: translateX(-190px); } }
+@keyframes correr-240 { to { transform: translateX(-240px); } }
+@keyframes abalar { from { transform: translateX(-9px); } to { transform: translateX(12px); } }
+@keyframes soprar { 0% { opacity: 1; stroke-dashoffset: 210; } 70% { opacity: 1; } 100% { opacity: 0; stroke-dashoffset: -460; } }
+@keyframes avanzar { 0% { transform: none; } 38% { transform: translateX(54px) rotate(-6deg); } 72% { transform: translateX(20px) rotate(2deg); } 100% { transform: none; } }
+@keyframes inchar { 0%, 100% { transform: none; } 34% { transform: skewX(-9deg) scale(1.12, .96); } 66% { transform: skewX(3deg) scale(.98, 1.02); } }
+@keyframes ondear { from { transform: translateY(8px); } to { transform: translate(16px, -8px); } }
+@keyframes virar { 0% { transform: translate(776px, 620px) rotate(6deg) scale(1.08, .86); } 12% { transform: translate(776px, 620px) rotate(9deg) scale(1.1, .82); } 52% { transform: translate(724px, 268px) rotate(112deg); } 80% { transform: translate(630px, 306px) rotate(188deg); } 91% { transform: translate(630px, 294px) rotate(177deg) scale(1.03, .96); } 100% { transform: translate(630px, 300px) rotate(180deg); } }
+@keyframes peixe { 0% { opacity: 1; transform: translate(-20px, -20px) rotate(-50deg); } 45% { opacity: 1; transform: translate(130px, -190px) rotate(30deg); } 85% { opacity: 1; } 100% { opacity: 0; transform: translate(300px, 230px) rotate(120deg); } }
+@keyframes chegar { from { transform: translateX(470px); } to { transform: none; } }
+@keyframes paso { 0%, 100% { transform: none; } 50% { transform: translateY(-7px) rotate(2.5deg); } }
+@keyframes boca-triste { 0% { opacity: 1; } 92%, 100% { opacity: 0; } }
+@keyframes pingar { 0% { opacity: 1; transform: none; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(26px); } }
+@keyframes burato { 0% { transform: scale(0) rotate(-40deg); } 100% { transform: none; } }
+@keyframes aparecer { from { opacity: 0; } }
+@keyframes acender { 0%, 40% { opacity: 0; } 50% { opacity: 1; } 65% { opacity: .2; } 80%, 100% { opacity: 1; } }
+@keyframes respirar { from { transform: scale(1); } to { transform: scale(1.018, 1.045); } }
+@keyframes zz { 0% { opacity: 0; transform: translateY(16px) scale(.7); } 30%, 70% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-14px); } }
+@keyframes pestanexar { 0%, 90%, 100% { transform: none; } 94%, 96% { transform: scaleY(.08); } }
+@keyframes chafariz { 0% { opacity: 0; transform: scaleY(.1); } 25%, 60% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-10px); } }
+@keyframes nada-xuntas { from { translate: 0 -2px; } to { translate: 0 5px; } }
+@keyframes espreitar { 0%, 44% { opacity: 1; } 47%, 97% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes asomar-x { from { transform: var(--de); } to { transform: none; } }
+@keyframes chouto-punto { 0% { transform: scale(1.12, .8); } 40% { transform: translateY(-13px) scale(.94, 1.08); } 75% { transform: scale(1.1, .88); } 100% { transform: none; } }
+@keyframes pasar-folla { from { transform: none; } to { transform: rotateY(-103deg); } }
+@keyframes escurecer { from { opacity: 0; } to { opacity: .42; } }
+@keyframes aclarar { from { opacity: .3; } to { opacity: 0; } }
+
+/* A folla vira polo lombo, á esquerda */
+.con-conto .paxina.vira-folla { z-index: 3; animation: pasar-folla .72s cubic-bezier(.5, .02, .55, 1) both; backface-visibility: hidden; will-change: transform; }
+.con-conto .paxina.volve-folla { z-index: 3; animation: pasar-folla .72s cubic-bezier(.45, 0, .5, .98) reverse both; backface-visibility: hidden; will-change: transform; }
+.vira-folla :is(*, ::before), .volve-folla :is(*, ::before) { animation-play-state: paused !important; }
+.con-conto .paxina:is(.vira-folla, .volve-folla, .debaixo)::after { content: ""; position: absolute; z-index: 6; inset: 0; background: var(--tinta); pointer-events: none; }
+.con-conto .vira-folla::after { animation: escurecer .72s ease-in both; }
+.con-conto .volve-folla::after { animation: escurecer .72s ease-out reverse both; }
+.con-conto .debaixo::after { animation: aclarar .72s ease-out both; }
+
+/* Parar as animacións tamén as para aquí: os estados cambian de golpe */
+.escampou .libro :is(*, *::before, *::after), .escampou .libro { animation: none !important; transition: none !important; }
+.lonxe-da-vista *, .lonxe-da-vista *::before { animation-play-state: paused !important; }
