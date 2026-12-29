@@ -144,58 +144,107 @@ test('contact form opens an email draft with the entered name and message', () =
   assert.equal(url.searchParams.get('body'), 'Ola, son Ana.\n\nQuería saber se hai prazas.');
 });
 
-test('static page exposes Galician booking labels, afternoon vouchers and email contact', () => {
-  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-  assert.match(html, /<html lang="gl">/);
-  assert.match(html, /<span class="step-label">Actividade<\/span>/);
-  assert.match(html, /maps\?q=42\.9564872,-9\.1886793&hl=gl/);
-  assert.match(html, /Bonos de 5, 10 ou 20 tardes/);
-  assert.match(html, /contacto@miudiños\.gal/);
-  assert.match(html, /class="mobile-contact"/);
-  const css = fs.readFileSync(path.join(__dirname, '..', 'css', 'styles.css'), 'utf8');
-  assert.match(css, /@media \(max-width: 760px\)[\s\S]*\.gallery-item img \{ height: auto; aspect-ratio: auto; object-fit: contain; \}/);
-  assert.match(css, /\.hero-scene \{[\s\S]*?width: 100%; height: auto/);
+const ROOT = path.join(__dirname, '..');
+const SITE = 'https://www.xn--miudios-8za.gal/';
+const PAGES = [
+  ['index.html', 'es.html'],
+  ['espazo.html', 'espazo-es.html'],
+  ['actividades.html', 'actividades-es.html'],
+  ['tarifas.html', 'tarifas-es.html'],
+  ['contacto.html', 'contacto-es.html'],
+  ['aniversarios-cee.html', 'cumpleanos-infantiles-cee.html'],
+  ['obradoiros-infantis-cee.html', 'talleres-infantiles-cee.html'],
+  ['campamentos-infantis-cee.html', 'campamentos-infantiles-cee.html']
+];
+const ALL_PAGES = PAGES.flat();
+const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
+const absolute = file => SITE + (file === 'index.html' ? '' : file);
+const plain = html => html.replace(/<[^>]+>/g, ' ').replace(/&nbsp;|\u2060/g, match => match === '\u2060' ? '' : ' ').replace(/\s+/g, ' ');
+
+test('every page has a Galician and a Spanish version that point to each other', () => {
+  for (const [gl, es] of PAGES) {
+    for (const [file, lang] of [[gl, 'gl'], [es, 'es']]) {
+      const html = read(file);
+      assert.match(html, new RegExp(`<html lang="${lang}">`), file);
+      assert.ok(html.includes(`<link rel="canonical" href="${absolute(file)}">`), file);
+      assert.ok(html.includes(`<link rel="alternate" hreflang="gl" href="${absolute(gl)}">`), file);
+      assert.ok(html.includes(`<link rel="alternate" hreflang="es" href="${absolute(es)}">`), file);
+      assert.ok(html.includes(`<meta property="og:url" content="${absolute(file)}">`), file);
+      assert.equal((html.match(/<h1[ >]/g) || []).length, 1, file);
+      assert.ok(html.includes(`href="${lang === 'gl' ? es : gl}" lang="${lang === 'gl' ? 'es' : 'gl'}"`), file);
+    }
+  }
+  for (const version of [0, 1]) {
+    const titles = PAGES.map(pair => read(pair[version]).match(/<title>([^<]+)<\/title>/)[1]);
+    assert.equal(new Set(titles).size, PAGES.length);
+  }
+});
+
+test('internal links, anchors and images resolve', () => {
+  for (const file of ALL_PAGES) {
+    const html = read(file);
+    for (const [, target] of html.matchAll(/ (?:href|src)="([^"]+)"/g)) {
+      if (/^(?:https?:|mailto:)/.test(target)) continue;
+      const [url, anchor] = target.split('#');
+      const destination = url.split('?')[0] || file;
+      assert.ok(fs.existsSync(path.join(ROOT, destination)), `${file} -> ${target}`);
+      if (anchor) assert.ok(read(destination).includes(`id="${anchor}"`), `${file} -> ${target}`);
+    }
+    const image = html.match(/<meta property="og:image" content="([^"]+)">/)[1];
+    assert.ok(image.startsWith(SITE), file);
+    assert.ok(fs.existsSync(path.join(ROOT, image.slice(SITE.length))), `${file} -> ${image}`);
+  }
+});
+
+test('all pages share one style sheet and script, without the Christmas campaign', () => {
+  for (const file of ALL_PAGES) {
+    const html = read(file);
+    assert.deepEqual([...html.matchAll(/<link rel="stylesheet" href="(?!https:)([^"?]+)/g)].map(match => match[1]), ['miudinos.css'], file);
+    assert.deepEqual([...html.matchAll(/<script src="([^"?]+)/g)].map(match => match[1]), ['miudinos.js'], file);
+    assert.doesNotMatch(html, /nadal|navidad|christmas|papanoel|papá noel|seasonal/i, file);
+  }
+});
+
+test('ages, timetables and prices agree in both languages', () => {
+  for (const [file, texts] of Object.entries({
+    'actividades.html': ['De luns a venres, 10:00–13:00 De 0 a 3 anos', 'De luns a venres, 16:30–20:00 De 3 a 8 anos', '7 € bebé e acompañante', '15 € por crianza, a tarde completa', '8 € por crianza e hora'],
+    'actividades-es.html': ['De lunes a viernes, 10:00–13:00 De 0 a 3 años', 'De lunes a viernes, 16:30–20:00 De 3 a 8 años', '7 € bebé y acompañante', '15 € por peque, la tarde completa', '8 € por peque y hora'],
+    'tarifas.html': ['7 € bebé e acompañante', '8 € por crianza', '15 € por crianza', '5 tardes', '10 tardes', '20 tardes', 'Aínda non hai reservas'],
+    'tarifas-es.html': ['7 € bebé y acompañante', '8 € por peque', '15 € por peque', '5 tardes', '10 tardes', '20 tardes', 'Las reservas aún no están abiertas']
+  })) {
+    const text = plain(read(file));
+    for (const expected of texts) assert.ok(text.includes(expected), `${file}: ${expected}`);
+  }
+  for (const file of ALL_PAGES) assert.doesNotMatch(plain(read(file)), /0 a 2 an|0 a 2 añ/, file);
 });
 
 test('WhatsApp shortcut stays visible on all screens and opens the chat', () => {
-  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-  const css = fs.readFileSync(path.join(__dirname, '..', 'css', 'styles.css'), 'utf8');
-  const shortcut = html.match(/<a class="mobile-contact-whatsapp"[^>]*>/)?.[0];
-  assert.ok(shortcut);
-  assert.match(shortcut, /href="https:\/\/wa\.me\/34665369101"/);
-  assert.match(shortcut, /target="_blank" rel="noopener"/);
-  assert.match(shortcut, /aria-label="Abrir o chat de Miudiños en WhatsApp"/);
-  assert.match(html, /<img src="images\/whatsapp-icon\.svg" alt="" width="29" height="29">/);
-  assert.doesNotMatch(html, /<span>WhatsApp<\/span>/);
-  const icon = fs.readFileSync(path.join(__dirname, '..', 'images', 'whatsapp-icon.svg'), 'utf8');
-  assert.match(icon, /viewBox="0 0 16 16"/);
-  assert.match(icon, /fill="#fff"/);
-  const globalRule = css.match(/\.mobile-contact \{([^}]+)\}/)?.[1];
-  assert.match(globalRule, /position: fixed/);
-  assert.match(globalRule, /display: flex/);
-  assert.match(css, /\.mobile-contact-whatsapp \{[^}]*width: 54px;/);
-  assert.match(css, /@media \(max-width: 760px\)[\s\S]*\.mobile-contact a\.mobile-contact-email \{ display: flex; \}/);
+  for (const [gl, es] of PAGES) {
+    for (const [file, label] of [[gl, 'Abrir o chat de Miudiños en WhatsApp'], [es, 'Abrir el chat de Miudiños en WhatsApp']]) {
+      const shortcut = read(file).match(/<a class="falar"[^>]*>/)?.[0];
+      assert.ok(shortcut, file);
+      assert.match(shortcut, /href="https:\/\/wa\.me\/34665369101"/);
+      assert.match(shortcut, /target="_blank" rel="noopener"/);
+      assert.ok(shortcut.includes(`aria-label="${label}"`), file);
+    }
+  }
+  const css = read('miudinos.css');
+  assert.match(css.match(/\.falar \{([^}]+)\}/)?.[1], /position: fixed/);
+  assert.doesNotMatch(css, /\.falar[^{]*\{[^}]*display: none/);
 });
 
-test('search metadata, local business data and sitemap refer to the published page', () => {
-  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-  const sitemap = fs.readFileSync(path.join(__dirname, '..', 'sitemap.xml'), 'utf8');
-  const canonical = 'https://www.xn--miudios-8za.gal/';
-  const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1]);
-
-  assert.match(html, /<html lang="gl">/);
+test('search metadata, local business data and sitemap refer to the published pages', () => {
+  const html = read('index.html');
+  const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
+  const business = schemas.find(schema => schema['@type'] === 'LocalBusiness');
   assert.match(html, /<title>Miudiños \| Espazo infantil en Cee/);
-  assert.match(html, /<meta name="description" content="[^"]*Cee \(A Coruña\)[^"]*">/);
-  assert.ok(html.includes(`<link rel="canonical" href="${canonical}">`));
-  assert.ok(html.includes(`<meta property="og:url" content="${canonical}">`));
-  assert.ok(html.includes(`<meta property="og:image" content="${canonical}images/galeria-sala.jpg">`));
   assert.match(html, /<meta name="twitter:card" content="summary_large_image">/);
-  assert.equal(schema['@type'], 'LocalBusiness');
-  assert.equal(schema.url, canonical);
-  assert.equal(schema.telephone, undefined);
-  assert.equal(schema.address.addressLocality, 'Cee');
-  assert.equal(schema.address.streetAddress, 'Avenida Fernando Blanco, 57');
-  assert.equal((sitemap.match(/<loc>/g) || []).length, 8);
-  assert.ok(sitemap.includes(`<loc>${canonical}</loc>`));
-  assert.ok(html.includes(`<link rel="sitemap" type="application/xml" href="${canonical}sitemap.xml">`));
+  assert.equal(business.url, SITE);
+  assert.equal(business.address.addressLocality, 'Cee');
+  assert.equal(business.address.streetAddress, 'Avenida Fernando Blanco, 57');
+  for (const file of ALL_PAGES) {
+    for (const [, json] of read(file).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) assert.doesNotThrow(() => JSON.parse(json), file);
+  }
+  const urls = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+  assert.deepEqual([...urls].sort(), ALL_PAGES.map(absolute).sort());
 });
