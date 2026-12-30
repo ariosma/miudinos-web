@@ -5,6 +5,7 @@ Escribe nesta carpeta un HTML por imaxe. Ábreos a 1200 x 630 e garda a captura 
   compartir-conto-gl.html, compartir-conto-es.html    images/conto-compartir.jpg, images/conto-compartir-es.jpg
   compartir-conto2-gl.html, compartir-conto2-es.html  images/conto2-compartir.jpg, images/conto2-compartir-es.jpg
   compartir-conto3-gl.html, compartir-conto3-es.html  images/conto3-compartir.jpg, images/conto3-compartir-es.jpg
+  compartir-conto4-gl.html, compartir-conto4-es.html  images/conto4-compartir.jpg, images/conto4-compartir-es.jpg
 """
 import re
 

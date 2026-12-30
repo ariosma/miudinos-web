@@ -157,7 +157,8 @@ const PAGES = [
   ['campamentos-infantis-cee.html', 'campamentos-infantiles-cee.html'],
   ['conto.html', 'conto-es.html'],
   ['conto2.html', 'conto2-es.html'],
-  ['conto3.html', 'conto3-es.html']
+  ['conto3.html', 'conto3-es.html'],
+  ['conto4.html', 'conto4-es.html']
 ];
 const ALL_PAGES = PAGES.flat();
 const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
@@ -391,6 +392,59 @@ const STORIES = [
         ['La última pieza no está aquí. Recortadla vosotros. ¿Quién cabe en ella?', 'Ya podéis apagar la pantalla.', 'Leer otra vez']
       ]
     ]
+  },
+  {
+    name: 'conto4',
+    files: ['conto4.html', 'conto4-es.html'],
+    title: ['O foguete que deitou os planetas', 'El cohete que acostó a los planetas'],
+    intro: ['Un conto para ler xuntos. Mellor xa co pixama posto.', 'Un cuento para leer juntos. Mejor ya con el pijama puesto.'],
+    steps: [0, 3, 3, 3, 3, 3, 3, 1, 1, 1, 1, 0],
+    pages: [
+      [
+        ['Era hora de durmir. Pero o ceo estaba cheo de luces acesas.', 'Tira da cadea', 'Tres, dous, un… A lámpada era un foguete!'],
+        ['Era hora de dormir. Pero el cielo estaba lleno de luces encendidas.', 'Tira de la cadena', 'Tres, dos, uno… ¡La lámpara era un cohete!']
+      ],
+      [
+        ['Mercurio era o máis pequeno e non paraba de correr.', 'Cólleo', 'Quedou durmido correndo.'],
+        ['Mercurio era el más pequeño y no paraba de correr.', 'Cógelo', 'Se quedó dormido corriendo.']
+      ],
+      [
+        ['Venus tiña moita calor e non podía durmir.', 'Quítalle a manta', 'Levaba postas todas as nubes.'],
+        ['Venus tenía mucho calor y no podía dormir.', 'Quítale la manta', 'Llevaba puestas todas las nubes.']
+      ],
+      [
+        ['Marte tiña a cama chea de area.', 'Sacode as sabas', 'Coma cando volves da praia.'],
+        ['Marte tenía la cama llena de arena.', 'Sacude las sábanas', 'Como cuando vuelves de la playa.']
+      ],
+      [
+        ['Xúpiter era o máis grande e tiña unha tormenta na barriga.', 'Frégalle a barriga', 'Á tormenta tamén lle entrou o sono.'],
+        ['Júpiter era el más grande y tenía una tormenta en la barriga.', 'Frótale la barriga', 'A la tormenta también le entró sueño.']
+      ],
+      [
+        ['Saturno non sabía durmir cos aneis postos.', 'Quítallos', 'Un, dous, tres… Tiña moitísimos.'],
+        ['Saturno no sabía dormir con los anillos puestos.', 'Quítaselos', 'Uno, dos, tres… Tenía muchísimos.']
+      ],
+      [
+        ['Urano xa estaba deitado.', 'Arróupao', 'De lado, coma ti.'],
+        ['Urano ya estaba tumbado.', 'Arrópalo', 'De lado, como tú.']
+      ],
+      [
+        ['Neptuno estaba tan lonxe que ninguén lle daba as boas noites.', 'Dálle as boas noites', 'E o vento calou.'],
+        ['Neptuno estaba tan lejos que nadie le daba las buenas noches.', 'Dale las buenas noches', 'Y el viento se calló.']
+      ],
+      [
+        ['De volta viron un planeta azul, cunha luz acesa.', 'Achégate', 'Era a túa.'],
+        ['De vuelta vieron un planeta azul, con una luz encendida.', 'Acércate', 'Era la tuya.']
+      ],
+      [
+        ['Só quedaba unha luz.', 'Tira da cadea', 'Boas noites.'],
+        ['Solo quedaba una luz.', 'Tira de la cadena', 'Buenas noches.']
+      ],
+      [
+        ['A última luz non está aquí. Apagádea vós. Quen deita a quen?', 'Xa podedes apagar a pantalla.', 'Ler outra vez'],
+        ['La última luz no está aquí. Apagadla vosotros. ¿Quién acuesta a quién?', 'Ya podéis apagar la pantalla.', 'Leer otra vez']
+      ]
+    ]
   }
 ];
 const inner = html => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
@@ -465,7 +519,7 @@ test('every story is linked from the home page, the space and every footer, and 
     const box = home.match(/<section class="caixa"[\s\S]*?<\/section>/)[0];
     const corner = space.match(/<li id="contos">[\s\S]*?<\/li><\/ul><\/div><\/li>/)[0];
     assert.ok(inner(corner).includes(version ? 'Un cuento más' : 'Un conto máis'));
-    assert.ok(box.includes(`<h3>${version ? 'Tres cuentos para leer juntos' : 'Tres contos para ler xuntos'}</h3>`));
+    assert.ok(box.includes(`<h3>${version ? 'Cuatro cuentos para leer juntos' : 'Catro contos para ler xuntos'}</h3>`));
     assert.deepEqual([...box.matchAll(/<a class="ao-conto" href="([^"]+)"><svg/g)].map(match => match[1]), STORIES.map(({ files }) => files[version]));
     for (const story of STORIES) {
       const [file, title, other] = [story.files[version], story.title[version], nextStory(story)];
@@ -567,4 +621,35 @@ test('in the third story the pieces, the holes of the box and the places in Nube
     assert.match(html, /class="pomo"/, `${file}: page ${i}`);
     if (i < 5) assert.doesNotMatch(html.match(/aria-label="([^"]+)"/)[1] + inner(html), /\btapa\b|\bpomo\b/i, `${file}: page ${i}`);
   }));
+});
+
+test('in the fourth story the planets go to bed in their real order and are the ones of the mobile over the bed', () => {
+  const order = ['mercurio', 'venus', 'terra', 'marte', 'xupiter', 'saturno', 'urano', 'neptuno'];
+  STORIES[3].files.forEach(file => {
+    const pages = storyPages(file);
+    // A Terra é a volta: queda para despois de Neptuno
+    assert.deepEqual(pages.slice(2, 10).map(page => page.match(/data-paxina="(\w+)"/)[1]), [...order.filter(name => name !== 'terra'), 'terra'], file);
+    // O móbil está á vista desde a primeira páxina, na mesma orde, e na penúltima é o que brilla
+    for (const [page, kind] of [[1, 'm'], [10, 'm'], [10, 'l']]) {
+      const hung = [...pages[page].matchAll(new RegExp(`class="${kind}-(\\w+)" transform="translate\\((-?[\\d.]+) `, 'g'))].map(([, name, x]) => [name, Number(x)]);
+      assert.deepEqual(hung.map(([name]) => name), order, `${file}: page ${page}`);
+      assert.ok(hung.every(([, x], i) => !i || x > hung[i - 1][1]), `${file}: page ${page}, from left to right`);
+    }
+    // E ninguén o menciona ata que se apaga a luz
+    pages.forEach((page, i) => assert.doesNotMatch(page.match(/aria-label="([^"]{20,})"/)[1] + inner(page), /m[óo]bil|m[óo]vil/i, `${file}: page ${i}`));
+    assert.match(pages[10], /data-despois="[^"]*m[óo][bv]il/, file);
+    // A lámpada leva sempre a súa cadeíña colgando
+    pages.slice(0, 11).forEach((page, i) => assert.match(page, /class="cadea"/, `${file}: page ${i}`));
+  });
+});
+
+test('in the fourth story the paper gets darker page by page and the text can always be read', () => {
+  const css = read('conto4.css');
+  const light = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((sum, v, i) => sum + v * [.2126, .7152, .0722][i], 0);
+  const contrast = (a, b) => (Math.max(light(a), light(b)) + .05) / (Math.min(light(a), light(b)) + .05);
+  const names = [...read('conto4.html').matchAll(/ data-paxina="(\w+)"/g)].map(match => match[1]).slice(2);
+  const papers = names.map(name => css.match(new RegExp(`\\.c-${name}, html\\[data-noite="\\d+"\\] \\{ --papel: (#[\\da-f]{6})`))[1]);
+  papers.forEach((paper, i) => assert.ok(!i || light(paper) <= light(papers[i - 1]), `${names[i]} is not brighter than ${names[i - 1]}`));
+  const night = css.match(/:is\(([^)]+)\) \{ --tinta: (#[\da-f]{6})/);
+  names.forEach((name, i) => assert.ok(contrast(papers[i], night[1].includes(`.c-${name}`) ? night[2] : '#17323a') >= 7, `${name}: ${papers[i]}`));
 });
