@@ -35,7 +35,8 @@
 .entradas { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 26px; }
 .escoitar { gap: 9px; }
 .escoitar svg { flex: none; margin-left: -4px; }
-.rotulo .con-ia { flex-basis: 100%; margin: 0; font-size: 1rem; line-height: 1.3; }
+/* O crédito só fai falta onde o botón é un altofalante sen letras: no móbil */
+.rotulo .con-ia { display: none; margin: 0; line-height: 1.3; }
 .rotulo :focus-visible { outline-color: var(--letra, var(--papel)); }
 
 /* A voz de Inés: un altofalante arriba, á dereita do debuxo */
@@ -175,7 +176,7 @@ html.con-conto { scroll-padding-bottom: calc(var(--banda) + 4px); }
   .escoitar { width: 56px; padding-inline: 0; }
   .escoitar svg { margin: 0; }
   .escoitar span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .rotulo .con-ia { flex: none; padding: 3px 14px; border-radius: 99px; background: var(--nata); color: var(--tinta); font-size: .9375rem; }
+  .rotulo .con-ia:not([hidden]) { display: block; flex: none; padding: 3px 14px; border-radius: 99px; background: var(--nata); color: var(--tinta); font-size: .9375rem; }
   .con-conto .voz:not([hidden]) { top: 12px; right: 12px; width: 46px; height: 46px; }
 }
 @media (max-width: 399px) and (min-height: 461px) {
@@ -218,7 +219,7 @@ html.con-conto { scroll-padding-bottom: calc(var(--banda) + 4px); }
   .escoitar { width: 52px; padding-inline: 0; }
   .escoitar svg { margin: 0; }
   .escoitar span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .rotulo .con-ia { flex: 0 1 8.5rem; font-size: .9375rem; }
+  .rotulo .con-ia:not([hidden]) { display: block; flex: 0 1 8.5rem; font-size: .9375rem; }
   .con-conto .voz:not([hidden]) { top: 10px; right: calc(100% - var(--debuxo) + 10px); width: 44px; height: 44px; }
 }
 
