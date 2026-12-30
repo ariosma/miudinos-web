@@ -508,7 +508,7 @@ test('one engine turns the pages of every story and each story brings a scene fo
   }
 });
 
-test('Inés reads every text of each story in both languages, only when asked, and the page says the voice is made with AI', () => {
+test('Inés reads every text of each story in both languages, only when asked, and the cover credits her', () => {
   const spoken = JSON.parse(read('voz/textos.json'));
   const clean = html => html.replace(/<[^>]+>/g, '').trim();
   assert.doesNotMatch(read('voz.js'), /https?:\/\/|XMLHttpRequest|\bimport\b|autoplay/);
@@ -518,7 +518,7 @@ test('Inés reads every text of each story in both languages, only when asked, a
       const html = read(file);
       assert.match(html, new RegExp(`<section class="libro"[^>]* data-voz="voz/${key}/#\\.mp3\\?v=\\d+"`), file);
       assert.match(html, /<button class="boton segundo escoitar" type="button" hidden>/, file);
-      assert.match(html, /<p class="con-ia" hidden>Voz de Inés, recreada con IA<\/p>/, file);
+      assert.match(html, /<p class="con-ia" hidden>Voz de Inés<\/p>/, file);
       assert.match(html, /<button class="voz" type="button" aria-pressed="false" aria-label="Voz de Inés" hidden>/, file);
       assert.doesNotMatch(html, /<audio|autoplay/, file);
       const texts = { '0a': html.match(/<title>(.*?) \|/)[1] };

@@ -384,7 +384,7 @@ def libro(l, c, parar, outro, url_outro, voz):
           <div class="entradas">
             <button class="boton comezar" type="button" hidden>{l('Abrir o conto', 'Abrir el cuento')}</button>
             <button class="boton segundo escoitar" type="button" hidden>{altofalante()}<span>{l('Que o lea Inés', 'Que lo lea Inés')}</span></button>
-            <p class="con-ia" hidden>Voz de Inés, recreada con IA</p>
+            <p class="con-ia" hidden>Voz de Inés</p>
           </div>
         </div>
       </article>"""
