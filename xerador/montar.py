@@ -16,7 +16,7 @@ REPO = AQUI.parent
 BASE = 'https://www.xn--miudios-8za.gal/'
 MAPA = 'https://www.google.com/maps/search/?api=1&amp;query=42.9564872,-9.1886793'
 INSTA = 'https://www.instagram.com/miudinos.cee/'
-V = '6'
+V = '7'
 
 FICH = {
     'inicio': ('index.html', 'es.html'),
