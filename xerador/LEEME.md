@@ -2,11 +2,12 @@
 
 As páxinas HTML da raíz xéranse desde aquí. Para cambiar un texto, unha páxina ou un debuxo, edita estes ficheiros, non o HTML.
 
-- `montar.py`: textos en galego e castelán, metadatos, cabeceira, pé e as 20 páxinas.
+- `montar.py`: textos en galego e castelán, metadatos, cabeceira, pé e as 22 páxinas.
 - `escenas.py`: as escenas de cada páxina.
 - `libro.py`: o que comparten os contos: o reparto (a nena, a gaivota, o cangrexo, o polbo, as baleas), a caixa, a porta e a maqueta do libro.
 - `conto.py`: «A caixa que petou na porta de Miudiños», textos e láminas. Sae en `conto.html` e `conto-es.html`.
 - `conto2.py`: «A mesa que non paraba de medrar», textos e láminas. Sae en `conto2.html` e `conto2-es.html`.
+- `conto3.py`: «A peza que non tiña oco», textos e láminas. Sae en `conto3.html` e `conto3-es.html`.
 - `pezas.py`: a biblioteca de ilustración (personaxes, mobles, faro, gaivota…).
 - `fragmentos/`: a casa, o cabo e a caixa da portada.
 - `compartir.py`: as imaxes que se ven ao compartir unha ligazón: a da casa e a portada de cada conto.
@@ -20,12 +21,16 @@ Só precisa Python 3.11 ou posterior; non hai dependencias. Os estilos e as inte
 
 ## Os contos
 
-Os dous contos usan o mesmo libro. `libro.js` e `libro.css` pasan as páxinas, encadran as láminas, miden a franxa e atenden o dedo, o botón e o teclado. Cada conto só trae o seu: `conto.js` e `conto.css`, `conto2.js` e `conto2.css`. As funcións que pode ter unha escena están explicadas ao comezo de `libro.js`.
+Os tres contos usan o mesmo libro. `libro.js` e `libro.css` pasan as páxinas, encadran as láminas, miden a franxa e atenden o dedo, o botón e o teclado. Cada conto só trae o seu: `conto.js` e `conto.css`, `conto2.js` e `conto2.css`, `conto3.js` e `conto3.css`. As funcións que pode ter unha escena están explicadas ao comezo de `libro.js`.
+
+Ao rematar, cada conto convida ao seguinte e o último volve ao primeiro: a orde é a de `CONTOS` en `montar.py`.
+
+No terceiro conto, a forma de cada peza está nun só sitio, `FORMAS` en `conto3.py`. Dela saen a peza, o oco da caixa, o raio de lúa e o cóbado de Nube no que encaixa. Se cambias unha, cambian todas, e a veta da madeira segue casando. Alí tamén están as poses e as caras de cada estado; `conto3.js` só leva a uns e outros dunha á seguinte.
 
 Para engadir outro conto fan falta:
 
-1. `xerador/conto3.py`, cun `CONTO` coma o de `conto2.py`: título, páxinas, láminas, marcador e miniaturas.
-2. `conto3.js`, cunha escena por páxina, e `conto3.css`, coas cores e o movemento.
+1. `xerador/conto4.py`, cun `CONTO` coma o de `conto3.py`: título, páxinas, láminas, marcador e miniaturas.
+2. `conto4.js`, cunha escena por páxina, e `conto4.css`, coas cores e o movemento.
 3. A súa entrada en `FICH`, `META`, `CONTOS`, `COMPARTIR`, `COR` e `PORTAS` de `montar.py`.
 4. As súas imaxes para compartir e a súa parte en `tests/site.test.js`.
 

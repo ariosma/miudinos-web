@@ -390,13 +390,14 @@ def libro(l, c, parar, outro, url_outro, voz):
       </article>"""
             continue
         ruido_t = f' data-ruido="{l(*c["ruidos"][nome])}"' if nome in c['ruidos'] else ''
+        ruido_d = f' data-ruido="{l(*c["ruidos_despois"][nome])}"' if nome in c.get('ruidos_despois', {}) else ''
         le = f'<p class="le"{ruido_t}{" tabindex=" + chr(34) + "-1" + chr(34) if nome == "fin" else ""}>{l(*texto)}</p>'
         if nome == 'fin':
             resto = f"""<p class="apagar">{l(*despois)}</p>
             <button class="boton segundo outra-vez" type="button" hidden>{l('Ler outra vez', 'Leer otra vez')}</button>"""
         else:
             resto = f"""<button class="boton facer" type="button" hidden>{l(*xesto)}</button>
-            <p class="logo" tabindex="-1">{l(*despois)}</p>"""
+            <p class="logo"{ruido_d} tabindex="-1">{l(*despois)}</p>"""
         abre_d, pecha_d = '', ''
         if achados:
             abre_d = '\n          <div class="dereita-f">\n          <div class="achado"><span class="conta" aria-hidden="true">' + '<i></i>' * len(achados) + '</span><ul class="atopados">' + ''.join(f'<li>{l(*t)}</li>' for t in achados) + '</ul></div>'

@@ -156,7 +156,8 @@ const PAGES = [
   ['obradoiros-infantis-cee.html', 'talleres-infantiles-cee.html'],
   ['campamentos-infantis-cee.html', 'campamentos-infantiles-cee.html'],
   ['conto.html', 'conto-es.html'],
-  ['conto2.html', 'conto2-es.html']
+  ['conto2.html', 'conto2-es.html'],
+  ['conto3.html', 'conto3-es.html']
 ];
 const ALL_PAGES = PAGES.flat();
 const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
@@ -345,12 +346,58 @@ const STORIES = [
         ['La última silla no está aquí. Poned la mesa. ¿A quién le hacéis sitio?', 'Ya podéis apagar la pantalla.', 'Leer otra vez']
       ]
     ]
+  },
+  {
+    name: 'conto3',
+    files: ['conto3.html', 'conto3-es.html'],
+    title: ['A peza que non tiña oco', 'La pieza que no tenía hueco'],
+    intro: ['Un conto para ler xuntos. As tesoiras, para o final.', 'Un cuento para leer juntos. Las tijeras, para el final.'],
+    steps: [0, 3, 3, 3, 1, 1, 3, 3, 1, 0],
+    pages: [
+      [
+        ['Cada peza tiña o seu oco. Bóla, o redondo. Dado, o cadrado. Pico, o de tres puntas.', 'Mete as pezas', 'Plop, plop, plop. Todo no seu sitio.'],
+        ['Cada pieza tenía su hueco. Bola, el redondo. Dado, el cuadrado. Pico, el de tres puntas.', 'Mete las piezas', 'Plop, plop, plop. Todo en su sitio.']
+      ],
+      [
+        ['Un día chegou unha peza que parecía unha nube con cóbados.', 'Proba a metela', 'Non entraba polo redondo. Nin polo cadrado. Nin polo de tres puntas.'],
+        ['Un día llegó una pieza que parecía una nube con codos.', 'Prueba a meterla', 'No entraba por el redondo. Ni por el cuadrado. Ni por el de tres puntas.']
+      ],
+      [
+        ['Buscáronlle un oco por toda a casa.', 'Na zapatilla cheiraba a pé.', 'Na pota había sopa.', 'E na caixa do cangrexo, un cangrexo.', 'Busca un oco', 'Ningún era o seu.'],
+        ['Le buscaron un hueco por toda la casa.', 'En la zapatilla olía a pie.', 'En la olla había sopa.', 'Y en la caja del cangrejo, un cangrejo.', 'Busca un hueco', 'Ninguno era el suyo.']
+      ],
+      [
+        ['Á hora de durmir, cada quen entrou polo seu oco. Nube quedou fóra, coma se nada.', 'Escoita', 'Dentro sobraba sitio. E non durmía ninguén.'],
+        ['A la hora de dormir, cada cual entró por su hueco. Nube se quedó fuera, como si nada.', 'Escucha', 'Dentro sobraba sitio. Y no dormía nadie.']
+      ],
+      [
+        ['Entón Dado mirou para arriba.', 'Levanta a tapa', 'A caixa tiña tapa! Levaban toda a vida entrando polos ocos.'],
+        ['Entonces Dado miró hacia arriba.', 'Levanta la tapa', '¡La caja tenía tapa! Llevaban toda la vida entrando por los huecos.']
+      ],
+      [
+        ['Saíron todos. Fóra ía frío, e Nube abriu os cóbados.', 'Arrímaos', 'Nube non tiña oco. Tiña tres.'],
+        ['Salieron todos. Fuera hacía frío, y Nube abrió los codos.', 'Arrímalos', 'Nube no tenía hueco. Tenía tres.']
+      ],
+      [
+        ['A caixa quedou aberta. Agora entra quen quere.', 'Que pasen', 'Pasaron un cangrexo, unha zapatilla e media gaivota.'],
+        ['La caja se quedó abierta. Ahora entra quien quiere.', 'Que pasen', 'Pasaron un cangrejo, una zapatilla y media gaviota.']
+      ],
+      [
+        ['A Nube aínda lle quedaba un oco. Era este.', 'Pon a man', 'É o teu.'],
+        ['A Nube aún le quedaba un hueco. Era este.', 'Pon la mano', 'Es el tuyo.']
+      ],
+      [
+        ['A última peza non está aquí. Recortádea vós. Quen cabe nela?', 'Xa podedes apagar a pantalla.', 'Ler outra vez'],
+        ['La última pieza no está aquí. Recortadla vosotros. ¿Quién cabe en ella?', 'Ya podéis apagar la pantalla.', 'Leer otra vez']
+      ]
+    ]
   }
 ];
 const inner = html => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 const storyPages = file => read(file).match(/<article class="paxina[\s\S]*?<\/article>/g);
 const stepsOf = pages => pages.map(page => Number(page.match(/data-pasos="(\d+)"/)?.[1] || 0));
-const otherStory = story => STORIES.find(other => other !== story);
+// Ao rematar, cada conto convida ao seguinte; o último, ao primeiro
+const nextStory = story => STORIES[(STORIES.indexOf(story) + 1) % STORIES.length];
 // Medidas dun JPEG, da súa cabeceira
 const jpegSize = buffer => {
   for (let i = 2; i < buffer.length;) {
@@ -404,7 +451,7 @@ test('each story has its own picture to share in each language and the other pag
     assert.equal(picture, `images/${story ? `${story.name}-compartir` : 'miudinos-compartir'}${version ? '-es' : ''}.jpg`, file);
     return story ? picture : null;
   })).filter(Boolean);
-  assert.equal(new Set(pictures).size, 4);
+  assert.equal(new Set(pictures).size, STORIES.length * 2);
   for (const picture of pictures) {
     const buffer = fs.readFileSync(path.join(ROOT, picture));
     assert.deepEqual(jpegSize(buffer), [1200, 630], picture);
@@ -412,21 +459,23 @@ test('each story has its own picture to share in each language and the other pag
   }
 });
 
-test('both stories are linked from the home page, the space, every footer and each other', () => {
+test('every story is linked from the home page, the space and every footer, and each one leads to the next', () => {
   for (const version of [0, 1]) {
     const [home, space] = [read(PAGES[0][version]), read(PAGES[1][version])];
     const box = home.match(/<section class="caixa"[\s\S]*?<\/section>/)[0];
     const corner = space.match(/<li id="contos">[\s\S]*?<\/li><\/ul><\/div><\/li>/)[0];
     assert.ok(inner(corner).includes(version ? 'Un cuento más' : 'Un conto máis'));
+    assert.ok(box.includes(`<h3>${version ? 'Tres cuentos para leer juntos' : 'Tres contos para ler xuntos'}</h3>`));
+    assert.deepEqual([...box.matchAll(/<a class="ao-conto" href="([^"]+)"><svg/g)].map(match => match[1]), STORIES.map(({ files }) => files[version]));
     for (const story of STORIES) {
-      const [file, title, other] = [story.files[version], story.title[version], otherStory(story)];
+      const [file, title, other] = [story.files[version], story.title[version], nextStory(story)];
       assert.ok(box.match(new RegExp(`<a class="ao-conto" href="${file}">[\\s\\S]*?</a>`))?.[0].endsWith(`${title}</a>`), `home: ${file}`);
       assert.ok(corner.includes(`<a href="${file}">${title}</a>`), `space: ${file}`);
       const html = read(file);
       assert.ok(html.match(/<nav class="pasar"[\s\S]*?<\/nav>/)[0].includes(`<a class="boton segundo outro-conto" href="${other.files[version]}" aria-label="${version ? 'Otro cuento' : 'Outro conto'}: ${other.title[version]}">`), `${file}: at the end`);
       const doors = html.match(/<div class="portas ancho">[\s\S]*?<\/section>/)[0];
       assert.ok(doors.includes(`<a class="porta" href="${other.files[version]}"`) && doors.includes(`<span class="nome">${other.title[version]}</span>`), `${file}: at its doors`);
-      assert.doesNotMatch(html.match(/<nav class="menu"[\s\S]*?<\/nav>/)[0], /conto2?(?:-es)?\.html"(?! lang)/, `${file}: the main menu stays the same`);
+      assert.doesNotMatch(html.match(/<nav class="menu"[\s\S]*?<\/nav>/)[0], /conto\d?(?:-es)?\.html"(?! lang)/, `${file}: the main menu stays the same`);
     }
     for (const pair of PAGES) {
       assert.ok(read(pair[version]).match(/<div class="pe">[\s\S]*?<\/footer>/)[0].includes(`<a href="${PAGES[1][version]}#contos">${version ? 'Cuentos' : 'Contos'}</a>`), pair[version]);
@@ -446,7 +495,7 @@ test('every story scene is described, framed and readable without JavaScript', (
   }
 });
 
-test('one engine turns the pages of both stories and each story brings a scene for every page', () => {
+test('one engine turns the pages of every story and each story brings a scene for every page', () => {
   const engine = read('libro.js');
   assert.match(engine, /window\.escenasDoConto = /);
   for (const { name, files } of STORIES) {
@@ -496,5 +545,26 @@ test('in the story strip the gesture button and the new sentence can never share
   assert.match(read('miudinos.css'), /\.boton\[hidden\] \{ display: none; \}/);
   const slot = read('libro.css').match(/^\.xesto \{([^}]+)\}/m)[1];
   assert.match(slot, /display: flex/);
-  for (const file of ['libro.css', 'conto.css', 'conto2.css']) assert.doesNotMatch(read(file), /\.xesto > \*|\.(?:facer|logo)[^{,]*\{[^}]*(?:grid-area|position: absolute)/, file);
+  for (const file of ['libro.css', ...STORIES.map(({ name }) => `${name}.css`)]) assert.doesNotMatch(read(file), /\.xesto > \*|\.(?:facer|logo)[^{,]*\{[^}]*(?:grid-area|position: absolute)/, file);
+});
+
+test('in the third story the pieces, the holes of the box and the places in Nube share one geometry', () => {
+  const pages = storyPages('conto3.html');
+  // Cada peza vén cos dous sitios que ten: onde agarda e o oco no que encaixa
+  const places = [...pages[6].matchAll(/<g class="solta" data-peza="(\w+)" data-x="([\d.-]+)" data-y="([\d.-]+)" data-ox="([\d.-]+)" data-oy="([\d.-]+)" style="transform:translate\(([\d.-]+)px,([\d.-]+)px\)"/g)];
+  assert.deepEqual(places.map(([, name]) => name), ['bola', 'dado', 'pico']);
+  for (const [, name, x, y, ox, oy, px, py] of places) {
+    assert.deepEqual([px, py], [ox, oy], `${name} is already in its place without JavaScript`);
+    assert.notDeepEqual([x, y], [ox, oy], name);
+  }
+  // O raio de Bóla é o do oco redondo de Nube; os cantos de Dado e de Pico, os dos seus
+  const nube = pages[0].match(/<path d="(M[^"]+)" fill="#efcf9b"/)[1];
+  assert.match(nube, /A42 42 0 \d 0 /);
+  assert.ok((nube.match(/A13 13 0 0 0 /g) || []).length >= 2 && /A12 12 0 0 0 /.test(nube));
+  // O pomo da tapa vese en todas as páxinas, sen que ningún texto o diga antes de tempo, e o calcetín non falta en ningunha
+  STORIES[2].files.forEach(file => storyPages(file).forEach((html, i) => {
+    assert.match(html, /class="calcetin/, `${file}: page ${i}`);
+    assert.match(html, /class="pomo"/, `${file}: page ${i}`);
+    if (i < 5) assert.doesNotMatch(html.match(/aria-label="([^"]+)"/)[1] + inner(html), /\btapa\b|\bpomo\b/i, `${file}: page ${i}`);
+  }));
 });

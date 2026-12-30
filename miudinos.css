@@ -324,7 +324,7 @@ button { cursor: pointer; }
 .lenda-recuncho p { margin-top: 8px; line-height: 1.5; }
 .contos-ler { display: grid; gap: 10px; margin-top: 6px; line-height: 1.4; }
 #contos { scroll-margin-top: 12px; }
-@media (max-height: 620px) { #contos { scroll-margin-top: -120px; } }
+@media (max-height: 700px) { #contos { scroll-margin-top: -120px; } }
 @media (max-height: 460px) { #contos { scroll-margin-top: -350px; } }
 .xeito { padding-block: var(--aire); }
 .xeito .ancho { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: end; gap: clamp(32px, 6vw, 96px); }
