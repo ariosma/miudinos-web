@@ -16,7 +16,7 @@ REPO = AQUI.parent
 BASE = 'https://www.xn--miudios-8za.gal/'
 MAPA = 'https://www.google.com/maps/search/?api=1&amp;query=42.9564872,-9.1886793'
 INSTA = 'https://www.instagram.com/miudinos.cee/'
-V = '5'
+V = '6'
 
 FICH = {
     'inicio': ('index.html', 'es.html'),
@@ -174,6 +174,7 @@ def conto_cabeza(p):
   <link rel="stylesheet" href="libro.css?v={V}">
   <link rel="stylesheet" href="{p}.css?v={V}">
   <script src="libro.js?v={V}"></script>
+  <script src="voz.js?v={V}" defer></script>
   <script src="{p}.js?v={V}"></script>'''
 
 
@@ -706,7 +707,7 @@ def paxina_conto(p, l):
     # ao rematar, cada conto convida ao seguinte; o último, ao primeiro
     orde = list(CONTOS)
     outro = orde[(orde.index(p) + 1) % len(orde)]
-    return libro(l, CONTOS[p], parar(l, False), CONTOS[outro], l.url(outro))
+    return libro(l, CONTOS[p], parar(l, False), CONTOS[outro], l.url(outro), f'voz/{p}-{l.lang}/#.mp3?v={V}')
 
 
 if __name__ == '__main__':

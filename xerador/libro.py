@@ -359,9 +359,16 @@ def paraugas(c=AUGA):
 FRECHA = lambda d: f'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{d}"/></svg>'
 
 
-def libro(l, c, parar, outro, url_outro):
+def altofalante():
+    """Con ondas cando a voz está acesa, cunha cruz cando está calada."""
+    return ('<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.6v4.8h3.3l4.7 3.8V5.8L6.8 9.6Z" fill="currentColor"/>'
+            '<path class="o1" d="M15 9.3a3.9 3.9 0 0 1 0 5.4"/><path class="o2" d="M17.8 6.6a7.7 7.7 0 0 1 0 10.8"/><path class="calada" d="m15.6 9.6 4.8 4.8m0-4.8-4.8 4.8"/></svg>')
+
+
+def libro(l, c, parar, outro, url_outro, voz):
     """O libro enteiro. Sen JavaScript lese en vertical, con todo xa contado; por iso cada páxina nace rematada.
-    outro: o conto que se ofrece ao rematar, no sitio de «Seguinte», que na última páxina queda libre."""
+    outro: o conto que se ofrece ao rematar, no sitio de «Seguinte», que na última páxina queda libre.
+    voz: onde están as gravacións; # é a parte que toca. O botón, a nota e o altofalante amósaos voz.js."""
     s, total = '', len(c['paxinas'])
     for k, (nome, pasos, alt, texto, xesto, despois) in enumerate(c['paxinas']):
         achados = c['atopados'] if nome in c['rematada'] else ()
@@ -374,7 +381,11 @@ def libro(l, c, parar, outro, url_outro):
         <div class="rotulo">
           <h1 id="t-conto">{l(*c['rotulo'])}</h1>
           <p>{l(*c['subtitulo'])}</p>
-          <button class="boton comezar" type="button" hidden>{l('Abrir o conto', 'Abrir el cuento')}</button>
+          <div class="entradas">
+            <button class="boton comezar" type="button" hidden>{l('Abrir o conto', 'Abrir el cuento')}</button>
+            <button class="boton segundo escoitar" type="button" hidden>{altofalante()}<span>{l('Que o lea Inés', 'Que lo lea Inés')}</span></button>
+            <p class="con-ia" hidden>Voz de Inés, recreada con IA</p>
+          </div>
         </div>
       </article>"""
             continue
@@ -399,9 +410,10 @@ def libro(l, c, parar, outro, url_outro):
           </div>{pecha_d}
         </div>
       </article>"""
-    return f"""  <section class="libro" aria-labelledby="t-conto">
+    return f"""  <section class="libro" aria-labelledby="t-conto" data-voz="{voz}">
     <div class="paxinas" aria-live="polite">{s}
     </div>
+    <button class="voz" type="button" aria-pressed="false" aria-label="Voz de Inés" hidden>{altofalante()}</button>
     <nav class="pasar" aria-label="{l('Páxinas do conto', 'Páginas del cuento')}">
       <button class="boton segundo adiante" type="button"><span>{l('Seguinte', 'Siguiente')}</span>{FRECHA('M5 12h14M13 5l7 7-7 7')}</button>
       <a class="boton segundo outro-conto" href="{url_outro}" aria-label="{l('Outro conto', 'Otro cuento')}: {l(*outro['titulo'])}">{outro['mini']()}<span>{l('Outro conto', 'Otro cuento')}</span></a>

@@ -204,7 +204,7 @@ test('all pages share one style sheet and script, each story adds the book and i
     const html = read(file);
     const story = STORIES.find(({ files }) => files.includes(file));
     assert.deepEqual([...html.matchAll(/<link rel="stylesheet" href="(?!https:)([^"?]+)/g)].map(match => match[1]), story ? ['miudinos.css', 'libro.css', `${story.name}.css`] : ['miudinos.css'], file);
-    assert.deepEqual([...html.matchAll(/<script src="([^"?]+)/g)].map(match => match[1]), story ? ['libro.js', `${story.name}.js`, 'miudinos.js'] : ['miudinos.js'], file);
+    assert.deepEqual([...html.matchAll(/<script src="([^"?]+)/g)].map(match => match[1]), story ? ['libro.js', 'voz.js', `${story.name}.js`, 'miudinos.js'] : ['miudinos.js'], file);
     assert.doesNotMatch(html, /nadal|navidad|christmas|papanoel|papá noel|seasonal/i, file);
   }
 });
@@ -488,7 +488,8 @@ test('every story scene is described, framed and readable without JavaScript', (
     for (const page of storyPages(file)) {
       assert.match(page, /role="img" aria-label="[^"]{20,}"/, file);
       assert.match(page, /data-accion="[\d. ]+"/, file);
-      assert.doesNotMatch(page.replace(/<button[^>]*>/g, ''), / hidden[ >]/, `${file}: texts are visible until libro.js runs`);
+      // Os botóns e a nota da voz só serven con JavaScript
+      assert.doesNotMatch(page.replace(/<button[^>]*>|<p class="con-ia" hidden>/g, ''), / hidden[ >]/, `${file}: texts are visible until libro.js runs`);
     }
     assert.match(read(file), /<div class="paxinas" aria-live="polite">/, file);
   }
@@ -504,6 +505,39 @@ test('one engine turns the pages of every story and each story brings a scene fo
     for (const source of [engine, scenes]) assert.doesNotMatch(source, /https?:\/\/|fetch\(|XMLHttpRequest|\bimport\b/);
     // Nada do motor repetido nas escenas
     assert.doesNotMatch(scenes, /vira-folla|--franxa|\.adiante|\.puntos/, name);
+  }
+});
+
+test('Inés reads every text of each story in both languages, only when asked, and the page says the voice is made with AI', () => {
+  const spoken = JSON.parse(read('voz/textos.json'));
+  const clean = html => html.replace(/<[^>]+>/g, '').trim();
+  assert.doesNotMatch(read('voz.js'), /https?:\/\/|XMLHttpRequest|\bimport\b|autoplay/);
+  for (const { name, files } of STORIES) {
+    files.forEach((file, i) => {
+      const key = `${name}-${['gl', 'es'][i]}`;
+      const html = read(file);
+      assert.match(html, new RegExp(`<section class="libro"[^>]* data-voz="voz/${key}/#\\.mp3\\?v=\\d+"`), file);
+      assert.match(html, /<button class="boton segundo escoitar" type="button" hidden>/, file);
+      assert.match(html, /<p class="con-ia" hidden>Voz de Inés, recreada con IA<\/p>/, file);
+      assert.match(html, /<button class="voz" type="button" aria-pressed="false" aria-label="Voz de Inés" hidden>/, file);
+      assert.doesNotMatch(html, /<audio|autoplay/, file);
+      const texts = { '0a': html.match(/<title>(.*?) \|/)[1] };
+      storyPages(file).forEach((page, n) => {
+        if (n === 0) return;
+        texts[`${n}a`] = clean(page.match(/<p class="le"[^>]*>(.*?)<\/p>/)[1]);
+        const found = page.match(/<ul class="atopados">(.*?)<\/ul>/);
+        if (found) [...found[1].matchAll(/<li>(.*?)<\/li>/g)].forEach(([, text], k) => { texts[`${n}c${k + 1}`] = clean(text); });
+        const after = page.match(/<p class="logo"[^>]*>(.*?)<\/p>/);
+        if (after) texts[`${n}b`] = clean(after[1]);
+      });
+      assert.deepEqual(spoken[key], texts, `${file}: the recording says what the page says`);
+      const folder = path.join(ROOT, 'voz', key);
+      assert.deepEqual(fs.readdirSync(folder).sort(), Object.keys(texts).map(part => `${part}.mp3`).sort(), key);
+      for (const part of Object.keys(texts)) {
+        const { size } = fs.statSync(path.join(folder, `${part}.mp3`));
+        assert.ok(size > 5000 && size < 120000, `${key}/${part}.mp3: ${size}`);
+      }
+    });
   }
 });
 
