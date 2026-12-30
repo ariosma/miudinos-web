@@ -40,7 +40,7 @@ Sen JavaScript, os contos lense enteiros en vertical. Por iso cada páxina nace 
 
 `voz.js` le os contos en voz alta, só se alguén o pide: co botón da portada ou co altofalante de cada páxina. As gravacións están en `voz/<conto>-<lingua>/`: `3a.mp3` é o texto da páxina 3, `3b.mp3` a frase de despois do xesto e `7c2.mp3` o segundo achado da 7. `voz/textos.json` garda o que se leu; se cambia un texto e non a súa gravación, as probas avisan.
 
-Son lecturas feitas con ElevenLabs a partir da voz de Inés. A páxina ten que dicilo: non quites a nota «Voz de Inés, recreada con IA».
+Son lecturas feitas con ElevenLabs a partir da voz de Inés. A portada leva o crédito «Voz de Inés».
 
 Para gravar de novo, desde unha carpeta de traballo con `ffmpeg` e `faster-whisper`:
 
