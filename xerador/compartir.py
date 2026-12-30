@@ -1,9 +1,11 @@
-"""Imaxes para compartir (1200 x 630), feitas coa mesma escena da portada.
+"""Imaxes para compartir (1200 x 630): a da casa e a portada de cada conto.
 
-Escribe compartir-gl.html e compartir-es.html. Ábreos a 1200 x 630 e garda a captura en
-images/miudinos-compartir.jpg e images/miudinos-compartir-es.jpg.
+Escribe nesta carpeta un HTML por imaxe. Ábreos a 1200 x 630 e garda a captura en images/, en JPG e con menos de 150 KB:
+  compartir-gl.html, compartir-es.html                images/miudinos-compartir.jpg, images/miudinos-compartir-es.jpg
+  compartir-conto-gl.html, compartir-conto-es.html    images/conto-compartir.jpg, images/conto-compartir-es.jpg
+  compartir-conto2-gl.html, compartir-conto2-es.html  images/conto2-compartir.jpg, images/conto2-compartir-es.jpg
 """
-from pathlib import Path
+import re
 
 import montar as M
 
@@ -16,3 +18,25 @@ for i, (a, b, c) in enumerate((('Fóra chove.', 'Dentro, xogamos.', 'Espazo infa
 .chuvia{{mask-image:linear-gradient(90deg,#0003 40%,#000 60%)}}</style></head><body><section class="fora portada">
 <div class="cartaz"><img src="../images/miudinos-logo-transparente.webp" alt=""><h1><span>{a}</span><span class="quente">{b}</span></h1><p>{c}</p></div>
 {M.CHUVIA}<div class="mar"></div>{M.CABO}{M.CASA}<svg class="arco" viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M-20 104Q720-84 1460 104v20H-20Z" fill="#fce6ad" stroke="#bfa67f" stroke-width="7" vector-effect="non-scaling-stroke"/></svg></section></body></html>''')
+
+
+def encadre(lamina, esquerda):
+    """O mesmo encadre ca libro.js: a acción, enteira, na parte que deixa libre o rótulo."""
+    x, y, w, h = map(float, re.search(r'data-ancha="([^"]+)"', lamina)[1].split())
+    e = min((1200 - esquerda) / w, 630 / h)
+    caixa = (x + w / 2 - (esquerda + (1200 - esquerda) / 2) / e, y + h - 630 / e, 1200 / e, 630 / e)
+    return re.sub(r'viewBox="[^"]+"', 'viewBox="{:.1f} {:.1f} {:.1f} {:.1f}"'.format(*caixa), lamina, count=1)
+
+
+for p, conto in M.CONTOS.items():
+    for i in (0, 1):
+        l = M.L(i)
+        # no navegador, as letras que medran ponas conto2.js
+        rotulo = re.sub(r'<b>(medrar|crecer)</b>', lambda m: '<b class="medra">' + ''.join(f'<i style="--k:{k}">{x}</i>' for k, x in enumerate(m[1])) + '</b>', l(*conto['rotulo']))
+        (M.AQUI / f'compartir-{p}-{l.lang}.html').write_text(f'''<!DOCTYPE html><html class="con-conto"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../miudinos.css"><link rel="stylesheet" href="../libro.css"><link rel="stylesheet" href="../{p}.css"><style>
+*{{animation:none!important}} body{{width:1200px;height:630px;padding:0;overflow:hidden}} .libro,.paxina.c-cuberta{{position:relative!important;width:1200px;height:630px!important}}
+.con-conto .c-cuberta .rotulo{{position:absolute;left:56px;top:0;height:630px;width:560px;padding:0 0 10px;justify-content:center}} .flores{{display:none}} .rotulo h1{{font-size:74px}} .rotulo p{{font-size:25px;margin-top:24px}}
+.rotulo img{{height:128px;padding:12px 20px;border-radius:20px;background:var(--papel);margin-bottom:34px}}</style></head>
+<body><section class="libro"><article class="paxina c-cuberta"><div class="lamina">{encadre(conto['lamina'](l, 0, ''), 470)}</div>
+<div class="rotulo"><img src="../images/miudinos-logo-transparente.webp" alt=""><h1>{rotulo}</h1><p>{l(*conto['subtitulo'])}</p></div></article></section></body></html>''')

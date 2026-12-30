@@ -257,7 +257,10 @@ button { cursor: pointer; }
 .caixa .accions { margin-top: 16px; }
 .porque { margin-top: 32px; max-width: 34rem; }
 .porque + p { margin-top: 14px; }
-.ao-conto { display: inline-flex; align-items: center; gap: 12px; margin-top: 16px; font-family: var(--titulo); font-weight: 500; font-size: clamp(1.125rem, 1.5vw, 1.35rem); line-height: 1.25; text-wrap: balance; }
+.os-contos { margin-top: 30px; }
+.os-contos h3 { font-size: clamp(1.25rem, 1.8vw, 1.6rem); }
+.os-contos ul { display: grid; justify-items: start; gap: 12px; margin-top: 14px; }
+.ao-conto { display: inline-flex; align-items: center; gap: 12px; font-family: var(--titulo); font-weight: 500; font-size: clamp(1.125rem, 1.5vw, 1.35rem); line-height: 1.25; text-wrap: balance; }
 .ao-conto svg { flex: none; overflow: visible; }
 .ao-conto .curiosa { transform: translateY(5px); transition: transform .3s cubic-bezier(.3, 1.6, .5, 1); }
 .ao-conto:hover .curiosa, .ao-conto:focus-visible .curiosa { transform: translateY(-4px); }
@@ -319,6 +322,10 @@ button { cursor: pointer; }
 .lenda-recuncho { position: relative; flex: 1; margin-top: -1px; padding: 18px clamp(14px, 1.7vw, 28px) clamp(36px, 4vw, 60px); background: var(--madeira); }
 .lenda-recuncho h2 { font-size: clamp(1.2rem, 1.55vw, 1.5rem); }
 .lenda-recuncho p { margin-top: 8px; line-height: 1.5; }
+.contos-ler { display: grid; gap: 10px; margin-top: 6px; line-height: 1.4; }
+#contos { scroll-margin-top: 12px; }
+@media (max-height: 620px) { #contos { scroll-margin-top: -120px; } }
+@media (max-height: 460px) { #contos { scroll-margin-top: -350px; } }
 .xeito { padding-block: var(--aire); }
 .xeito .ancho { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: end; gap: clamp(32px, 6vw, 96px); }
 .xeito dl { margin-top: clamp(28px, 3.4vw, 48px); display: grid; gap: 26px; }
