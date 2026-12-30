@@ -1,0 +1,187 @@
+/* ---------- A peza que non tiña oco: cores, estados e movemento. O álbum está en libro.css ---------- */
+.c-cuberta { --fondo: var(--auga); --letra: var(--tinta); }
+.c-ocos { --fondo: var(--salvia); }
+.c-proba, .c-busca { --fondo: var(--pexego); }
+.c-durmir, .c-tapa { --fondo: #12303b; }
+.c-cobados { --fondo: #4a5a5c; }
+.c-entra { --fondo: var(--luz); }
+.c-man { --fondo: #efcf9b; }
+
+/* O rótulo: a palabra do conto son letras recortadas nunha táboa da mesma madeira ca Nube */
+.rotulo h1 b {
+  display: inline-block;
+  margin: .1em 0 0 -.04em;
+  padding: 0 .34em .1em;
+  border-radius: .2em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 90' fill='none' stroke='%23d6a86c' stroke-width='2.6'%3E%3Cpath d='M0 12q40-7 80-1t80 2 80-1M0 28q30 6 70 1t90-6 80 5M0 46q50-9 92-2 40 7 78 1t70 1M0 63q36 7 84 2t82-5 74 3M0 79q46-6 88-1t84 2 68-1'/%3E%3C/svg%3E") 0 0 / 2.9em auto #efcf9b;
+  box-shadow: .06em .06em 0 #cd9d60;
+  color: #2c5a60;
+  font-weight: inherit;
+  line-height: 1.02;
+  text-shadow: .028em .028em 0 #fbecca;
+  transform: rotate(-2.5deg);
+}
+
+/* Nun móbil deitado, a portada cabe enteira debaixo da cabeceira */
+@media (max-height: 380px) { .con-conto .libro.na-cuberta { height: max(250px, calc(100svh - var(--cabeceira))); } }
+
+/* O progreso: unha táboa con dez mosas; énchense coas mesmas pezas e a última é a man */
+.taboiña { position: absolute; left: 0; bottom: -9px; width: 100%; height: auto; overflow: visible; }
+.puntos i { visibility: hidden; }
+.taboiña .f { display: none; }
+.taboiña .f1, .puntos i:nth-of-type(1).lida ~ .taboiña .f2, .puntos i:nth-of-type(2).lida ~ .taboiña .f3, .puntos i:nth-of-type(3).lida ~ .taboiña .f4, .puntos i:nth-of-type(4).lida ~ .taboiña .f5,
+.puntos i:nth-of-type(5).lida ~ .taboiña .f6, .puntos i:nth-of-type(6).lida ~ .taboiña .f7, .puntos i:nth-of-type(7).lida ~ .taboiña .f8, .puntos i:nth-of-type(8).lida ~ .taboiña .f9, .puntos i:nth-of-type(9).lida ~ .taboiña .f10 { display: inline; }
+
+/* Unha frase, unha liña, mentres caiba */
+.con-conto .libro :is(.le, .logo, .atopados) { text-wrap: wrap; }
+.libro .frase { display: inline-block; text-wrap: balance; }
+
+/* Tres sitios, tres estrelas en fila */
+.con-conto .c-busca .conta { grid-template-columns: repeat(3, 17px); }
+
+/* A última páxina: cada quen pegado ao seu bordo. Sen libro.js a lámina é máis baixa, e van máis pequenos */
+.beira { --e: .62; }
+.con-conto .beira { --e: 1; }
+.b-nube { left: 0; bottom: 0; height: 36vmin; height: calc(43cqmin * var(--e)); aspect-ratio: 262 / 300; }
+.b-gaivota { left: 0; top: 8%; height: 24vmin; height: calc(29cqmin * var(--e)); aspect-ratio: 200 / 170; }
+.b-dado { left: 56%; top: 0; height: 11vmin; height: calc(13.5cqmin * var(--e)); aspect-ratio: 120 / 84; }
+.b-cangrexo { right: 0; top: 17%; height: 24vmin; height: calc(29cqmin * var(--e)); aspect-ratio: 170 / 180; }
+.b-pico { left: 66%; bottom: 0; height: 12vmin; height: calc(14.5cqmin * var(--e)); aspect-ratio: 132 / 100; }
+.b-bola { right: 0; bottom: 7%; height: 14vmin; height: calc(17cqmin * var(--e)); aspect-ratio: 1; }
+
+/* ---------- Estados ---------- */
+.son, .pingas > g, .oida, .latexo { opacity: 0; }
+/* Só nun momento do xesto: .de, desde ese paso; .ata, ata el; .so, só nel */
+.paxina:not(.p1) .de1, .paxina:not(.p2) .de2, .paxina:not(.p3) .de3, .p1 .ata1, .p2 .ata2, .p3 .ata3, .paxina:not(.p1) .so1, .p2 .so1, .paxina:not(.p2) .so2, .p3 .so2 { display: none; }
+
+/* 1. As pezas que se poden coller: sen libro.js xa están todas no seu sitio */
+html:not(.con-conto) .c-ocos .solta, .con-conto .c-ocos .solta.si, .con-conto .c-ocos .metida:not(.si) { display: none; }
+.con-conto .solta { cursor: grab; }
+.con-conto .solta.collida { cursor: grabbing; }
+
+/* 2. Os tres están dentro ata que a caixa envorca */
+.paxina:not(.p3) :is(.caida, .caida-n), .tombando :is(.caida, .caida-n), .p3:not(.tombando) .dentro { display: none; }
+
+/* 3. Mentres busca, aínda non se sabe que hai dentro */
+.buscando :is(.so1, .so2), .paxina:not(.p3) .sae-cangrexo, .buscando .sae-cangrexo { display: none; }
+.buscando:not(.p2) .ata1 { display: inline; }
+
+/* 4. A parede da caixa: ao escoitar, vese a través dela */
+.parede-4 { transition: opacity 1.1s ease-in-out; }
+.feito .parede-4 { opacity: 0; }
+
+/* 5. A tapa: conto3.js lévaa co dedo. --abre vai de 0 a 1 */
+.c-tapa .debuxo { --abre: 1; }
+.mundo-5 { transform: translateY(calc(var(--abre) * 176px)); }
+.tapa-5 { transform: translateY(calc(var(--abre) * -1080px)); }
+.regaña { opacity: calc(1 - var(--abre) * 3); }
+.penumbra { opacity: calc(.62 - var(--abre) * .56); }
+.asoma-5 { transform: translateY(calc((1 - var(--asoma, 1)) * 330px)); }
+.asoma-c5 { opacity: var(--asoma, 1); }
+.con-conto .paxina.c-tapa[data-pasos]:not(.feito) .lamina { touch-action: none; cursor: grab; }
+
+/* 6. Da luz fría á morna, peza a peza */
+.noite-c { --noite: .5; fill: #17364f; opacity: var(--noite); transition: opacity 1.2s ease-in-out; }
+.calor-c { --calor: 0; fill: #e9913a; opacity: var(--calor); transition: opacity 1.2s ease-in-out; }
+.lareira { opacity: 0; transition: opacity 1.4s ease-in-out; }
+.c-cobados.p1 .noite-c { --noite: .4; }
+.c-cobados.p2 .noite-c { --noite: .27; }
+.c-cobados.p3 .noite-c { --noite: .05; }
+.c-cobados.p1 .calor-c { --calor: .05; }
+.c-cobados.p2 .calor-c { --calor: .1; }
+.c-cobados.p3 .calor-c { --calor: .15; }
+.c-cobados.p1 .lareira { opacity: .3; }
+.c-cobados.p2 .lareira { opacity: .6; }
+.c-cobados.p3 .lareira { opacity: 1; }
+
+/* 8. A pintura de quen le */
+.tinta-8, .man-c path { fill: var(--pintura, var(--coral)); }
+.pintada { stroke: var(--pintura, var(--coral)); }
+.pegada { transition: opacity .6s .5s; }
+.c-man:not(.feito) .pegada { opacity: 0; transition: none; }
+.con-conto .c-man .lamina { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+.con-conto .paxina.c-man[data-pasos]:not(.feito) .lamina { touch-action: none; }
+
+/* ---------- Movemento ---------- */
+.meniñas { transition: transform .18s ease-out; }
+.bambea { animation: bambear 3.6s ease-in-out infinite alternate; }
+
+.solta .roda .xira { animation: rodar 3.2s ease-in-out infinite alternate; }
+.solta .roda { animation: rolar 3.2s ease-in-out infinite alternate; }
+.solta .treme { animation: tremelicar 2.6s linear infinite; }
+.collida :is(.roda, .treme, .roda .xira) { animation: none; }
+
+.voltas g { transform-box: fill-box; transform-origin: 50% 50%; animation: chiscar 1.1s ease-in-out calc(var(--k) * -.36s) infinite alternate; }
+
+.cheira { animation: subir 3s ease-out calc(var(--k) * -1s) infinite; }
+.zoa { animation: zoar 2.6s linear infinite; }
+.salpica .pingas > g { animation: pinga .85s cubic-bezier(.2, .7, .5, 1) both; }
+
+.nota { animation: voar-nota 3.4s ease-in-out calc(var(--k) * -1.1s) infinite; }
+.oe .oida { animation: onda-oida 1.5s ease-out calc(var(--k) * .24s); }
+
+.raio { animation: respirar-luz 5s ease-in-out calc(var(--k) * -1.6s) infinite alternate; }
+.motas { animation: flotar-motas 6s ease-in-out calc(var(--k) * -2s) infinite alternate; }
+.titila { animation: titilar 3.2s ease-in-out calc(var(--k) * -.5s) infinite alternate; }
+.mira-bola .xira { animation: rodar 4.4s ease-in-out infinite alternate; }
+.mira-pico { animation: tremelicar 3.1s linear infinite; }
+.c-tapa:not(.feito, .tirando) .tapa-i { animation: petar-tapa 3.4s ease-in-out infinite; }
+
+.solta:not(.si, .collida) .tirita { animation: tiritar .34s linear infinite; }
+.brrr text { animation: tiritar .3s linear infinite; }
+.bafiño { animation: subir-bafo 2.2s ease-out infinite; }
+.respira .abre-6 { animation: respirar 1.6s ease-in-out 2 alternate; }
+
+.ven { animation: agardar-cola 1.6s ease-in-out infinite alternate; }
+.pata-1, .pata-2 { transform-origin: 0 -50px; }
+.patalea .pata-1, .c-entra.vai .pata-1 { animation: patalear .34s linear 5; }
+.patalea .pata-2, .c-entra.vai .pata-2 { animation: patalear .34s linear -.17s 5; }
+.a-d { transform-origin: 44px 10px; animation: aletear-media 1.2s ease-in-out infinite alternate-reverse; }
+/* Bóla baixa polo tobogán unha e outra vez */
+.esbara { animation: esbarar 4.2s linear infinite; }
+.esbara .xira { animation: rodar-costa 4.2s linear infinite; }
+
+.c-man:not(.feito, .apertando) .latexo { animation: latexar 2.2s ease-in-out infinite; }
+
+.corta .folla-1 { animation: cortar-1 1.7s ease-in-out infinite; }
+.corta .folla-2 { animation: cortar-2 1.7s ease-in-out infinite; }
+.con-conto .c-fin .b-nube .asomado { --de: translateX(-250px); animation-delay: .4s; }
+.con-conto .c-fin .b-gaivota .asomado { --de: translateX(-200px); animation-delay: .8s; }
+.con-conto .c-fin .b-dado .asomado { --de: translateY(-90px); animation-delay: 1.2s; }
+.con-conto .c-fin .b-cangrexo .asomado { --de: translateX(170px); animation-delay: 1.6s; }
+.con-conto .c-fin .b-bola .asomado { --de: translateX(130px) rotate(160deg); animation-delay: 2s; }
+.con-conto .c-fin .b-pico .asomado { --de: translateY(105px); animation-delay: 2.4s; }
+
+@keyframes bambear { from { transform: rotate(-1.1deg); } to { transform: rotate(1.1deg); } }
+@keyframes rodar { from { transform: rotate(-22deg); } to { transform: rotate(24deg); } }
+@keyframes rolar { from { transform: translateX(-16px); } to { transform: translateX(18px); } }
+@keyframes tremelicar { 0%, 60%, 100% { transform: none; } 64%, 72%, 80%, 88% { transform: rotate(-3deg) translateY(-2px); } 68%, 76%, 84%, 92% { transform: rotate(3deg); } }
+@keyframes chiscar { from { opacity: .35; transform: translateY(5px) scale(.7) rotate(-20deg); } to { opacity: 1; transform: translateY(-5px) rotate(20deg); } }
+@keyframes subir { 0% { opacity: 0; transform: translateY(26px); } 35%, 60% { opacity: .85; } 100% { opacity: 0; transform: translateY(-26px); } }
+@keyframes zoar { 0%, 100% { transform: translate(-70px, 6px); } 20% { transform: translate(-20px, -26px); } 40% { transform: translate(40px, 4px); } 55% { transform: translate(66px, -22px); } 75% { transform: translate(10px, 14px); } }
+@keyframes pinga { 0% { opacity: 1; transform: scale(.3); } 55% { opacity: 1; transform: translate(var(--x), var(--y)) scale(1); } 100% { opacity: 0; transform: translate(calc(var(--x) * 1.2), calc(var(--y) + 130px)) scale(.9); } }
+@keyframes voar-nota { 0% { opacity: 0; transform: translate(-14px, 22px) rotate(-14deg); } 25%, 70% { opacity: 1; } 100% { opacity: 0; transform: translate(12px, -26px) rotate(16deg); } }
+@keyframes onda-oida { from { opacity: .8; transform: scale(.3); } to { opacity: 0; transform: scale(2.5); } }
+@keyframes respirar-luz { from { opacity: .11; } to { opacity: .17; } }
+@keyframes flotar-motas { from { transform: translate(-5px, 8px); } to { transform: translate(7px, -10px); } }
+@keyframes titilar { from { opacity: .35; } to { opacity: 1; } }
+@keyframes petar-tapa { 0%, 62%, 100% { transform: none; } 70% { transform: translateY(-9px); } 76% { transform: none; } 83% { transform: translateY(-6px); } 88% { transform: none; } }
+@keyframes tiritar { 0%, 50%, 100% { transform: none; } 25% { transform: translateX(-1.8px) rotate(-.5deg); } 75% { transform: translateX(1.8px) rotate(.5deg); } }
+@keyframes subir-bafo { 0% { opacity: 0; transform: translate(-4px, 4px) scale(.6); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(12px, -14px) scale(1.2); } }
+@keyframes agardar-cola { from { transform: none; } to { transform: scale(1.025, .96); } }
+@keyframes patalear { 0%, 100% { transform: none; } 25% { transform: rotate(-16deg); } 75% { transform: rotate(16deg); } }
+@keyframes aletear-media { from { transform: rotate(-5deg); } to { transform: rotate(7deg); } }
+@keyframes esbarar {
+  0%, 8% { opacity: 1; transform: translate(var(--x0), var(--y0)); animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  38% { transform: translate(var(--x1), var(--y1)); animation-timing-function: linear; }
+  58% { opacity: 1; transform: translate(calc(var(--x1) + 480px), calc(var(--y1) + 8px)); }
+  58.01% { opacity: 0; transform: translate(calc(var(--x1) + 480px), calc(var(--y1) + 8px)); }
+  80% { opacity: 0; transform: translate(calc(var(--x0) - 34px), calc(var(--y0) + 70px)); }
+  80.01% { opacity: 1; transform: translate(calc(var(--x0) - 34px), calc(var(--y0) + 70px)); animation-timing-function: ease-out; }
+  90% { transform: translate(calc(var(--x0) - 18px), calc(var(--y0) - 34px)); }
+  100% { opacity: 1; transform: translate(var(--x0), var(--y0)); }
+}
+@keyframes rodar-costa { 0%, 8% { transform: none; } 38% { transform: rotate(390deg); } 58% { transform: rotate(1080deg); } 58.01%, 100% { transform: rotate(720deg); } }
+@keyframes latexar { 0%, 100% { opacity: 0; } 50% { opacity: .42; } }
+@keyframes cortar-1 { 0%, 100% { transform: rotate(-15deg); } 50% { transform: rotate(-2deg); } }
+@keyframes cortar-2 { 0%, 100% { transform: rotate(15deg); } 50% { transform: rotate(2deg); } }
