@@ -32,8 +32,22 @@
 .rotulo h1 { font-size: clamp(2.6rem, 5.5vw, 5.4rem); line-height: 1; text-wrap: initial; }
 .rotulo h1 span { display: block; }
 .rotulo p { max-width: 24rem; margin-top: 22px; font-size: clamp(1.0625rem, 1.35vw, 1.25rem); line-height: 1.45; text-wrap: balance; }
-.rotulo .boton { margin-top: 26px; }
+.entradas { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 26px; }
+.escoitar { gap: 9px; }
+.escoitar svg { flex: none; margin-left: -4px; }
+.rotulo .con-ia { flex-basis: 100%; margin: 0; font-size: 1rem; line-height: 1.3; }
 .rotulo :focus-visible { outline-color: var(--letra, var(--papel)); }
+
+/* A voz de Inés: un altofalante arriba, á dereita do debuxo */
+.voz { display: none; }
+.con-conto .voz:not([hidden]) { position: absolute; z-index: 6; top: 18px; right: var(--marxe-f); display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; background: var(--nata); color: var(--tinta); box-shadow: inset 0 0 0 2px #17323a24, 0 4px 0 #17323a2b; cursor: pointer; touch-action: manipulation; }
+.con-conto .na-cuberta .voz:not([hidden]) { display: none; }
+.voz[aria-pressed="true"] { background: var(--mostaza); box-shadow: 0 4px 0 #b97f17; }
+.voz:active { transform: translateY(3px); }
+.voz :is(.o1, .o2), .voz[aria-pressed="true"] .calada, .escoitar .calada { display: none; }
+.voz[aria-pressed="true"] :is(.o1, .o2) { display: inline; }
+.falando .voz .o1 { animation: soar 1s ease-in-out infinite; }
+.falando .voz .o2 { animation: soar 1s .18s ease-in-out infinite; }
 
 /* ---------- O álbum ---------- */
 html.con-conto { scroll-padding-bottom: calc(var(--banda) + 4px); }
@@ -157,7 +171,12 @@ html.con-conto { scroll-padding-bottom: calc(var(--banda) + 4px); }
   .rotulo h1 { font-size: clamp(1.9rem, 9.4vw, 4.8rem); line-height: 1.04; }
   .rotulo h1 span { display: inline; }
   .rotulo p { max-width: none; margin-top: 10px; font-size: clamp(1.0625rem, .8rem + 1.1vw, 1.5rem); }
-  .con-conto .c-cuberta .rotulo .boton { align-self: center; margin-top: auto; }
+  .con-conto .c-cuberta .rotulo .entradas { align-self: stretch; justify-content: center; gap: 8px 12px; margin-top: auto; }
+  .escoitar { width: 56px; padding-inline: 0; }
+  .escoitar svg { margin: 0; }
+  .escoitar span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .rotulo .con-ia { flex: none; padding: 3px 14px; border-radius: 99px; background: var(--nata); color: var(--tinta); font-size: .9375rem; }
+  .con-conto .voz:not([hidden]) { top: 12px; right: 12px; width: 46px; height: 46px; }
 }
 @media (max-width: 399px) and (min-height: 461px) {
   :is(.adiante, .outro-conto) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -194,7 +213,13 @@ html.con-conto { scroll-padding-bottom: calc(var(--banda) + 4px); }
   .rotulo h1 { width: 48vw; font-size: clamp(1.7rem, 5vw, 2.9rem); line-height: 1.06; }
   .rotulo h1 span { display: inline; }
   .rotulo p { margin-top: 12px; font-size: 1.0625rem; }
-  .rotulo .boton { min-height: 48px; margin-top: 18px; }
+  .rotulo .entradas { flex-wrap: nowrap; gap: 12px; margin-top: 14px; }
+  .rotulo .boton { flex: none; min-height: 48px; }
+  .escoitar { width: 52px; padding-inline: 0; }
+  .escoitar svg { margin: 0; }
+  .escoitar span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .rotulo .con-ia { flex: 0 1 8.5rem; font-size: .9375rem; }
+  .con-conto .voz:not([hidden]) { top: 10px; right: calc(100% - var(--debuxo) + 10px); width: 44px; height: 44px; }
 }
 
 /* ---------- Estados e movemento ---------- */
@@ -214,6 +239,7 @@ html.con-conto { scroll-padding-bottom: calc(var(--banda) + 4px); }
 .pestanexa.lento { animation-duration: 6.1s; }
 .con-conto .c-fin .asomado { animation: asomar-x .8s cubic-bezier(.3, 1.4, .5, 1) both; }
 
+@keyframes soar { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
 @keyframes marchar { 0%, 45% { opacity: 1; transform: translateY(4px); box-shadow: 0 0 0 #b97f17; } 100% { opacity: 0; transform: translateY(4px) scale(.94); box-shadow: 0 0 0 #b97f17; } }
 @keyframes entrar-frase { from { opacity: 0; transform: translateX(-6px); } }
 @keyframes caer { to { transform: translate(-150px, 300px); } }

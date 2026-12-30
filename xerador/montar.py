@@ -15,7 +15,7 @@ REPO = AQUI.parent
 BASE = 'https://www.xn--miudios-8za.gal/'
 MAPA = 'https://www.google.com/maps/search/?api=1&amp;query=42.9564872,-9.1886793'
 INSTA = 'https://www.instagram.com/miudinos.cee/'
-V = '4'
+V = '5'
 
 FICH = {
     'inicio': ('index.html', 'es.html'),
@@ -168,6 +168,7 @@ def conto_cabeza(p):
   <link rel="stylesheet" href="libro.css?v={V}">
   <link rel="stylesheet" href="{p}.css?v={V}">
   <script src="libro.js?v={V}"></script>
+  <script src="voz.js?v={V}" defer></script>
   <script src="{p}.js?v={V}"></script>'''
 
 
@@ -698,7 +699,7 @@ def campamentos(l):
 
 def paxina_conto(p, l):
     outro = next(q for q in CONTOS if q != p)
-    return libro(l, CONTOS[p], parar(l, False), CONTOS[outro], l.url(outro))
+    return libro(l, CONTOS[p], parar(l, False), CONTOS[outro], l.url(outro), f'voz/{p}-{l.lang}/#.mp3?v={V}')
 
 
 if __name__ == '__main__':
