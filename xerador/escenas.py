@@ -217,10 +217,13 @@ def montacargas():
 
 
 # ---------- Portas ----------
-def detras(quen):
+def detras(quen, debuxo=None):
+    """O que se ve ao entreabrir cada porta. Os contos traen o seu propio debuxo."""
     y = 268
     base = R(0, 0, 200, 300, '#f9d88a') + R(0, y - 9, 200, 9, NATA) + R(0, y, 200, 40, MAD)
-    if quen == 'contacto':
+    if debuxo:
+        d = base + debuxo
+    elif quen == 'contacto':
         d = R(0, 0, 200, 300, CEO) + P('M30 236q60-26 170-8v8Z', '#2c515a') + R(0, 232, 200, 70, MAR) + liña('M20 252q9-9 18 0t18 0M120 268q9-9 18 0t18 0M60 284q9-9 18 0t18 0', '#5f8a8f', 3) + G(142, 228, faro(150)) + G(50, 120, gaivota(), .5)
     else:
         d = base + {

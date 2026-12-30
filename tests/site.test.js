@@ -155,9 +155,9 @@ const PAGES = [
   ['aniversarios-cee.html', 'cumpleanos-infantiles-cee.html'],
   ['obradoiros-infantis-cee.html', 'talleres-infantiles-cee.html'],
   ['campamentos-infantis-cee.html', 'campamentos-infantiles-cee.html'],
-  ['conto.html', 'conto-es.html']
+  ['conto.html', 'conto-es.html'],
+  ['conto2.html', 'conto2-es.html']
 ];
-const STORY = ['conto.html', 'conto-es.html'];
 const ALL_PAGES = PAGES.flat();
 const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
 const absolute = file => SITE + (file === 'index.html' ? '' : file);
@@ -198,11 +198,12 @@ test('internal links, anchors and images resolve', () => {
   }
 });
 
-test('all pages share one style sheet and script, only the story adds its own, without the Christmas campaign', () => {
+test('all pages share one style sheet and script, each story adds the book and its own scenes, without the Christmas campaign', () => {
   for (const file of ALL_PAGES) {
     const html = read(file);
-    assert.deepEqual([...html.matchAll(/<link rel="stylesheet" href="(?!https:)([^"?]+)/g)].map(match => match[1]), STORY.includes(file) ? ['miudinos.css', 'conto.css'] : ['miudinos.css'], file);
-    assert.deepEqual([...html.matchAll(/<script src="([^"?]+)/g)].map(match => match[1]), STORY.includes(file) ? ['conto.js', 'miudinos.js'] : ['miudinos.js'], file);
+    const story = STORIES.find(({ files }) => files.includes(file));
+    assert.deepEqual([...html.matchAll(/<link rel="stylesheet" href="(?!https:)([^"?]+)/g)].map(match => match[1]), story ? ['miudinos.css', 'libro.css', `${story.name}.css`] : ['miudinos.css'], file);
+    assert.deepEqual([...html.matchAll(/<script src="([^"?]+)/g)].map(match => match[1]), story ? ['libro.js', `${story.name}.js`, 'miudinos.js'] : ['miudinos.js'], file);
     assert.doesNotMatch(html, /nadal|navidad|christmas|papanoel|papá noel|seasonal/i, file);
   }
 });
@@ -257,102 +258,209 @@ test('search metadata, local business data and sitemap refer to the published pa
   assert.deepEqual([...urls].sort(), ALL_PAGES.map(absolute).sort());
 });
 
-const STORY_TITLE = ['A caixa que petou na porta de Miudiños', 'La caja que llamó a la puerta de Miudiños'];
-// Páxina a páxina: texto, xesto e texto de despois
-const STORY_PAGES = [
-  [
-    ['Fóra chovía a mares. E alguén petou na porta: toc, toc, toc.', 'Abre a porta', 'Non había ninguén. Só unha caixa.'],
-    ['Fuera llovía a mares. Y alguien llamó a la puerta: toc, toc, toc.', 'Abre la puerta', 'No había nadie. Solo una caja.']
-  ],
-  [
-    ['A caixa estaba mollada, tremía un pouco e facía achís.', 'Toca a caixa', 'Dentro había unha gaivota!'],
-    ['La caja estaba mojada, temblaba un poco y hacía achís.', 'Toca la caja', '¡Dentro había una gaviota!']
-  ],
-  [
-    ['Vivía nun faro, pero alguén esquecera acendelo. Así non hai quen atope a casa.', 'Sécalle as plumas', 'Moito mellor. Un pouco despeiteada.'],
-    ['Vivía en un faro, pero alguien había olvidado encenderlo. Así no hay quien encuentre la casa.', 'Sécale las plumas', 'Mucho mejor. Un poco despeinada.']
-  ],
-  [
-    ['—Nós levámoste —dixo a nena. Meteuse na caixa, e a caixa botou a navegar.', 'Sopra', 'Adeus, Cee! Volvemos para a merenda.'],
-    ['—Nosotros te llevamos —dijo la niña. Se metió en la caja, y la caja echó a navegar.', 'Sopla', '¡Adiós, Cee! Volvemos para la merienda.']
-  ],
-  [
-    ['Entón chegou unha onda das grandes, e a caixa deixou de ser un barco.', 'Dálle a volta', 'Do revés era un tellado. E salvou da chuvia un cangrexo que quedara sen casa.'],
-    ['Entonces llegó una ola de las grandes, y la caja dejó de ser un barco.', 'Dale la vuelta', 'Del revés era un tejado. Y salvó de la lluvia a un cangrejo que se había quedado sin casa.']
-  ],
-  [
-    ['Fíxose de noite. A nena acendeu a lanterna e meteuna na caixa.', 'Faille buracos', 'A caixa encheuse de estrelas, e un polbo que lle tiña medo á noite quedou durmido.'],
-    ['Se hizo de noche. La niña encendió la linterna y la metió en la caja.', 'Hazle agujeros', 'La caja se llenó de estrellas, y un pulpo que tenía miedo a la noche se quedó dormido.']
-  ],
-  [
-    ['Subírona ao máis alto do faro. A luz viuse ata en Fisterra.', 'Unha balea pequena que se perdera.', 'A súa nai, que a andaba buscando.', 'O polbo, que seguía durmindo.', 'Miudiños, coa luz acesa.', 'Move a luz', 'Esa noite non se perdeu ninguén.'],
-    ['La subieron a lo más alto del faro. La luz se vio hasta en Fisterra.', 'Una ballena pequeña que se había perdido.', 'Su madre, que la andaba buscando.', 'El pulpo, que seguía durmiendo.', 'Miudiños, con la luz encendida.', 'Mueve la luz', 'Esa noche no se perdió nadie.']
-  ],
-  [
-    ['A gaivota quedou no seu faro. A nena chegou tarde á merenda. E a caixa?', 'Mira dentro', 'Estaba baleira. Ben, case: o cangrexo xa tiña casa.'],
-    ['La gaviota se quedó en su faro. La niña llegó tarde a la merienda. ¿Y la caja?', 'Mira dentro', 'Estaba vacía. Bueno, casi: el cangrejo ya tenía casa.']
-  ],
-  [
-    ['A última páxina non está aquí. Buscade unha caixa. A quen vai salvar a vosa?', 'Xa podedes apagar a pantalla.', 'Ler outra vez'],
-    ['La última página no está aquí. Buscad una caja. ¿A quién va a salvar la vuestra?', 'Ya podéis apagar la pantalla.', 'Leer otra vez']
-  ]
+// Os contos. Páxina a páxina: texto, xesto e texto de despois
+const STORIES = [
+  {
+    name: 'conto',
+    files: ['conto.html', 'conto-es.html'],
+    title: ['A caixa que petou na porta de Miudiños', 'La caja que llamó a la puerta de Miudiños'],
+    intro: ['Un conto para ler xuntos. Os ruídos facédelos vós.', 'Un cuento para leer juntos. Los ruidos los hacéis vosotros.'],
+    steps: [0, 1, 3, 3, 4, 1, 6, 4, 1, 0],
+    pages: [
+      [
+        ['Fóra chovía a mares. E alguén petou na porta: toc, toc, toc.', 'Abre a porta', 'Non había ninguén. Só unha caixa.'],
+        ['Fuera llovía a mares. Y alguien llamó a la puerta: toc, toc, toc.', 'Abre la puerta', 'No había nadie. Solo una caja.']
+      ],
+      [
+        ['A caixa estaba mollada, tremía un pouco e facía achís.', 'Toca a caixa', 'Dentro había unha gaivota!'],
+        ['La caja estaba mojada, temblaba un poco y hacía achís.', 'Toca la caja', '¡Dentro había una gaviota!']
+      ],
+      [
+        ['Vivía nun faro, pero alguén esquecera acendelo. Así non hai quen atope a casa.', 'Sécalle as plumas', 'Moito mellor. Un pouco despeiteada.'],
+        ['Vivía en un faro, pero alguien había olvidado encenderlo. Así no hay quien encuentre la casa.', 'Sécale las plumas', 'Mucho mejor. Un poco despeinada.']
+      ],
+      [
+        ['—Nós levámoste —dixo a nena. Meteuse na caixa, e a caixa botou a navegar.', 'Sopra', 'Adeus, Cee! Volvemos para a merenda.'],
+        ['—Nosotros te llevamos —dijo la niña. Se metió en la caja, y la caja echó a navegar.', 'Sopla', '¡Adiós, Cee! Volvemos para la merienda.']
+      ],
+      [
+        ['Entón chegou unha onda das grandes, e a caixa deixou de ser un barco.', 'Dálle a volta', 'Do revés era un tellado. E salvou da chuvia un cangrexo que quedara sen casa.'],
+        ['Entonces llegó una ola de las grandes, y la caja dejó de ser un barco.', 'Dale la vuelta', 'Del revés era un tejado. Y salvó de la lluvia a un cangrejo que se había quedado sin casa.']
+      ],
+      [
+        ['Fíxose de noite. A nena acendeu a lanterna e meteuna na caixa.', 'Faille buracos', 'A caixa encheuse de estrelas, e un polbo que lle tiña medo á noite quedou durmido.'],
+        ['Se hizo de noche. La niña encendió la linterna y la metió en la caja.', 'Hazle agujeros', 'La caja se llenó de estrellas, y un pulpo que tenía miedo a la noche se quedó dormido.']
+      ],
+      [
+        ['Subírona ao máis alto do faro. A luz viuse ata en Fisterra.', 'Unha balea pequena que se perdera.', 'A súa nai, que a andaba buscando.', 'O polbo, que seguía durmindo.', 'Miudiños, coa luz acesa.', 'Move a luz', 'Esa noite non se perdeu ninguén.'],
+        ['La subieron a lo más alto del faro. La luz se vio hasta en Fisterra.', 'Una ballena pequeña que se había perdido.', 'Su madre, que la andaba buscando.', 'El pulpo, que seguía durmiendo.', 'Miudiños, con la luz encendida.', 'Mueve la luz', 'Esa noche no se perdió nadie.']
+      ],
+      [
+        ['A gaivota quedou no seu faro. A nena chegou tarde á merenda. E a caixa?', 'Mira dentro', 'Estaba baleira. Ben, case: o cangrexo xa tiña casa.'],
+        ['La gaviota se quedó en su faro. La niña llegó tarde a la merienda. ¿Y la caja?', 'Mira dentro', 'Estaba vacía. Bueno, casi: el cangrejo ya tenía casa.']
+      ],
+      [
+        ['A última páxina non está aquí. Buscade unha caixa. A quen vai salvar a vosa?', 'Xa podedes apagar a pantalla.', 'Ler outra vez'],
+        ['La última página no está aquí. Buscad una caja. ¿A quién va a salvar la vuestra?', 'Ya podéis apagar la pantalla.', 'Leer otra vez']
+      ]
+    ]
+  },
+  {
+    name: 'conto2',
+    files: ['conto2.html', 'conto2-es.html'],
+    title: ['A mesa que non paraba de medrar', 'La mesa que no paraba de crecer'],
+    intro: ['Un conto para ler xuntos. Mellor á hora da merenda.', 'Un cuento para leer juntos. Mejor a la hora de la merienda.'],
+    steps: [0, 3, 2, 3, 1, 3, 4, 1, 0],
+    pages: [
+      [
+        ['Era unha mesa pequena, pero o cangrexo só lle vía as patas.', 'Arrima a caixa', 'Puxeron a caixa ao lado. Xa había mesa alta e mesa baixa.'],
+        ['Era una mesa pequeña, pero el cangrejo solo le veía las patas.', 'Arrima la caja', 'Pusieron la caja al lado. Ya había mesa alta y mesa baja.']
+      ],
+      [
+        ['Chegou Brais a toda velocidade, cunha torta no colo. Pero as cadeiras non lle deixaban sitio ás rodas.', 'Aparta as cadeiras', 'Quitaron dúas cadeiras e puxeron unha táboa longa. Brais quedou no medio, que é onde se reparte a torta.'],
+        ['Llegó Brais a toda velocidad, con una tarta en el regazo. Pero las sillas no dejaban sitio a las ruedas.', 'Aparta las sillas', 'Quitaron dos sillas y pusieron una tabla larga. Brais se quedó en el medio, que es donde se reparte la tarta.']
+      ],
+      [
+        ['O polbo trouxo oito culleres, unha para cada brazo. Xa non cabía nin unha galleta.', 'Quita a porta', 'A porta fixo de mesa. E desde aquela ninguén ten que petar.'],
+        ['El pulpo trajo ocho cucharas, una para cada brazo. Ya no cabía ni una galleta.', 'Quita la puerta', 'La puerta hizo de mesa. Y desde entonces nadie tiene que llamar.']
+      ],
+      [
+        ['Na punta da mesa había unha vieira. Cando alguén falaba alto, pechábase.', 'Gardar silencio', 'Falaron todos baixiño, e a vieira abriuse. Traía a marmelada.'],
+        ['En la punta de la mesa había una vieira. Cuando alguien hablaba alto, se cerraba.', 'Guardar silencio', 'Hablaron todos bajito, y la vieira se abrió. Traía la mermelada.']
+      ],
+      [
+        ['Faltaba a balea pequena. Pero as baleas non caben nas casas.', 'Estira a mesa', 'Entón saíu a mesa.'],
+        ['Faltaba la ballena pequeña. Pero las ballenas no caben en las casas.', 'Estira la mesa', 'Entonces salió la mesa.']
+      ],
+      [
+        ['Baixou a costa, cruzou o peirao e meteuse no mar.', 'Unha avoa que trouxo a súa cadeira.', 'Un can sen convite.', 'Unha mariñeira con sono.', 'E a balea, coa boca aberta.', 'Segue a mesa', 'E aínda quedaba sitio.'],
+        ['Bajó la cuesta, cruzó el muelle y se metió en el mar.', 'Una abuela que se trajo su silla.', 'Un perro sin invitación.', 'Una marinera con sueño.', 'Y la ballena, con la boca abierta.', 'Sigue la mesa', 'Y todavía quedaba sitio.']
+      ],
+      [
+        ['Cando se fixo de noite, sobraba unha cadeira. —Gardámola? —preguntou o polbo.', 'Acende a luz', '—Non —dixo a nena—. É para quen chegue.'],
+        ['Cuando se hizo de noche, sobraba una silla. —¿La guardamos? —preguntó el pulpo.', 'Enciende la luz', '—No —dijo la niña—. Es para quien llegue.']
+      ],
+      [
+        ['A última cadeira non está aquí. Poñede a mesa. A quen lle facedes sitio?', 'Xa podedes apagar a pantalla.', 'Ler outra vez'],
+        ['La última silla no está aquí. Poned la mesa. ¿A quién le hacéis sitio?', 'Ya podéis apagar la pantalla.', 'Leer otra vez']
+      ]
+    ]
+  }
 ];
 const inner = html => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 const storyPages = file => read(file).match(/<article class="paxina[\s\S]*?<\/article>/g);
+const stepsOf = pages => pages.map(page => Number(page.match(/data-pasos="(\d+)"/)?.[1] || 0));
+const otherStory = story => STORIES.find(other => other !== story);
+// Medidas dun JPEG, da súa cabeceira
+const jpegSize = buffer => {
+  for (let i = 2; i < buffer.length;) {
+    const [marker, length] = [buffer[i + 1], buffer.readUInt16BE(i + 2)];
+    if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) return [buffer.readUInt16BE(i + 7), buffer.readUInt16BE(i + 5)];
+    i += 2 + length;
+  }
+};
 
-test('the story tells the same pages, gestures and texts in both languages', () => {
-  const [gl, es] = STORY.map(storyPages);
-  assert.equal(gl.length, 10);
-  assert.equal(es.length, gl.length);
-  const steps = pages => pages.map(page => Number(page.match(/data-pasos="(\d+)"/)?.[1] || 0));
-  assert.deepEqual(steps(gl), [0, 1, 3, 3, 4, 1, 6, 4, 1, 0]);
-  assert.deepEqual(steps(es), steps(gl));
-  STORY.forEach((file, version) => {
-    const pages = [gl, es][version];
-    assert.equal(inner(pages[0].match(/<h1[\s\S]*?<\/h1>/)[0]), STORY_TITLE[version]);
-    assert.ok(pages[0].includes(version ? 'Un cuento para leer juntos. Los ruidos los hacéis vosotros.' : 'Un conto para ler xuntos. Os ruídos facédelos vós.'), file);
-    STORY_PAGES.forEach((texts, i) => {
-      const page = pages[i + 1];
-      for (const text of texts[version]) assert.ok(page.includes(`>${text}<`), `${file} p${i + 1}: ${text}`);
-      assert.equal((page.match(/<button class="boton facer"/g) || []).length, steps(pages)[i + 1] ? 1 : 0, `${file} p${i + 1}`);
+test('each story tells the same pages, gestures and texts in both languages, in the same order', () => {
+  for (const { files, title, intro, steps, pages: texts } of STORIES) {
+    files.forEach((file, version) => {
+      const pages = storyPages(file);
+      assert.deepEqual(stepsOf(pages), steps, file);
+      assert.equal(inner(pages[0].match(/<h1[\s\S]*?<\/h1>/)[0]), title[version]);
+      assert.ok(pages[0].includes(`>${intro[version]}<`), file);
+      texts.forEach((page, i) => {
+        let from = 0;
+        for (const text of page[version].filter((_, k, all) => k !== all.length - 2 || i === texts.length - 1)) {
+          const at = pages[i + 1].indexOf(`>${text}<`, from);
+          assert.ok(at >= 0, `${file} p${i + 1}: ${text}`);
+          from = at;
+        }
+        for (const text of page[version]) assert.ok(pages[i + 1].includes(`>${text}<`), `${file} p${i + 1}: ${text}`);
+        assert.equal((pages[i + 1].match(/<button class="boton facer"/g) || []).length, steps[i + 1] ? 1 : 0, `${file} p${i + 1}`);
+      });
+      assert.ok(read(file).includes(version ? 'Para leer en el regazo o en el suelo. No hace falta tocarlo todo: también podéis pasar las páginas y contarlo a vuestra manera.' : 'Para ler no colo ou no chan. Non fai falta tocar todo: tamén podedes pasar as páxinas e contalo ao voso xeito.'), file);
     });
-    assert.ok(read(file).includes(version ? 'Para leer en el regazo o en el suelo. No hace falta tocarlo todo: también podéis pasar las páginas y contarlo a vuestra manera.' : 'Para ler no colo ou no chan. Non fai falta tocar todo: tamén podedes pasar as páxinas e contalo ao voso xeito.'), file);
-  });
+  }
 });
 
-test('the story names itself with its full title and is linked from the home page, the space and every footer', () => {
-  STORY.forEach((file, version) => {
-    const html = read(file), title = STORY_TITLE[version];
-    assert.ok(html.match(/<title>([^<]+)/)[1].startsWith(title), file);
-    assert.ok(html.match(/<meta property="og:title" content="([^"]+)/)[1].startsWith(title), file);
-    assert.ok(html.match(/<meta name="description" content="([^"]+)/)[1].startsWith(title), file);
-    assert.ok(inner(read(PAGES[0][version])).includes(`${version ? 'Leer el cuento' : 'Ler o conto'}: ${title}`), PAGES[0][version]);
-    assert.ok(inner(read(PAGES[1][version])).includes(`${version ? 'Leer uno ahora' : 'Ler un agora'}: ${title}`), PAGES[1][version]);
-    for (const pair of PAGES) {
-      if (pair === PAGES.at(-1)) continue;
-      assert.ok(read(pair[version]).match(/<div class="pe">[\s\S]*?<\/footer>/)[0].includes(`<a href="${file}">${version ? 'Un cuento' : 'Un conto'}</a>`), pair[version]);
+test('each story names itself with its full title and describes itself for search engines', () => {
+  for (const { files, title } of STORIES) {
+    files.forEach((file, version) => {
+      const html = read(file);
+      assert.ok(html.match(/<title>([^<]+)/)[1].startsWith(title[version]), file);
+      assert.ok(html.match(/<meta property="og:title" content="([^"]+)/)[1].startsWith(title[version]), file);
+      assert.ok(html.match(/<meta name="description" content="([^"]+)/)[1].startsWith(title[version]), file);
+      const stories = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1])).filter(schema => schema['@type'] === 'ShortStory');
+      assert.equal(stories.length, 1, file);
+      assert.deepEqual([stories[0].name, stories[0].url, stories[0].inLanguage, stories[0].isAccessibleForFree], [title[version], absolute(file), ['gl', 'es'][version], true], file);
+      assert.equal(stories[0].image, html.match(/<meta property="og:image" content="([^"]+)">/)[1], file);
+    });
+  }
+});
+
+test('each story has its own picture to share in each language and the other pages keep the house', () => {
+  const pictures = PAGES.flatMap(pair => pair.map((file, version) => {
+    const picture = read(file).match(/<meta property="og:image" content="([^"]+)">/)[1].slice(SITE.length);
+    const story = STORIES.find(({ files }) => files.includes(file));
+    assert.equal(picture, `images/${story ? `${story.name}-compartir` : 'miudinos-compartir'}${version ? '-es' : ''}.jpg`, file);
+    return story ? picture : null;
+  })).filter(Boolean);
+  assert.equal(new Set(pictures).size, 4);
+  for (const picture of pictures) {
+    const buffer = fs.readFileSync(path.join(ROOT, picture));
+    assert.deepEqual(jpegSize(buffer), [1200, 630], picture);
+    assert.ok(buffer.length < 150 * 1024, `${picture}: ${buffer.length}`);
+  }
+});
+
+test('both stories are linked from the home page, the space, every footer and each other', () => {
+  for (const version of [0, 1]) {
+    const [home, space] = [read(PAGES[0][version]), read(PAGES[1][version])];
+    const box = home.match(/<section class="caixa"[\s\S]*?<\/section>/)[0];
+    const corner = space.match(/<li id="contos">[\s\S]*?<\/li><\/ul><\/div><\/li>/)[0];
+    assert.ok(inner(corner).includes(version ? 'Un cuento más' : 'Un conto máis'));
+    for (const story of STORIES) {
+      const [file, title, other] = [story.files[version], story.title[version], otherStory(story)];
+      assert.ok(box.match(new RegExp(`<a class="ao-conto" href="${file}">[\\s\\S]*?</a>`))?.[0].endsWith(`${title}</a>`), `home: ${file}`);
+      assert.ok(corner.includes(`<a href="${file}">${title}</a>`), `space: ${file}`);
+      const html = read(file);
+      assert.ok(html.match(/<nav class="pasar"[\s\S]*?<\/nav>/)[0].includes(`<a class="boton segundo outro-conto" href="${other.files[version]}" aria-label="${version ? 'Otro cuento' : 'Outro conto'}: ${other.title[version]}">`), `${file}: at the end`);
+      const doors = html.match(/<div class="portas ancho">[\s\S]*?<\/section>/)[0];
+      assert.ok(doors.includes(`<a class="porta" href="${other.files[version]}"`) && doors.includes(`<span class="nome">${other.title[version]}</span>`), `${file}: at its doors`);
+      assert.doesNotMatch(html.match(/<nav class="menu"[\s\S]*?<\/nav>/)[0], /conto2?(?:-es)?\.html"(?! lang)/, `${file}: the main menu stays the same`);
     }
-    assert.doesNotMatch(html.match(/<nav class="menu"[\s\S]*?<\/nav>/)[0], /conto(?:-es)?\.html"(?! lang)/, `${file}: the main menu stays the same`);
-  });
+    for (const pair of PAGES) {
+      assert.ok(read(pair[version]).match(/<div class="pe">[\s\S]*?<\/footer>/)[0].includes(`<a href="${PAGES[1][version]}#contos">${version ? 'Cuentos' : 'Contos'}</a>`), pair[version]);
+    }
+  }
 });
 
 test('every story scene is described, framed and readable without JavaScript', () => {
-  for (const file of STORY) {
+  for (const file of STORIES.flatMap(({ files }) => files)) {
     for (const page of storyPages(file)) {
       assert.match(page, /role="img" aria-label="[^"]{20,}"/, file);
       assert.match(page, /data-accion="[\d. ]+"/, file);
-      assert.doesNotMatch(page.replace(/<button[^>]*>/g, ''), / hidden[ >]/, `${file}: texts are visible until conto.js runs`);
+      assert.doesNotMatch(page.replace(/<button[^>]*>/g, ''), / hidden[ >]/, `${file}: texts are visible until libro.js runs`);
     }
     assert.match(read(file), /<div class="paxinas" aria-live="polite">/, file);
   }
-  const js = read('conto.js');
-  assert.doesNotMatch(js, /https?:\/\/|fetch\(|XMLHttpRequest|\bimport\b/);
+});
+
+test('one engine turns the pages of both stories and each story brings a scene for every page', () => {
+  const engine = read('libro.js');
+  assert.match(engine, /window\.escenasDoConto = /);
+  for (const { name, files } of STORIES) {
+    const scenes = read(`${name}.js`);
+    assert.match(scenes, /^escenasDoConto\(/m);
+    for (const [, page] of read(files[0]).matchAll(/ data-paxina="(\w+)"/g)) assert.match(scenes, new RegExp(`escenas\\.${page} = `), `${name}: ${page}`);
+    for (const source of [engine, scenes]) assert.doesNotMatch(source, /https?:\/\/|fetch\(|XMLHttpRequest|\bimport\b/);
+    // Nada do motor repetido nas escenas
+    assert.doesNotMatch(scenes, /vira-folla|--franxa|\.adiante|\.puntos/, name);
+  }
 });
 
 test('in the story strip the gesture button and the new sentence can never share a place', () => {
   assert.match(read('miudinos.css'), /\.boton\[hidden\] \{ display: none; \}/);
-  const css = read('conto.css');
-  const slot = css.match(/^\.xesto \{([^}]+)\}/m)[1];
+  const slot = read('libro.css').match(/^\.xesto \{([^}]+)\}/m)[1];
   assert.match(slot, /display: flex/);
-  assert.doesNotMatch(css, /\.xesto > \*|\.(?:facer|logo)[^{,]*\{[^}]*(?:grid-area|position: absolute)/);
+  for (const file of ['libro.css', 'conto.css', 'conto2.css']) assert.doesNotMatch(read(file), /\.xesto > \*|\.(?:facer|logo)[^{,]*\{[^}]*(?:grid-area|position: absolute)/, file);
 });
