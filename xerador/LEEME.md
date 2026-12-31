@@ -10,7 +10,7 @@ As páxinas HTML da raíz xéranse desde aquí. Para cambiar un texto, unha páx
 - `conto3.py`: «A peza que non tiña oco», textos e láminas. Sae en `conto3.html` e `conto3-es.html`.
 - `conto4.py`: «O foguete que deitou os planetas», textos e láminas. Sae en `conto4.html` e `conto4-es.html`.
 - `conto5.py`: «A escavadora que falaba baixiño», textos e láminas. Sae en `conto5.html` e `conto5-es.html`.
-- `conto6.py` a `conto15.py`: «O dinosauro que non cabía no conto», «O tapón que sostiña o mar», «O caracol que gañou a carreira», «A nube que tragou un trono», «A semente que medrou ao revés», «A nota que escapou da canción», «O calcetín que marchou de vacacións», «A sombra que non quixo erguerse», «O tesouro que quería que o atopasen», «O robot que aprendeu a dicir non». Aínda non teñen voz.
+- `conto6.py` a `conto15.py`: «O dinosauro que non cabía no conto», «O tapón que sostiña o mar», «O caracol que gañou a carreira», «A nube que tragou un trono», «A semente que medrou ao revés», «A nota que escapou da canción», «O calcetín que marchou de vacacións», «A sombra que non quixo erguerse», «O tesouro que quería que o atopasen», «O robot que aprendeu a dicir non». Teñen voz todos menos o tapón, o caracol e a sombra, que aínda non se gravaron.
 - `pezas.py`: a biblioteca de ilustración (personaxes, mobles, faro, gaivota…).
 - `fragmentos/`: a casa, o cabo e a caixa da portada; `costa.json`, a costa do cuarto conto (Natural Earth, dominio público).
 - `compartir.py`: as imaxes que se ven ao compartir unha ligazón: a da casa e a portada de cada conto.
@@ -68,7 +68,7 @@ Para gravar de novo, desde unha carpeta de traballo con `ffmpeg` e `faster-whisp
 1. `frases.py <web>`: saca as frases das páxinas.
 2. En ElevenLabs, a lectura enteira dun tirón, con `[long pause]` entre frase e frase. Gárdase en `bruto/<conto>-<lingua>-1.mp3`.
 3. `escoita.py <conto>-<lingua> bruto/….mp3`: di se leu cada palabra e onde empeza cada frase.
-4. `corta.py`: córtaa en frases, co volume parello.
+4. `corta.py`: córtaa en frases, co volume parello. Se o recoñecedor non oe un ruído ao comezo dunha frase, o corte fíxase en `CORTES`.
 
 Os tres están en `xerador/voz/`.
 
