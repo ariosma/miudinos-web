@@ -665,3 +665,21 @@ button { cursor: pointer; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .parar { display: none !important; }
 }
+
+/* ---------- Contos: a estantería ---------- */
+.estante { padding-block: clamp(34px, 4.6vw, 76px) clamp(44px, 5.4vw, 92px); background: repeating-linear-gradient(90deg, #8fbdba 0 58px, #98c3c0 58px 116px); }
+.estante .guia { max-width: 38rem; margin-top: 14px; font-size: clamp(1.125rem, 1.4vw, 1.35rem); }
+.libros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 2.6vw, 44px); margin-top: clamp(28px, 3.4vw, 54px); list-style: none; }
+.libro-e { display: block; color: inherit; text-decoration: none; }
+/* A balda é o bordo de abaixo da tapa, que chega ata os libros do lado */
+.tapa { position: relative; display: block; perspective: 1100px; }
+.tapa::after { content: ""; position: absolute; z-index: 0; inset: 100% calc(clamp(20px, 2.6vw, 44px) / -2) auto; height: 15px; background: linear-gradient(var(--madeira) 60%, #b07b45 60%); }
+.tapa img { position: relative; z-index: 1; display: block; width: 100%; height: auto; border-radius: 4px 12px 12px 4px; box-shadow: inset 9px 0 0 #17323a2e, 7px 0 0 -2px var(--nata), 9px 3px 14px #17323a59; transform-origin: 0 50%; transition: transform .35s cubic-bezier(.3, 1.4, .5, 1); }
+.tapa::before { content: ""; position: absolute; z-index: 2; inset: 0 auto 0 0; width: 9px; border-radius: 4px 0 0 4px; background: #17323a2e; pointer-events: none; }
+.libro-e:hover img, .libro-e:focus-visible img { transform: rotateY(-13deg) translateY(-5px); }
+.libro-e .titulo { display: block; margin-top: 32px; font-family: var(--titulo); font-weight: 600; font-size: clamp(1.2rem, 1.55vw, 1.65rem); line-height: 1.16; text-wrap: balance; }
+.libro-e:hover .titulo { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.libro-e .de-que { display: block; margin-top: 8px; line-height: 1.42; }
+@media (max-width: 900px) { .libros { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 34px; } .libro-e .titulo { margin-top: 26px; } }
+@media (max-width: 520px) { .libros { gap: 28px 18px; } .tapa::after { inset-inline: -9px; height: 12px; } .libro-e .de-que { display: none; } }
+@media (prefers-reduced-motion: reduce) { .tapa img { transition: none; } .libro-e:hover img, .libro-e:focus-visible img { transform: none; } }

@@ -1,4 +1,4 @@
-"""Monta as 24 páxinas de Miudiños a partir das escenas e dos textos."""
+"""Monta as 26 páxinas de Miudiños a partir das escenas e dos textos."""
 import json
 import re
 from functools import partial
@@ -17,7 +17,7 @@ REPO = AQUI.parent
 BASE = 'https://www.xn--miudios-8za.gal/'
 MAPA = 'https://www.google.com/maps/search/?api=1&amp;query=42.9564872,-9.1886793'
 INSTA = 'https://www.instagram.com/miudinos.cee/'
-V = '8'
+V = '9'
 
 FICH = {
     'inicio': ('index.html', 'es.html'),
@@ -28,6 +28,7 @@ FICH = {
     'aniversarios': ('aniversarios-cee.html', 'cumpleanos-infantiles-cee.html'),
     'obradoiros': ('obradoiros-infantis-cee.html', 'talleres-infantiles-cee.html'),
     'campamentos': ('campamentos-infantis-cee.html', 'campamentos-infantiles-cee.html'),
+    'contos': ('contos.html', 'contos-es.html'),
     'conto': ('conto.html', 'conto-es.html'),
     'conto2': ('conto2.html', 'conto2-es.html'),
     'conto3': ('conto3.html', 'conto3-es.html'),
@@ -51,6 +52,8 @@ META = {
                    ('Talleres infantiles en Cee | Miudiños', 'Juego libre y talleres infantiles en Cee para niños de 3 a 8 años. Arte y experimentación, tardes completas u horas sueltas en Miudiños. Próxima apertura.')),
     'campamentos': (('Campamentos infantís en Cee | Miudiños', 'Campamentos nas vacacións para crianzas de 3 a 8 anos en Miudiños, Cee. Consulta datas, horarios, actividades, prezos e dispoñibilidade co espazo.'),
                     ('Campamentos infantiles en Cee | Miudiños', 'Campamentos en vacaciones para niños de 3 a 8 años en Miudiños, Cee. Consulta fechas, horarios, actividades, precios y disponibilidad con el espacio.')),
+    'contos': (('Contos para ler xuntos | Miudiños', 'Contos ilustrados de Miudiños para ler xuntos, tocar e escoitar, en galego e en castelán. Escolle un e ábreo.'),
+               ('Cuentos para leer juntos | Miudiños', 'Cuentos ilustrados de Miudiños para leer juntos, tocar y escuchar, en gallego y en castellano. Elige uno y ábrelo.')),
     'conto': (('A caixa que petou na porta de Miudiños | Un conto para ler xuntos', 'A caixa que petou na porta de Miudiños, un conto ilustrado para ler xuntos e tocar. Unha caixa de cartón que é barco, tellado, ceo e faro.'),
               ('La caja que llamó a la puerta de Miudiños | Un cuento para leer juntos', 'La caja que llamó a la puerta de Miudiños, un cuento ilustrado para leer juntos y tocar. Una caja de cartón que es barco, tejado, cielo y faro.')),
     'conto2': (('A mesa que non paraba de medrar | Un conto para ler xuntos', 'A mesa que non paraba de medrar, un conto ilustrado para ler xuntos e tocar. Unha mesa que se estira ata o mar para que caiba todo o mundo.'),
@@ -74,8 +77,9 @@ NOME = {
     'contacto': ('Contacto', 'Contacto'), 'aniversarios': ('Aniversarios', 'Cumpleaños'), 'obradoiros': ('Obradoiros', 'Talleres'), 'campamentos': ('Campamentos', 'Campamentos'), 'contos': ('Contos', 'Cuentos'),
     **{k: c['titulo'] for k, c in CONTOS.items()},
 }
-COR = {'espazo': '#3f7f83', 'actividades': '#e77556', 'tarifas': '#e9ae3a', 'contacto': '#8fbdba', 'aniversarios': '#e9ae3a', 'obradoiros': '#e77556', 'campamentos': '#989d65', 'conto': '#8fbdba', 'conto2': '#e9ae3a', 'conto3': '#e77556', 'conto4': '#3b6770'}
+COR = {'espazo': '#3f7f83', 'contos': '#e9ae3a', 'actividades': '#e77556', 'tarifas': '#e9ae3a', 'contacto': '#8fbdba', 'aniversarios': '#e9ae3a', 'obradoiros': '#e77556', 'campamentos': '#989d65', 'conto': '#8fbdba', 'conto2': '#e9ae3a', 'conto3': '#e77556', 'conto4': '#3b6770'}
 PORTAS = {
+    'contos': ('espazo', 'actividades', 'contacto'),
     'inicio': ('espazo', 'actividades', 'aniversarios', 'campamentos'), 'espazo': ('actividades', 'obradoiros', 'contacto'), 'actividades': ('tarifas', 'espazo', 'contacto'),
     'tarifas': ('actividades', 'obradoiros', 'aniversarios'), 'contacto': ('espazo', 'actividades', 'tarifas'), 'aniversarios': ('obradoiros', 'campamentos', 'espazo'),
     'obradoiros': ('tarifas', 'aniversarios', 'campamentos'), 'campamentos': ('obradoiros', 'aniversarios', 'espazo'), 'conto': ('conto2', 'espazo', 'obradoiros', 'actividades'), 'conto2': ('conto3', 'espazo', 'obradoiros', 'actividades'),
@@ -121,7 +125,7 @@ def boton(href, texto, cls='boton'):
 
 def datos_ld(p, l):
     # os datos do negocio son os mesmos en todos os contos
-    fonte = (REPO / FICH['conto' if p in CONTOS else p][l.i]).read_text()
+    fonte = (REPO / FICH['conto' if p in CONTOS else 'espazo' if p == 'contos' else p][l.i]).read_text()
     blocos = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', fonte, re.S)]
     blocos = [b for b in blocos if b.get('@type') != 'ShortStory']
     imaxe = imaxe_de('inicio', l.i)
@@ -188,9 +192,9 @@ def avisar(l):
 
 
 def cabeceira(p, l):
-    actual = {'aniversarios': 'actividades', 'obradoiros': 'actividades', 'campamentos': 'actividades'}.get(p, p)
+    actual = {'aniversarios': 'actividades', 'obradoiros': 'actividades', 'campamentos': 'actividades', **{q: 'contos' for q in CONTOS}}.get(p, p)
     items = ''
-    for q in ('inicio', 'espazo', 'actividades', 'tarifas', 'contacto'):
+    for q in ('inicio', 'espazo', 'actividades', 'contos', 'tarifas', 'contacto'):
         marca = ' aria-current="page"' if q == p else ' aria-current="true"' if q == actual else ''
         items += f'\n      <a href="{l.url(q)}"{marca}>{NOME[q][l.i]}</a>'
     outra = FICH[p][1 - l.i]
@@ -233,7 +237,7 @@ def portas(p, l):
 
 def pe(p, l):
     ligazons = ''.join(f'<a href="{l.url(q)}">{NOME[q][l.i]}</a>' for q in ('espazo', 'actividades', 'obradoiros', 'aniversarios', 'campamentos', 'tarifas', 'contacto') if q != p)
-    ligazons += f'<a href="{l.url("espazo")}#contos">{NOME["contos"][l.i]}</a>'
+    ligazons += f'<a href="{l.url("contos")}">{NOME["contos"][l.i]}</a>'
     datos = '' if p == 'contacto' else f'''
   <div class="ancho datos">
     <div>
@@ -708,6 +712,21 @@ def campamentos(l):
         )), ())
 
 
+def contos(l):
+    """A estantería: cada conto é un libro coa súa portada."""
+    libros = ''.join(f'''
+        <li><a class="libro-e" href="{l.url(q)}"><span class="tapa"><img src="images/{q}-portada.jpg?v={V}" alt="" width="600" height="800"></span><span class="titulo">{l(*c["titulo"])}</span><span class="de-que">{META[q][l.i][1].split(". ", 1)[1]}</span></a></li>''' for q, c in CONTOS.items())
+    return f'''  <section class="estante" aria-labelledby="t-contos">
+    <div class="ancho">
+      <h1 id="t-contos">{l('Que conto abrimos?', '¿Qué cuento abrimos?')}</h1>
+      <p class="guia">{l('Son para ler xuntos. Podedes tocar os debuxos e pedirlle a Inés que volos lea.', 'Son para leer juntos. Podéis tocar los dibujos y pedirle a Inés que os los lea.')}</p>
+      <ul class="libros">{libros}
+      </ul>
+    </div>
+  </section>
+'''
+
+
 def paxina_conto(p, l):
     # ao rematar, cada conto convida ao seguinte; o último, ao primeiro
     orde = list(CONTOS)
@@ -716,7 +735,7 @@ def paxina_conto(p, l):
 
 
 if __name__ == '__main__':
-    fns = dict(inicio=inicio, espazo=espazo, actividades=actividades, tarifas=tarifas, contacto=contacto, aniversarios=aniversarios, obradoiros=obradoiros, campamentos=campamentos, **{p: partial(paxina_conto, p) for p in CONTOS})
+    fns = dict(inicio=inicio, espazo=espazo, actividades=actividades, tarifas=tarifas, contacto=contacto, contos=contos, aniversarios=aniversarios, obradoiros=obradoiros, campamentos=campamentos, **{p: partial(paxina_conto, p) for p in CONTOS})
     for p, fn in fns.items():
         for i in (0, 1):
             l = L(i)

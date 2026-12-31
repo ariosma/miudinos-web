@@ -155,6 +155,7 @@ const PAGES = [
   ['aniversarios-cee.html', 'cumpleanos-infantiles-cee.html'],
   ['obradoiros-infantis-cee.html', 'talleres-infantiles-cee.html'],
   ['campamentos-infantis-cee.html', 'campamentos-infantiles-cee.html'],
+  ['contos.html', 'contos-es.html'],
   ['conto.html', 'conto-es.html'],
   ['conto2.html', 'conto2-es.html'],
   ['conto3.html', 'conto3-es.html'],
@@ -532,7 +533,21 @@ test('every story is linked from the home page, the space and every footer, and 
       assert.doesNotMatch(html.match(/<nav class="menu"[\s\S]*?<\/nav>/)[0], /conto\d?(?:-es)?\.html"(?! lang)/, `${file}: the main menu stays the same`);
     }
     for (const pair of PAGES) {
-      assert.ok(read(pair[version]).match(/<div class="pe">[\s\S]*?<\/footer>/)[0].includes(`<a href="${PAGES[1][version]}#contos">${version ? 'Cuentos' : 'Contos'}</a>`), pair[version]);
+      assert.ok(read(pair[version]).match(/<div class="pe">[\s\S]*?<\/footer>/)[0].includes(`<a href="contos${version ? '-es' : ''}.html">${version ? 'Cuentos' : 'Contos'}</a>`), pair[version]);
+    }
+  }
+});
+
+test('the stories page is in the main menu and lets you choose any story by its cover', () => {
+  for (const version of [0, 1]) {
+    const file = ['contos.html', 'contos-es.html'][version];
+    const books = [...read(file).matchAll(/<a class="libro-e" href="([^"]+)">[\s\S]*?<img src="([^"?]+)[^>]*>[\s\S]*?<span class="titulo">([^<]+)<\/span><span class="de-que">([^<]{20,})<\/span><\/a>/g)];
+    assert.deepEqual(books.map(book => book[1]), STORIES.map(({ files }) => files[version]));
+    assert.deepEqual(books.map(book => book[3]), STORIES.map(({ title }) => title[version]));
+    for (const book of books) assert.ok(fs.statSync(path.join(ROOT, book[2])).size < 100 * 1024, book[2]);
+    for (const pair of PAGES) {
+      const menu = read(pair[version]).match(/<nav class="menu"[\s\S]*?<\/nav>/)[0];
+      assert.match(menu, new RegExp(`<a href="${file}"[^>]*>${version ? 'Cuentos' : 'Contos'}</a>`), pair[version]);
     }
   }
 });
