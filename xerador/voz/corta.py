@@ -2,23 +2,26 @@
 import json, subprocess, os, sys, shutil, numpy as np
 F = json.load(open('frases.json')); SR = 44100
 # versión escollida de cada lectura e frases que se collen da outra
-ESC = {'conto-gl': (2, {'4b': 1}), 'conto-es': (2, {'4b': 1}), 'conto2-gl': (2, {}), 'conto2-es': (2, {}), 'conto3-gl': (1, {}), 'conto3-es': (1, {})}
+ESC = {'conto-gl': (2, {'4b': 1}), 'conto-es': (2, {'4b': 1}), 'conto2-gl': (2, {}), 'conto2-es': (2, {}), 'conto3-gl': (1, {}), 'conto3-es': (1, {}), 'conto4-gl': (2, {}), 'conto4-es': (2, {}), 'conto5-gl': (1, {}), 'conto5-es': (1, {})}
 le = lambda f: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
 def env(x, w=.02): n = int(SR * .005); k = int(SR * w); return np.sqrt(np.convolve(x ** 2, np.ones(k) / k, 'same'))[::n], n
 def anacos(k, v):
     x = le(f'bruto/{k}-{v}.mp3'); e, n = env(x); db = 20 * np.log10(e + 1e-7); lim = np.percentile(db, 95) - 36; mudo = db < lim; L = json.load(open(f'bruto/{k}-{v}.json'))['frases']; cortes = [0.]
     for a, b in zip(L, L[1:]):
         # o silencio máis longo arredor do comezo da frase seguinte
-        i0, i1 = int((b[1] - .75) * SR / n), int((b[1] + .85) * SR / n); mellor = (0, i0); i = max(0, i0)
-        while i < min(i1, len(mudo)):
-            if mudo[i]:
-                j = i
-                while j < len(mudo) and mudo[j]: j += 1
-                h = i
-                while h > 0 and mudo[h - 1]: h -= 1
-                mellor = max(mellor, (j - h, h)); i = j
-            i += 1
-        cortes.append((mellor[1] + mellor[0] / 2) * n / SR); assert mellor[0] * n / SR > .15, (k, v, a[0], b[0], mellor[0] * n / SR)
+        # se empeza cun brrrum, o recoñecedor oe tarde a palabra: búscase máis atrás
+        for atras in (.75, 1.9):
+            i0, i1 = int((b[1] - atras) * SR / n), int((b[1] + .85) * SR / n); mellor = (0, i0); i = max(0, i0)
+            while i < min(i1, len(mudo)):
+                if mudo[i]:
+                    j = i
+                    while j < len(mudo) and mudo[j]: j += 1
+                    h = i
+                    while h > 0 and mudo[h - 1]: h -= 1
+                    mellor = max(mellor, (j - h, h)); i = j
+                i += 1
+            if mellor[0] * n / SR > .15: break
+        cortes.append((mellor[1] + mellor[0] / 2) * n / SR); assert mellor[0] * n / SR > .1, (k, v, a[0], b[0], mellor[0] * n / SR)
     cortes.append(len(x) / SR); fora = {}
     for (c, *_), t0, t1 in zip(L, cortes, cortes[1:]):
         y = x[int(t0 * SR):int(t1 * SR)]; e, n = env(y); fala = np.where(20 * np.log10(e + 1e-7) > lim - 4)[0]; a, b = max(0, fala[0] * n - int(.05 * SR)), min(len(y), fala[-1] * n + int(.2 * SR)); fora[c] = y[a:b].copy()

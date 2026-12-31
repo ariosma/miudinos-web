@@ -6,6 +6,7 @@ Escribe nesta carpeta un HTML por imaxe. Ábreos a 1200 x 630 e garda a captura 
   compartir-conto2-gl.html, compartir-conto2-es.html  images/conto2-compartir.jpg, images/conto2-compartir-es.jpg
   compartir-conto3-gl.html, compartir-conto3-es.html  images/conto3-compartir.jpg, images/conto3-compartir-es.jpg
   compartir-conto4-gl.html, compartir-conto4-es.html  images/conto4-compartir.jpg, images/conto4-compartir-es.jpg
+  compartir-conto5-gl.html, compartir-conto5-es.html  images/conto5-compartir.jpg, images/conto5-compartir-es.jpg
 """
 import re
 
@@ -38,7 +39,7 @@ for p, conto in M.CONTOS.items():
         (M.AQUI / f'compartir-{p}-{l.lang}.html').write_text(f'''<!DOCTYPE html><html class="con-conto"><head><meta charset="utf-8">
 <link rel="stylesheet" href="../miudinos.css"><link rel="stylesheet" href="../libro.css"><link rel="stylesheet" href="../{p}.css"><style>
 *{{animation:none!important}} body{{width:1200px;height:630px;padding:0;overflow:hidden}} .libro,.paxina.c-cuberta{{position:relative!important;width:1200px;height:630px!important}}
-.con-conto .c-cuberta .rotulo{{position:absolute;left:56px;top:0;height:630px;width:560px;padding:0 0 10px;justify-content:center}} .flores{{display:none}} .rotulo h1{{font-size:74px}} .rotulo p{{font-size:25px;margin-top:24px}}
+.con-conto .c-cuberta .rotulo{{position:absolute;left:56px;top:0;height:630px;width:560px;padding:0 0 {88 if p == 'conto5' else 10}px;justify-content:center}} .flores{{display:none}} .rotulo h1{{font-size:74px}} .rotulo p{{font-size:25px;margin-top:24px}}
 .rotulo img{{height:128px;padding:12px 20px;border-radius:20px;background:var(--papel);margin-bottom:34px}}</style></head>
 <body><section class="libro"><article class="paxina c-cuberta"><div class="lamina">{encadre(conto['lamina'](l, 0, ''), 470)}</div>
 <div class="rotulo"><img src="../images/miudinos-logo-transparente.webp" alt=""><h1>{rotulo}</h1><p>{l(*conto['subtitulo'])}</p></div></article></section></body></html>''')
