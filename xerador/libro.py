@@ -371,7 +371,7 @@ def libro(l, c, parar, outro, url_outro, voz):
     voz: onde están as gravacións; # é a parte que toca. O botón, a nota e o altofalante amósaos voz.js."""
     s, total = '', len(c['paxinas'])
     for k, (nome, pasos, alt, texto, xesto, despois) in enumerate(c['paxinas']):
-        achados = c['atopados'] if nome in c['rematada'] else ()
+        achados = () if nome not in c['rematada'] else c['atopados'][nome] if isinstance(c['atopados'], dict) else c['atopados']
         clases = f'c-{nome}' + (' con-achados' if achados else '') + ' feito' + ''.join(f' p{n}' for n in range(1, pasos + 1)) + (f' {c["rematada"][nome]}' if achados else '')
         abre = f"""
       <article class="paxina {clases}" data-paxina="{nome}"{f' data-pasos="{pasos}"' if pasos else ''} aria-label="{l(f'Páxina {k + 1} de {total}', f'Página {k + 1} de {total}')}">

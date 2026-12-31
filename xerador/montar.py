@@ -1,4 +1,4 @@
-"""Monta as 26 páxinas de Miudiños a partir das escenas e dos textos."""
+"""Monta as 28 páxinas de Miudiños a partir das escenas e dos textos."""
 import json
 import re
 from functools import partial
@@ -9,6 +9,7 @@ import conto
 import conto2
 import conto3
 import conto4
+import conto5
 import escenas as E
 from libro import libro
 
@@ -17,7 +18,7 @@ REPO = AQUI.parent
 BASE = 'https://www.xn--miudios-8za.gal/'
 MAPA = 'https://www.google.com/maps/search/?api=1&amp;query=42.9564872,-9.1886793'
 INSTA = 'https://www.instagram.com/miudinos.cee/'
-V = '9'
+V = '10'
 
 FICH = {
     'inicio': ('index.html', 'es.html'),
@@ -33,8 +34,9 @@ FICH = {
     'conto2': ('conto2.html', 'conto2-es.html'),
     'conto3': ('conto3.html', 'conto3-es.html'),
     'conto4': ('conto4.html', 'conto4-es.html'),
+    'conto5': ('conto5.html', 'conto5-es.html'),
 }
-CONTOS = {'conto': conto.CONTO, 'conto2': conto2.CONTO, 'conto3': conto3.CONTO, 'conto4': conto4.CONTO}
+CONTOS = {'conto': conto.CONTO, 'conto2': conto2.CONTO, 'conto3': conto3.CONTO, 'conto4': conto4.CONTO, 'conto5': conto5.CONTO}
 META = {
     'inicio': (('Miudiños | Espazo infantil en Cee · Bebeteca e obradoiros', 'Espazo infantil en Cee para crianzas de 0 a 8 anos. Bebeteca en familia, tardes de xogo, obradoiros, aniversarios e campamentos.'),
                ('Miudiños | Espacio infantil en Cee · Bebeteca y talleres', 'Espacio infantil en Cee para peques de 0 a 8 años. Bebeteca en familia, tardes de juego, talleres, cumpleaños y campamentos.')),
@@ -62,6 +64,8 @@ META = {
                ('La pieza que no tenía hueco | Un cuento para leer juntos', 'La pieza que no tenía hueco, un cuento ilustrado para leer juntos y tocar. Una pieza de madera que parece una nube con codos y no cabe por ninguno de los tres huecos de la caja.')),
     'conto4': (('O foguete que deitou os planetas | Un conto para ler xuntos', 'O foguete que deitou os planetas, un conto ilustrado para ler xuntos antes de durmir. Unha lámpada que é un foguete vai apagando as luces do ceo, de Mercurio a Neptuno.'),
                ('El cohete que acostó a los planetas | Un cuento para leer juntos', 'El cohete que acostó a los planetas, un cuento ilustrado para leer juntos antes de dormir. Una lámpara que es un cohete va apagando las luces del cielo, de Mercurio a Neptuno.')),
+    'conto5': (('A escavadora que falaba baixiño | Un conto para ler xuntos', 'A escavadora que falaba baixiño, un conto ilustrado para ler xuntos e facer ruído. A máquina máis ruidosa da obra atopa un ovo na súa pa e ten que aprender a falar baixiño.'),
+               ('La excavadora que hablaba bajito | Un cuento para leer juntos', 'La excavadora que hablaba bajito, un cuento ilustrado para leer juntos y hacer ruido. La máquina más ruidosa de la obra encuentra un huevo en su pala y tiene que aprender a hablar bajito.')),
 }
 # A imaxe que se ve ao compartir a ligazón: a da casa e, para cada conto, a súa portada
 COMPARTIR = {
@@ -69,6 +73,7 @@ COMPARTIR = {
     'conto2': ('conto2-compartir', ('Portada do conto: unha mesa de mantel coral baixa facendo curvas desde a casa de Miudiños, con pratos postos', 'Portada del cuento: una mesa de mantel coral baja haciendo curvas desde la casa de Miudiños, con platos puestos')),
     'conto3': ('conto3-compartir', ('Portada do conto: unha peza de madeira con forma de nube, diante dunha caixa con tres ocos polos que asoman un círculo, un cadrado e un triángulo', 'Portada del cuento: una pieza de madera con forma de nube, delante de una caja con tres huecos por los que asoman un círculo, un cuadrado y un triángulo')),
     'conto4': ('conto4-compartir', ('Portada do conto: unha lámpada coral voa polo espazo coma un foguete, entre planetas con gorros de durmir', 'Portada del cuento: una lámpara coral vuela por el espacio como un cohete, entre planetas con gorros de dormir')),
+    'conto5': ('conto5-compartir', ('Portada do conto: unha escavadora amarela mira un ovo pequeno que leva na pa, ao lado dunha píllara durmida', 'Portada del cuento: una excavadora amarilla mira un huevo pequeño que lleva en la pala, junto a un chorlitejo dormido')),
 }
 COMPARTIR_CASA = ('miudinos-compartir', ('Debuxo da casa de Miudiños, acesa por dentro nun día de chuvia', 'Dibujo de la casa de Miudiños, encendida por dentro en un día de lluvia'))
 imaxe_de = lambda p, i: f'{BASE}images/{COMPARTIR.get(p, COMPARTIR_CASA)[0]}{("", "-es")[i]}.jpg'
@@ -77,13 +82,13 @@ NOME = {
     'contacto': ('Contacto', 'Contacto'), 'aniversarios': ('Aniversarios', 'Cumpleaños'), 'obradoiros': ('Obradoiros', 'Talleres'), 'campamentos': ('Campamentos', 'Campamentos'), 'contos': ('Contos', 'Cuentos'),
     **{k: c['titulo'] for k, c in CONTOS.items()},
 }
-COR = {'espazo': '#3f7f83', 'contos': '#e9ae3a', 'actividades': '#e77556', 'tarifas': '#e9ae3a', 'contacto': '#8fbdba', 'aniversarios': '#e9ae3a', 'obradoiros': '#e77556', 'campamentos': '#989d65', 'conto': '#8fbdba', 'conto2': '#e9ae3a', 'conto3': '#e77556', 'conto4': '#3b6770'}
+COR = {'espazo': '#3f7f83', 'contos': '#e9ae3a', 'actividades': '#e77556', 'tarifas': '#e9ae3a', 'contacto': '#8fbdba', 'aniversarios': '#e9ae3a', 'obradoiros': '#e77556', 'campamentos': '#989d65', 'conto': '#8fbdba', 'conto2': '#e9ae3a', 'conto3': '#e77556', 'conto4': '#3b6770', 'conto5': '#989d65'}
 PORTAS = {
     'contos': ('espazo', 'actividades', 'contacto'),
     'inicio': ('espazo', 'actividades', 'aniversarios', 'campamentos'), 'espazo': ('actividades', 'obradoiros', 'contacto'), 'actividades': ('tarifas', 'espazo', 'contacto'),
     'tarifas': ('actividades', 'obradoiros', 'aniversarios'), 'contacto': ('espazo', 'actividades', 'tarifas'), 'aniversarios': ('obradoiros', 'campamentos', 'espazo'),
     'obradoiros': ('tarifas', 'aniversarios', 'campamentos'), 'campamentos': ('obradoiros', 'aniversarios', 'espazo'), 'conto': ('conto2', 'espazo', 'obradoiros', 'actividades'), 'conto2': ('conto3', 'espazo', 'obradoiros', 'actividades'),
-    'conto3': ('conto4', 'espazo', 'obradoiros', 'actividades'), 'conto4': ('conto', 'espazo', 'obradoiros', 'actividades'),
+    'conto3': ('conto4', 'espazo', 'obradoiros', 'actividades'), 'conto4': ('conto5', 'espazo', 'obradoiros', 'actividades'), 'conto5': ('conto', 'espazo', 'obradoiros', 'actividades'),
 }
 
 CASA, CABO, CAIXA = ((AQUI / 'fragmentos' / f).read_text().strip() for f in ('casa.svg', 'cabo.svg', 'caixa.html'))
@@ -351,7 +356,7 @@ def inicio(l):
         <p class="porque">{l('Unha caixa non trae instrucións. Por iso nos gusta deixar tempo para o xogo libre, tamén nas tardes de obradoiro.', 'Una caja no trae instrucciones. Por eso nos gusta dejar tiempo para el juego libre, también en las tardes de taller.')}</p>
         <p><a href="{l.url('espazo')}">{l('Así xogamos en Miudiños', 'Así jugamos en Miudiños')}</a></p>
         <div class="os-contos">
-          <h3>{l('Catro contos para ler xuntos', 'Cuatro cuentos para leer juntos')}</h3>
+          <h3>{l('Cinco contos para ler xuntos', 'Cinco cuentos para leer juntos')}</h3>
           <ul>{''.join(f'<li><a class="ao-conto" href="{l.url(q)}">{c["mini"]()}{l(*c["titulo"])}</a></li>' for q, c in CONTOS.items())}</ul>
         </div>
       </div>

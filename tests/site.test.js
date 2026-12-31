@@ -159,7 +159,8 @@ const PAGES = [
   ['conto.html', 'conto-es.html'],
   ['conto2.html', 'conto2-es.html'],
   ['conto3.html', 'conto3-es.html'],
-  ['conto4.html', 'conto4-es.html']
+  ['conto4.html', 'conto4-es.html'],
+  ['conto5.html', 'conto5-es.html']
 ];
 const ALL_PAGES = PAGES.flat();
 const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
@@ -446,6 +447,59 @@ const STORIES = [
         ['La última luz no está aquí. Apagadla vosotros. ¿Quién acuesta a quién?', 'Ya podéis apagar la pantalla.', 'Leer otra vez']
       ]
     ]
+  },
+  {
+    name: 'conto5',
+    files: ['conto5.html', 'conto5-es.html'],
+    title: ['A escavadora que falaba baixiño', 'La excavadora que hablaba bajito'],
+    intro: ['Un conto para ler xuntos. Primeiro a berros, despois ao oído.', 'Un cuento para leer juntos. Primero a gritos, después al oído.'],
+    steps: [0, 3, 3, 1, 3, 3, 1, 3, 3, 1, 4, 0],
+    pages: [
+      [
+        ['A escavadora era a máquina máis ruidosa da obra.', 'Arráncaa', 'BRRRUM! Ata as nubes botaban a correr.'],
+        ['La excavadora era la máquina más ruidosa de la obra.', 'Arráncala', '¡BRRRUM! Hasta las nubes echaban a correr.']
+      ],
+      [
+        ['Cavaba e soltaba, cavaba e soltaba. Catapum!', 'Cava', 'Pero na terceira pada había un ovo.'],
+        ['Cavaba y soltaba, cavaba y soltaba. ¡Catapum!', 'Cava', 'Pero en la tercera palada había un huevo.']
+      ],
+      [
+        ['Unha píllara do tamaño dunha pataca púxose diante.', 'Escóitaa', '—Alto! —dixo. E a escavadora, que pesaba vinte toneladas, parou.'],
+        ['Un chorlitejo del tamaño de una patata se puso delante.', 'Escúchalo', '—¡Alto! —dijo. Y la excavadora, que pesaba veinte toneladas, paró.']
+      ],
+      [
+        ['O ovo precisaba calma. Había que apagalo todo.', 'O camión calou.', 'A grúa deixou de pitar.', 'A formigoneira calou. Hip! Case.', 'Apaga as máquinas', 'E por primeira vez oíuse o mar.'],
+        ['El huevo necesitaba calma. Había que apagarlo todo.', 'El camión se quedó callado.', 'La grúa dejó de pitar.', 'La hormigonera se quedó callada. ¡Hip! Casi.', 'Apaga las máquinas', 'Y por primera vez se oyó el mar.']
+      ],
+      [
+        ['Había que seguir coa obra sen facer ruído.', 'Ponlle as zapatillas', 'O camión andaba nas puntas dos pés. Con seis rodas é dificilísimo.'],
+        ['Había que seguir con la obra sin hacer ruido.', 'Ponle las zapatillas', 'El camión andaba de puntillas. Con seis ruedas es dificilísimo.']
+      ],
+      [
+        ['A grúa baixaba o tellado coma quen deita un bebé.', 'Báixao amodo', 'Nin o po se decatou.'],
+        ['La grúa bajaba el tejado como quien acuesta a un bebé.', 'Bájalo despacio', 'Ni el polvo se enteró.']
+      ],
+      [
+        ['De noite, cando todos durmían, a escavadora faláballe ao ovo. Moi baixiño.', 'Fálalle', 'Brrrum, brrrum… Era a única nana que sabía.'],
+        ['De noche, cuando todos dormían, la excavadora le hablaba al huevo. Muy bajito.', 'Háblale', 'Brrrum, brrrum… Era la única nana que sabía.']
+      ],
+      [
+        ['Unha mañá oíuse un ruído: crac. Quen fora?', 'O camión non fora.', 'A grúa tampouco.', 'A formigoneira xa non tiña impo.', 'Búscao', 'Fora o ovo.'],
+        ['Una mañana se oyó un ruido: crac. ¿Quién había sido?', 'El camión no había sido.', 'La grúa tampoco.', 'La hormigonera ya no tenía hipo.', 'Búscalo', 'Había sido el huevo.']
+      ],
+      [
+        ['A píllara pequena sacudiu a casca, mirou para todos e abriu o peteiro.', 'E que dixo?', 'BRRRUM! Sabía a nana enteira.'],
+        ['El chorlitejo pequeño se sacudió la cáscara, miró a todos y abrió el pico.', '¿Y qué dijo?', '¡BRRRUM! Se sabía la nana entera.']
+      ],
+      [
+        ['E a obra enteira contestou.', 'Fai ruído', 'Así se fixo esta casa. Por iso hai sempre tanto ruído.'],
+        ['Y la obra entera contestó.', 'Haz ruido', 'Así se hizo esta casa. Por eso hay siempre tanto ruido.']
+      ],
+      [
+        ['O último brrrum non está aquí. Facédeo vós. Quen o di máis baixiño?', 'Xa podedes apagar a pantalla.', 'Ler outra vez'],
+        ['El último brrrum no está aquí. Hacedlo vosotros. ¿Quién lo dice más bajito?', 'Ya podéis apagar la pantalla.', 'Leer otra vez']
+      ]
+    ]
   }
 ];
 const inner = html => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
@@ -520,7 +574,7 @@ test('every story is linked from the home page, the space and every footer, and 
     const box = home.match(/<section class="caixa"[\s\S]*?<\/section>/)[0];
     const corner = space.match(/<li id="contos">[\s\S]*?<\/li><\/ul><\/div><\/li>/)[0];
     assert.ok(inner(corner).includes(version ? 'Un cuento más' : 'Un conto máis'));
-    assert.ok(box.includes(`<h3>${version ? 'Cuatro cuentos para leer juntos' : 'Catro contos para ler xuntos'}</h3>`));
+    assert.ok(box.includes(`<h3>${version ? 'Cinco cuentos para leer juntos' : 'Cinco contos para ler xuntos'}</h3>`));
     assert.deepEqual([...box.matchAll(/<a class="ao-conto" href="([^"]+)"><svg/g)].map(match => match[1]), STORIES.map(({ files }) => files[version]));
     for (const story of STORIES) {
       const [file, title, other] = [story.files[version], story.title[version], nextStory(story)];
@@ -667,4 +721,20 @@ test('in the fourth story the paper gets darker page by page and the text can al
   papers.forEach((paper, i) => assert.ok(!i || light(paper) <= light(papers[i - 1]), `${names[i]} is not brighter than ${names[i - 1]}`));
   const night = css.match(/:is\(([^)]+)\) \{ --tinta: (#[\da-f]{6})/);
   names.forEach((name, i) => assert.ok(contrast(papers[i], night[1].includes(`.c-${name}`) ? night[2] : '#17323a') >= 7, `${name}: ${papers[i]}`));
+});
+
+test('in the fifth story every machine you touch has its own sentence, in the same order, and none sounds like another word', () => {
+  STORIES[4].files.forEach((file, version) => {
+    const scenes = read(file).split('<article ').filter(html => html.includes('data-maquina="'));
+    assert.equal(scenes.length, 2, file);
+    for (const html of scenes) {
+      assert.deepEqual([...html.matchAll(/data-maquina="(\d)"/g)].map(match => match[1]).sort(), ['1', '2', '3']);
+      const sentences = [...html.match(/<ul class="atopados">(.*?)<\/ul>/s)[1].matchAll(/<li>(.*?)<\/li>/g)].map(match => match[1]);
+      const machines = [/camión/, /grúa/, version ? /hormigonera/ : /formigoneira/];
+      assert.equal(sentences.length, 3);
+      sentences.forEach((sentence, i) => assert.match(sentence, machines[i], file));
+    }
+  });
+  // «Se calló» read aloud is «se cayó»: the lorry would seem to fall
+  assert.doesNotMatch(read('conto5-es.html'), /se call(?:ó|aron)/);
 });
