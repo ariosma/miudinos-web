@@ -1,0 +1,133 @@
+/* ---------- O calcetín que marchou de vacacións: cores, estados e movemento. O álbum está en libro.css ---------- */
+
+/* Na casa, cores de casa; no outro lado, sol. O paseo é o día máis gris */
+.c-cuberta { --fondo: #a9d3e6; --letra: var(--tinta); }
+.c-par { --fondo: #f7cdb8; }
+.c-tambor { --fondo: #c5e2ea; }
+.c-tendal { --fondo: #d9ead0; }
+.c-praia { --fondo: #fbe0a0; }
+.c-saudo { --fondo: #bfe4e6; }
+.c-postal { --fondo: #f5e3b6; }
+.c-paseo { --fondo: #d5dcd3; }
+.c-volta { --fondo: #fbdfae; }
+.c-pataca { --fondo: #fbdf9c; }
+
+/* O rótulo: un calcetín deitado, co puño, as raias e a punta */
+.rotulo h1 b { position: relative; display: inline-block; margin: 0 0 .1em .04em; padding: .02em .62em .14em .52em; border-radius: .16em .62em .62em .16em; background: linear-gradient(90deg, #c65a3f .3em, #0000 0) no-repeat, linear-gradient(90deg, #0000 .38em, var(--nata) 0 .46em, #0000 0) no-repeat, linear-gradient(270deg, #c65a3f .34em, #0000 0 .42em, var(--nata) 0 .5em, #0000 0) no-repeat, #e77556; color: var(--tinta); font-weight: inherit; line-height: 1.06; transform: rotate(-2deg); }
+@media (min-width: 901px) and (min-height: 461px) { .rotulo h1 { font-size: clamp(2.3rem, 4.4vw, 4.6rem); } }
+
+/* Nun móbil deitado, o crédito cae sobre o chan: vai na súa etiqueta */
+@media (max-height: 460px) { .rotulo .con-ia:not([hidden]) { flex: none; padding: 3px 12px; border-radius: 99px; background: var(--nata); } }
+
+/* O progreso: un calcetín a saltiños */
+.calcetinciño { position: absolute; left: calc(10px + var(--p) / 2 + var(--n, 0) * (100% - 20px - var(--p)) / var(--ultimo, 10)); bottom: 4px; width: 32px; height: 20px; margin-left: -16px; overflow: visible; transition: left .5s cubic-bezier(.4, 0, .3, 1); }
+.chouta-punto .calcetinciño > g { animation: saltiño .5s ease-out; }
+.puntos i.lida { background: var(--coral, #e77556); }
+
+/* A última páxina: todos ao redor do oco */
+.beira { --e: .62; }
+.con-conto .beira { --e: 1; }
+.b-moreno { left: 0; bottom: 0; height: 40vmin; height: calc(60cqmin * var(--e)); aspect-ratio: 230 / 300; }
+.b-futbol { right: 0; bottom: 0; height: 40vmin; height: calc(60cqmin * var(--e)); aspect-ratio: 190 / 300; }
+.b-pinza { right: 27%; top: 0; height: 16vmin; height: calc(24cqmin * var(--e)); aspect-ratio: 84 / 124; }
+.b-lavadora { left: 24%; bottom: 0; height: 14vmin; height: calc(22cqmin * var(--e)); aspect-ratio: 260 / 130; }
+.b-pataca { right: 24%; bottom: 0; height: 16vmin; height: calc(25cqmin * var(--e)); aspect-ratio: 132 / 130; }
+.b-bebe { left: 25%; top: 0; height: 15vmin; height: calc(24cqmin * var(--e)); aspect-ratio: 120 / 130; transform: rotate(180deg); }
+@container (max-aspect-ratio: 13 / 10) {
+  .con-conto .b-moreno { height: 46cqmin; }
+  .con-conto .b-futbol { height: 46cqmin; }
+  .con-conto .b-pinza { right: 26%; height: 22cqmin; }
+  .con-conto .b-lavadora { left: 37%; height: 17cqmin; }
+  .con-conto .b-pataca { right: 4%; bottom: 52cqmin; height: 19cqmin; }
+  .con-conto .b-bebe { left: 10%; height: 22cqmin; }
+}
+
+/* ---------- Estados ---------- */
+.son { opacity: 0; }
+/* .tarde: o que non cambia co xesto, senón cando conto12.js pon .xa */
+.vai:not(.xa) .despois.tarde { display: none; }
+.vai:not(.xa) .antes.tarde { display: inline; }
+.con-conto .paxina:is(.c-par, .c-tambor, .c-tendal, .c-postal, .c-volta, .c-pataca):not(.feito) .lamina { touch-action: none; cursor: grab; }
+.con-conto .paxina.collendo:not(.feito) .lamina { cursor: grabbing; }
+
+.remuiño { opacity: 0; }
+.con-conto .c-saudo:not(.feito) .maquina { cursor: pointer; }
+.son-5 { display: none; }
+.v0 .q1 .son-5, .v1 .q2 .son-5, .v2 .q3 .son-5 { display: inline; }
+.anverso, .c-postal.de-cara .reverso { display: none; }
+.c-postal.de-cara .anverso { display: inline; }
+.con-conto .c-postal.feito .lamina { cursor: pointer; }
+
+/* 8. Cada calcetín, no seu pé */
+.posta { display: none; }
+.v0 .z0, .v1 .z1, .feito:not(.vai) .posta { display: inline; }
+.v0 .nu0, .v1 .nu2, .feito:not(.vai) .nu, .usada, .feito:not(.vai) .solta { display: none; }
+.perna-d { transform-origin: -13px -8px; transition: transform .5s cubic-bezier(.3, 1.5, .5, 1); }
+.c-volta:is(.xa, .feito:not(.vai)) .perna-d { transform: rotate(46deg); }
+
+/* ---------- Movemento ---------- */
+.protagonista { transform-origin: 20px 62px; animation: presumir 4.6s ease-in-out infinite; }
+.tenrura .protagonista { animation: bailar .9s ease-in-out; }
+.burbullas path, .burbullas circle { animation: aboiar 4.2s ease-in-out infinite alternate; }
+.burbullas :is(circle, path):nth-child(4n+1), .burbullas :is(circle, path):nth-child(4n+2) { animation-delay: -2.1s; }
+
+.vai .fala, .outra .fala { animation: berrar .5s .5s cubic-bezier(.2, 1.4, .4, 1) both; transform-box: fill-box; transform-origin: 50% 100%; }
+.vai .fala.f2, .outra .fala.f2 { animation-delay: 1.1s; }
+
+.traga .remuiño { animation: tragar 1s ease-in both; }
+.burbulla-c { animation: aboiar 3.4s ease-in-out infinite alternate; }
+
+.abanea { transform-origin: 0 -6px; }
+.pendurada .abanea { animation: abanear 3.4s ease-in-out infinite; }
+.pendurada .a1 { animation-delay: -1.3s; }
+.pendurada .a2 { animation-delay: -2.2s; }
+.c-tendal.feito .soa { animation: suspirar 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 30%; }
+
+.treme-e { animation: vibrar .16s linear infinite alternate; }
+.c-praia.xa .raio { animation: aparecer .4s ease-out both; }
+.c-praia .mira { opacity: 1; }
+.c-praia.vai:not(.xa) :is(.mira, .espuma-4, .maleta-4) { display: none; }
+.c-praia.xa .mira { animation: asomar-a .55s 1s cubic-bezier(.3, 1.4, .5, 1) both; }
+.c-praia.xa .mira.m1 { animation-delay: 1.2s; }
+.c-praia.xa .mira.m2 { animation-delay: 1.4s; }
+.c-praia.xa .espuma-4 { animation: caer-e .6s ease-out both; }
+.c-praia.xa .maleta-4 { animation: caer-m .6s .95s cubic-bezier(.4, 0, .7, 1.4) both; }
+.c-praia.outra .chega { animation: bailar .9s ease-in-out; transform-origin: 20px 62px; }
+
+.ondas-5 { animation: abalar 7s ease-in-out infinite alternate; }
+.barquiño { animation: navegar 6s ease-in-out infinite; }
+.son-5 text { animation: aboiar 2.6s ease-in-out infinite alternate; }
+.v0 .ronca { animation: respirar 2.6s ease-in-out infinite alternate; }
+.v1 .manda, .ola-2 .manda { animation: bailar .7s ease-in-out; transform-origin: 20px 62px; }
+.v2 .presume, .ola-3 .presume { animation: presumir 2.8s ease-in-out infinite; transform-origin: 20px 62px; }
+
+.c-postal.vai .area-6 { animation: caer-area 1s .5s ease-in both; }
+.perna { transform-origin: 0 0; }
+.c-paseo.vai .fala { animation-delay: .9s; }
+.c-paseo.vai .fala.f2 { animation-delay: 1.5s; }
+
+.c-pataca.xa .pataca, .outra .pataca { animation: abanear-f 1.1s .2s ease-in-out; transform-origin: 0 70px; }
+
+.con-conto .c-fin .b-moreno .asomado { --de: translateX(-235px); }
+.con-conto .c-fin .b-futbol .asomado { --de: translateX(195px); animation-delay: .35s; }
+.con-conto .c-fin .b-pinza .asomado { --de: translateY(-128px); animation-delay: .7s; }
+.con-conto .c-fin .b-lavadora .asomado { --de: translateY(134px); animation-delay: 1.05s; }
+.con-conto .c-fin .b-bebe .asomado { --de: translateY(134px); animation-delay: 1.4s; }
+.con-conto .c-fin .b-pataca .asomado { --de: translateY(134px); animation-delay: 1.75s; }
+@container (max-aspect-ratio: 13 / 10) { .con-conto .c-fin .b-pataca .asomado { --de: translateX(160px); } }
+
+@keyframes saltiño { 0%, 100% { translate: 0 0; } 45% { translate: 0 -5px; } }
+@keyframes presumir { 0%, 100% { transform: none; } 30% { transform: rotate(-2.4deg); } 65% { transform: rotate(2deg) scale(1.01, .985); } }
+@keyframes bailar { 0%, 100% { transform: none; } 18% { transform: scale(1.06, .9); } 42% { transform: translateY(-16px) rotate(-7deg) scale(.96, 1.06); } 66% { transform: translateY(-5px) rotate(6deg); } 84% { transform: scale(1.04, .95); } }
+@keyframes aboiar { from { translate: 0 4px; } to { translate: 0 -7px; } }
+@keyframes berrar { 0% { opacity: 0; transform: scale(.2) rotate(-10deg); } 55% { opacity: 1; transform: scale(1.12) rotate(3deg); } 100% { opacity: 1; transform: none; } }
+@keyframes tragar { 0% { opacity: 0; transform: scale(.2) rotate(0); } 35% { opacity: 1; transform: scale(1.5) rotate(300deg); } 100% { opacity: 0; transform: scale(.1) rotate(900deg); } }
+@keyframes abanear { 0%, 100% { transform: rotate(-2.6deg); } 50% { transform: rotate(3deg); } }
+@keyframes abanear-f { 0%, 100% { transform: none; } 20% { transform: rotate(-9deg); } 45% { transform: rotate(8deg); } 70% { transform: rotate(-4deg); } }
+@keyframes suspirar { 0%, 100% { transform: none; } 45% { transform: scale(1.03, .95) rotate(-3deg); } }
+@keyframes vibrar { from { transform: translate(-1px, .7px); } to { transform: translate(1px, -.9px); } }
+@keyframes asomar-a { from { transform: translateY(150px); } to { transform: none; } }
+@keyframes caer-e { from { transform: translateY(-70px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes caer-m { from { transform: translate(-330px, -170px) rotate(-200deg); opacity: 0; } 20% { opacity: 1; } to { transform: none; } }
+@keyframes caer-area { from { transform: translateY(-110px); opacity: 0; } 30% { opacity: 1; } to { transform: none; } }
+@keyframes navegar { 0%, 100% { transform: translateX(-9px) rotate(-3deg); } 50% { transform: translateX(9px) rotate(3deg); } }

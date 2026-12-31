@@ -1,0 +1,116 @@
+/* ---------- O tesouro que quería que o atopasen: cores, estados e movemento. O álbum está en libro.css ---------- */
+
+/* O conto dura un día de praia: vai da mañá ao solpor */
+.c-cuberta { --fondo: #a8483a; --letra: var(--nata); }
+.c-area { --fondo: #fbe0b4; }
+.c-mapa { --fondo: #cfe6df; }
+.c-bandeira { --fondo: #f8d0b2; }
+.c-cruz { --fondo: #bfe2dd; }
+.c-tubo { --fondo: #e3e6bd; }
+.c-aparta { --fondo: #fbe8bb; }
+.c-busca { --fondo: #f6c19c; }
+.c-tapa { --fondo: #efa878; }
+.c-lentes { --fondo: #f3bf8a; }
+
+/* O rótulo: a palabra é de ouro e está medio enterrada na area */
+.rotulo h1 b { position: relative; display: inline-block; padding: 0 .16em .12em; margin: 0 -.06em .06em; color: #f8d583; font-weight: inherit; line-height: 1; text-shadow: 0 .035em 0 #c98a1b; }
+.rotulo h1 b::after { content: ""; position: absolute; left: -.12em; right: -.12em; bottom: .01em; height: .42em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 36' preserveAspectRatio='none'%3E%3Cpath d='M0 34C14 24 30 20 52 19 84 17 92 9 124 12 158 15 170 22 204 18 236 14 246 6 282 9 314 12 326 20 352 20 376 21 390 26 400 34Z' fill='%23ecc684'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+@media (min-width: 901px) and (min-height: 461px) { .rotulo h1 { font-size: clamp(2.3rem, 4.4vw, 4.6rem); } }
+
+/* Nun móbil deitado, o crédito cae sobre a area: vai na súa etiqueta */
+@media (max-height: 460px) { .rotulo .con-ia:not([hidden]) { flex: none; padding: 3px 12px; border-radius: 99px; background: var(--nata); color: var(--tinta); } }
+
+/* O progreso: o cofre anda polo camiño de puntos dun mapa */
+.cofriño { position: absolute; left: calc(10px + var(--p) / 2 + var(--n, 0) * (100% - 20px - var(--p)) / var(--ultimo, 10)); bottom: 4px; width: 26px; height: 20px; margin-left: -13px; overflow: visible; transition: left .5s cubic-bezier(.4, 0, .3, 1); }
+.puntos i.lida { background: #c2604a; }
+
+/* A última páxina: todos mal escondidos arredor da cruz */
+.beira { --e: .62; }
+.con-conto .beira { --e: 1; }
+.b-cofre { left: 0; bottom: 0; height: 36vmin; height: calc(50cqmin * var(--e)); aspect-ratio: 290 / 236; }
+.b-capita { right: 2%; bottom: 0; height: 42vmin; height: calc(62cqmin * var(--e)); aspect-ratio: 210 / 300; }
+.b-gaivota { left: 34%; bottom: 0; height: 14vmin; height: calc(21cqmin * var(--e)); aspect-ratio: 170 / 118; }
+.b-cangrexo { left: 22%; top: 0; height: 12vmin; height: calc(17cqmin * var(--e)); aspect-ratio: 132 / 100; transform: rotate(180deg); }
+.b-nena { right: 27%; bottom: 0; height: 15vmin; height: calc(23cqmin * var(--e)); aspect-ratio: 150 / 136; }
+@container (max-aspect-ratio: 13 / 10) {
+  .con-conto .b-cofre { height: 40cqmin; }
+  .con-conto .b-capita { right: 0; height: 52cqmin; }
+  .con-conto .b-gaivota { left: 12cqmin; bottom: 31.5cqmin; height: 14cqmin; }
+  .con-conto .b-cangrexo { left: 10%; height: 16cqmin; }
+  .con-conto .b-nena { right: 34%; height: 16cqmin; }
+}
+
+/* ---------- Estados ---------- */
+.son { opacity: 0; }
+/* .tarde: o que non cambia co xesto, senón cando conto14.js pon .xa */
+.vai:not(.xa) .despois.tarde { display: none; }
+.vai:not(.xa) .antes.tarde { display: inline; }
+.con-conto .paxina:is(.c-area, .c-mapa, .c-bandeira, .c-cruz, .c-tubo, .c-aparta, .c-tapa, .c-lentes):not(.feito) .lamina { touch-action: none; cursor: grab; }
+.con-conto .paxina.collendo:not(.feito) .lamina { cursor: grabbing; }
+
+/* ---------- Movemento ---------- */
+/* Un brazo de corda xira arredor da súa argola */
+.sauda { animation: saudar .62s ease-in-out infinite alternate; transform-origin: -110px -80px; }
+.sauda.s2 { transform-origin: 110px -80px; animation-name: saudar-d; }
+.insiste :is(.protagonista, .brinca, .asubia, .chouta-c, .esmaga, .senta) { animation: insistir .8s ease-in-out; }
+.busca-c { animation: buscar 4.6s ease-in-out infinite; }
+.folla-p { animation: airear 5s ease-in-out infinite alternate; }
+
+.c-area:not(.feito) .sae { animation: remexer 3.4s ease-in-out infinite; }
+.fóra .sae { animation: insistir .9s .1s ease-in-out; }
+
+.fiu { animation: asubiar 2.6s ease-in-out infinite; }
+.fiu.f2 { animation-delay: .35s; }
+.c-mapa.xa .pousa { animation: pousar .6s ease-out both; }
+
+.con-conto .bandeira-3 { animation: ondear 2.2s ease-in-out infinite alternate; transform-origin: 0 0; }
+.c-bandeira.xa .senta { animation: sentar .62s cubic-bezier(.4, 0, .7, 1) both; }
+.c-bandeira.vai .sombra { animation: aparecer .8s ease-out both; }
+
+.riscando .risca { animation: riscar-c .22s linear infinite alternate; }
+.c-cruz.vai .varre, .c-cruz.insiste .varre { animation: varrer .7s ease-in-out 3; }
+
+.c-tubo:not(.xa) .brinca { animation: brincar .9s ease-in-out infinite; }
+
+.con-conto .c-aparta:not(.feito) .aparta-c { animation: apartar 2.4s ease-in-out infinite; }
+.cava-c { animation: cavar .9s ease-in-out infinite; }
+.voa { animation: voar-a .9s ease-out infinite; }
+
+.vai .berro, .outra .berro { animation: berrar .62s cubic-bezier(.2, 1.4, .4, 1) both; transform-box: fill-box; transform-origin: 50% 70%; }
+.sinala { animation: saudar .5s ease-in-out infinite alternate; transform-origin: -110px -80px; }
+
+.brilla-l { animation: brillar 2.4s ease-in-out infinite; }
+.con-conto .c-tapa.vai .raios-8, .con-conto .c-lentes.vai .raios-9 { animation: aparecer .3s ease-out both; }
+.espreita-c { animation: espreitar 3.6s ease-in-out infinite; }
+.numero { animation: contar 3s ease-in-out infinite both; }
+.numero:nth-of-type(3) { animation-delay: .4s; }
+
+.con-conto .c-fin .b-cofre .asomado { --de: translateX(-300px); }
+.con-conto .c-fin .b-capita .asomado { --de: translateX(230px); animation-delay: .35s; }
+.con-conto .c-fin .b-gaivota .asomado { --de: translateY(122px); animation-delay: .7s; }
+.con-conto .c-fin .b-cangrexo .asomado { --de: translateY(104px); animation-delay: 1.05s; }
+.con-conto .c-fin .b-nena .asomado { --de: translateY(140px); animation-delay: 1.4s; }
+
+/* En vertical, a gaivota pousa enriba do cofre */
+@container (max-aspect-ratio: 13 / 10) { .con-conto .c-fin .b-gaivota .asomado { --de: translate(-240px, -120px); } }
+
+@keyframes saudar { from { transform: rotate(-9deg); } to { transform: rotate(13deg); } }
+@keyframes saudar-d { from { transform: rotate(9deg); } to { transform: rotate(-13deg); } }
+@keyframes insistir { 0%, 100% { transform: none; } 14% { transform: scale(1.06, .9); } 34% { transform: translateY(-26px) scale(.97, 1.05); } 52% { transform: scale(1.05, .93); } 72% { transform: translateY(-14px) rotate(3deg); } 88% { transform: scale(1.02, .97); } }
+@keyframes buscar { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(2deg); } }
+@keyframes airear { from { transform: rotate(-2.4deg); } to { transform: rotate(2.4deg); } }
+@keyframes remexer { 0%, 76%, 100% { transform: none; } 80% { transform: translateX(-4px) rotate(-1.2deg); } 85% { transform: translateX(4px) rotate(1.2deg); } 90% { transform: translateX(-3px) rotate(-.8deg); } 95% { transform: translateX(2px); } }
+@keyframes asubiar { 0% { opacity: 0; translate: 16px 14px; } 25%, 65% { opacity: 1; translate: 0 0; } 100% { opacity: 0; translate: -14px -12px; } }
+@keyframes pousar { from { opacity: 0; transform: translate(90px, -110px) rotate(-14deg); } }
+@keyframes ondear { from { rotate: -1.2deg; } to { rotate: 1.6deg; } }
+@keyframes sentar { 0% { transform: translate(-170px, 120px) rotate(-8deg); } 55% { transform: translate(-40px, -70px) rotate(5deg); } 85% { transform: translateY(8px) scale(1.04, .93); } 100% { transform: none; } }
+@keyframes riscar-c { from { transform: translateX(-5px) rotate(-2deg); } to { transform: translateX(5px) rotate(2deg); } }
+@keyframes varrer { 0%, 100% { transform: none; } 30% { transform: translateX(-26px) rotate(-5deg); } 70% { transform: translateX(24px) rotate(5deg); } }
+@keyframes brincar { 0%, 100% { transform: scale(1.04, .94); } 45% { transform: translateY(-30px) scale(.97, 1.04); } }
+@keyframes apartar { 0%, 60%, 100% { transform: none; } 70%, 88% { transform: rotate(3.4deg); } 79% { transform: rotate(-1deg); } }
+@keyframes cavar { 0%, 100% { transform: translateY(6px) rotate(3deg); } 50% { transform: translateY(-8px) rotate(-6deg); } }
+@keyframes voar-a { 0% { opacity: 0; transform: translate(70px, 120px); } 35% { opacity: 1; } 75% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translate(-36px, 50px); } }
+@keyframes berrar { 0% { opacity: 0; transform: scale(.2) rotate(-14deg); } 55% { opacity: 1; transform: scale(1.12) rotate(3deg); } 100% { opacity: 1; transform: none; } }
+@keyframes brillar { 0%, 60%, 100% { transform: none; } 70% { transform: rotate(-6deg) scale(1.05); } 82% { transform: rotate(5deg) scale(1.05); } 92% { transform: rotate(-2deg); } }
+@keyframes espreitar { 0%, 100% { transform: none; } 50% { transform: translateX(7px) rotate(2deg); } }
+@keyframes contar { 0% { opacity: .2; } 40%, 80% { opacity: 1; } 100% { opacity: .2; } }

@@ -304,9 +304,12 @@
     // As onomatopeas do texto, coa letra dos ruídos
     $$('[data-ruido]').forEach(texto => {
       const nodo = texto.firstChild;
-      const onde = nodo.data.indexOf(texto.dataset.ruido);
-      const resto = nodo.splitText(onde);
-      resto.splitText(texto.dataset.ruido.length);
+      // O texto xa leva espazos duros: búscase igual cos duns ca cos doutros
+      const letras = [...texto.dataset.ruido].map(letra => /\s/.test(letra) ? '[ \\u00a0]' : letra.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+      const atopado = nodo.data.match(new RegExp(letras.join('\\u2060*')));
+      if (!atopado) return;
+      const resto = nodo.splitText(atopado.index);
+      resto.splitText(atopado[0].length);
       const ruido = document.createElement('em');
       ruido.className = 'ruido';
       resto.replaceWith(ruido);

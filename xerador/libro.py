@@ -368,7 +368,7 @@ def altofalante():
 def libro(l, c, parar, outro, url_outro, voz):
     """O libro enteiro. Sen JavaScript lese en vertical, con todo xa contado; por iso cada páxina nace rematada.
     outro: o conto que se ofrece ao rematar, no sitio de «Seguinte», que na última páxina queda libre.
-    voz: onde están as gravacións; # é a parte que toca. O botón, a nota e o altofalante amósaos voz.js."""
+    voz: onde están as gravacións, se as hai; # é a parte que toca. O botón, a nota e o altofalante amósaos voz.js."""
     s, total = '', len(c['paxinas'])
     for k, (nome, pasos, alt, texto, xesto, despois) in enumerate(c['paxinas']):
         achados = () if nome not in c['rematada'] else c['atopados'][nome] if isinstance(c['atopados'], dict) else c['atopados']
@@ -410,7 +410,7 @@ def libro(l, c, parar, outro, url_outro, voz):
           </div>{pecha_d}
         </div>
       </article>"""
-    return f"""  <section class="libro" aria-labelledby="t-conto" data-voz="{voz}">
+    return f"""  <section class="libro" aria-labelledby="t-conto"{f' data-voz="{voz}"' if voz else ''}>
     <div class="paxinas" aria-live="polite">{s}
     </div>
     <button class="voz" type="button" aria-pressed="false" aria-label="Voz de Inés" hidden>{altofalante()}</button>

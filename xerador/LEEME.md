@@ -2,7 +2,7 @@
 
 As páxinas HTML da raíz xéranse desde aquí. Para cambiar un texto, unha páxina ou un debuxo, edita estes ficheiros, non o HTML.
 
-- `montar.py`: textos en galego e castelán, metadatos, cabeceira, pé e as 28 páxinas.
+- `montar.py`: textos en galego e castelán, metadatos, cabeceira, pé e as 48 páxinas.
 - `escenas.py`: as escenas de cada páxina.
 - `libro.py`: o que comparten os contos: o reparto (a nena, a gaivota, o cangrexo, o polbo, as baleas), a caixa, a porta e a maqueta do libro.
 - `conto.py`: «A caixa que petou na porta de Miudiños», textos e láminas. Sae en `conto.html` e `conto-es.html`.
@@ -10,6 +10,7 @@ As páxinas HTML da raíz xéranse desde aquí. Para cambiar un texto, unha páx
 - `conto3.py`: «A peza que non tiña oco», textos e láminas. Sae en `conto3.html` e `conto3-es.html`.
 - `conto4.py`: «O foguete que deitou os planetas», textos e láminas. Sae en `conto4.html` e `conto4-es.html`.
 - `conto5.py`: «A escavadora que falaba baixiño», textos e láminas. Sae en `conto5.html` e `conto5-es.html`.
+- `conto6.py` a `conto15.py`: «O dinosauro que non cabía no conto», «O tapón que sostiña o mar», «O caracol que gañou a carreira», «A nube que tragou un trono», «A semente que medrou ao revés», «A nota que escapou da canción», «O calcetín que marchou de vacacións», «A sombra que non quixo erguerse», «O tesouro que quería que o atopasen», «O robot que aprendeu a dicir non». Aínda non teñen voz.
 - `pezas.py`: a biblioteca de ilustración (personaxes, mobles, faro, gaivota…).
 - `fragmentos/`: a casa, o cabo e a caixa da portada; `costa.json`, a costa do cuarto conto (Natural Earth, dominio público).
 - `compartir.py`: as imaxes que se ven ao compartir unha ligazón: a da casa e a portada de cada conto.
@@ -23,7 +24,7 @@ Só precisa Python 3.11 ou posterior; non hai dependencias. Os estilos e as inte
 
 ## Os contos
 
-Os cinco contos usan o mesmo libro. `libro.js` e `libro.css` pasan as páxinas, encadran as láminas, miden a franxa e atenden o dedo, o botón e o teclado. Cada conto só trae o seu: `conto.js` e `conto.css`, `conto2.js` e `conto2.css`, `conto3.js` e `conto3.css`, `conto4.js` e `conto4.css`, `conto5.js` e `conto5.css`. As funcións que pode ter unha escena están explicadas ao comezo de `libro.js`.
+Os quince contos usan o mesmo libro. `libro.js` e `libro.css` pasan as páxinas, encadran as láminas, miden a franxa e atenden o dedo, o botón e o teclado. Cada conto só trae o seu: `conto.js` e `conto.css`, `conto2.js` e `conto2.css`, `conto3.js` e `conto3.css`, `conto4.js` e `conto4.css`, `conto5.js` e `conto5.css`. As funcións que pode ter unha escena están explicadas ao comezo de `libro.js`.
 
 Ao rematar, cada conto convida ao seguinte e o último volve ao primeiro: a orde é a de `CONTOS` en `montar.py`.
 
@@ -49,9 +50,9 @@ No quinto conto:
 
 Para engadir outro conto fan falta:
 
-1. `xerador/conto6.py`, cun `CONTO` coma o de `conto5.py`: título, páxinas, láminas, marcador e miniaturas.
-2. `conto6.js`, cunha escena por páxina, e `conto6.css`, coas cores e o movemento.
-3. A súa entrada en `FICH`, `META`, `CONTOS`, `COMPARTIR`, `COR` e `PORTAS` de `montar.py`.
+1. `xerador/conto16.py`, cun `CONTO` coma o de `conto6.py`: título, páxinas, láminas, marcador e miniaturas.
+2. `conto16.js`, cunha escena por páxina, e `conto16.css`, coas cores e o movemento.
+3. Nada en `montar.py`: desde o sexto, colle de `CONTO` as claves `meta`, `compartir` e `cor`. Se non hai carpeta en `voz/`, o conto non ofrece a voz.
 4. As súas imaxes para compartir, a portada da estantería e a súa parte en `tests/site.test.js`.
 
 Sen JavaScript, os contos lense enteiros en vertical. Por iso cada páxina nace xa rematada no HTML e é `libro.js` quen a leva ao comezo.

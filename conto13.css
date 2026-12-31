@@ -1,0 +1,121 @@
+/* ---------- A sombra que non quixo erguerse: cores, estados e movemento. O álbum está en libro.css ---------- */
+
+/* As horas do día: cada páxina ten a luz da súa */
+.c-cuberta { --fondo: #d98a3d; --letra: var(--tinta); }
+.c-cama { --fondo: #c3d8d0; }
+.c-rua { --fondo: #f8d6bc; }
+.c-gaivota { --fondo: #cfe7e2; }
+.c-arbore { --fondo: #e2e8c3; }
+.c-farol { --fondo: #f9e3b0; }
+.c-cangrexo { --fondo: #bfe3de; }
+.c-mediodia { --fondo: #fbe6a6; }
+.c-solpor { --fondo: #eda456; }
+.c-noite { --fondo: #23405c; }
+
+/* O rótulo: a palabra «sombra» ten a súa, deitada no chan e un pouco máis longa ca ela */
+.rotulo h1 b { position: relative; display: inline-block; margin-bottom: .5em; color: var(--nata); font-weight: inherit; line-height: .86; }
+.rotulo h1 b::after { content: "sombra"; position: absolute; z-index: -1; left: 0; top: 100%; color: #1d3359; transform: translateY(-.13em) skewX(38deg) scaleY(-.62); transform-origin: 0 0; margin-top: .52em; }
+.rotulo h1 { isolation: isolate; }
+@media (min-width: 901px) and (min-height: 461px) { .rotulo h1 { font-size: clamp(2.3rem, 4.5vw, 4.7rem); } }
+
+/* Nun móbil deitado, o crédito cae sobre o chan: vai na súa etiqueta */
+@media (max-height: 460px) { .rotulo .con-ia:not([hidden]) { flex: none; padding: 3px 12px; border-radius: 99px; background: var(--nata); } }
+
+/* O progreso: o sol, que vai pasando */
+.sol-m { position: absolute; left: calc(10px + var(--p) / 2 + var(--n, 0) * (100% - 20px - var(--p)) / var(--ultimo, 10)); bottom: -7px; width: 21px; height: 21px; margin-left: -10.5px; overflow: visible; transition: left .5s cubic-bezier(.4, 0, .3, 1); }
+.puntos i.lida { background: #7f93b0; }
+
+/* A última páxina: todos arredor dunha sombra que falta */
+/* A luz da lanterna queda por debaixo do contorno */
+.con-conto .c-fin .debuxo { z-index: 1; pointer-events: none; }
+.beira { --e: .62; }
+.con-conto .beira { --e: 1; }
+.b-nena { left: 0; bottom: 0; height: 40vmin; height: calc(60cqmin * var(--e)); aspect-ratio: 1; }
+.b-gaivota { right: 0; bottom: 0; height: 30vmin; height: calc(44cqmin * var(--e)); aspect-ratio: 220 / 236; }
+.b-can { right: 24%; bottom: 0; height: 17vmin; height: calc(25cqmin * var(--e)); aspect-ratio: 190 / 150; }
+.b-cangrexo { right: 25%; top: 0; height: 13vmin; height: calc(19cqmin * var(--e)); aspect-ratio: 156 / 106; transform: rotate(180deg); }
+.b-paxaros { left: 20%; top: 0; height: 9vmin; height: calc(13cqmin * var(--e)); aspect-ratio: 212 / 64; }
+@container (max-aspect-ratio: 13 / 10) {
+  .con-conto .b-nena { height: 50cqmin; }
+  .con-conto .b-gaivota { height: 32cqmin; }
+  .con-conto .b-can { right: 3%; bottom: 35cqmin; height: 20cqmin; }
+  .con-conto .b-cangrexo { right: 20%; height: 15cqmin; }
+  .con-conto .b-paxaros { left: 6%; height: 11cqmin; }
+}
+
+/* ---------- Estados ---------- */
+.son { opacity: 0; }
+/* .tarde: o que non cambia co xesto, senón cando conto13.js pon .xa */
+.vai:not(.xa) .despois.tarde { display: none; }
+.vai:not(.xa) .antes.tarde { display: inline; }
+.con-conto .paxina:is(.c-cama, .c-gaivota, .c-cangrexo, .c-mediodia, .c-solpor):not(.feito) .lamina { touch-action: none; cursor: grab; }
+.con-conto .paxina.collendo:not(.feito) .lamina { cursor: grabbing; }
+
+/* 2. O que cada un cre que lle falta */
+.pensa, .ps-1, .ps-2, .ps-3, .ninho { display: none; }
+.v1 .q1 .pensa, .v2 .q2 .pensa, .v3 .q3 .pensa { display: inline; }
+.con-conto .c-rua:not(.feito) .quen { cursor: pointer; }
+
+/* 4. Quen vai pousando, na nena e na sombra */
+.p1 .ps-1, .p2 .ps-2, .p3 .ps-3, .p3 .ninho { display: inline; }
+
+/* ---------- Movemento ---------- */
+.nena-0 { animation: agardar-n 4.6s ease-in-out infinite; }
+.c-cuberta .zz { animation-duration: 4.4s; }
+
+.xa .man-s { animation: brotar .5s cubic-bezier(.2, 1.5, .4, 1) both; transform-box: fill-box; transform-origin: 50% 100%; }
+.outra .man-s { animation: saudar .8s ease-in-out; transform-box: fill-box; transform-origin: 50% 100%; }
+
+.v1:not(.feito) .q1 .pensa > g > *, .v2:not(.feito) .q2 .pensa > g > *, .v3 .q3 .pensa > g > * { animation: aparecer .35s ease-out both; }
+.c-rua.outra .nena-2 { animation: dubidar .8s ease-in-out; }
+.nena-2, .nena-7, .nena-1, .nena-5 { transform-box: fill-box; transform-origin: 50% 100%; }
+
+.diana { animation: latexar 1.1s ease-in-out infinite alternate; }
+.c-gaivota:is(.xa, .feito:not(.vai)) .aboia { animation: aboiar 2.2s ease-in-out infinite alternate; }
+.c-gaivota:is(.xa, .feito:not(.vai)) .n-ala { animation: bater .55s ease-in-out infinite alternate; }
+
+.bate { animation: aletear .16s ease-in-out infinite alternate; transform-origin: 4px -22px; }
+.moucho .meniñas { animation: mirar 5s ease-in-out infinite; }
+.outra .px { animation: choutiño .4s ease-in-out 2; }
+.outra .px-2 { animation-delay: .1s; }
+.outra .px-3 { animation-delay: .2s; }
+
+.trotando .trota { animation: trotar-c .2s ease-in-out infinite alternate; }
+.rabo { animation: rabear .3s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 0 100%; }
+.xa .perna-c { animation: erguer-p .45s cubic-bezier(.2, 1.4, .4, 1) both; transform-origin: 80px -40px; }
+.xa .nena-5 { animation: susto .5s ease-out; }
+
+.sol-7 > * { pointer-events: none; }
+.c-mediodia:not(.feito):not(.collendo) .disco { animation: latexar-s 1.2s ease-in-out infinite alternate; }
+.xa .nena-7, .outra .nena-7 { animation: brincar .6s ease-in-out 2; }
+
+.abre-o { animation: pestanexar 3.6s linear infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+.abre-o:nth-of-type(2n) { animation-duration: 5s; }
+.xa .negro-o { animation: aparecer .5s ease-out both; }
+
+.brinca-s { animation: brincar-s .92s cubic-bezier(.4, 0, .6, 1) infinite; }
+.bafo-n { animation: respirar 2.8s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+
+.con-conto .c-fin .b-nena .asomado { --de: translateX(-300px); }
+.con-conto .c-fin .b-gaivota .asomado { --de: translateX(230px); animation-delay: .35s; }
+.con-conto .c-fin .b-can .asomado { --de: translateY(160px); animation-delay: .7s; }
+.con-conto .c-fin .b-cangrexo .asomado { --de: translateY(112px); animation-delay: 1.05s; }
+.con-conto .c-fin .b-paxaros .asomado { --de: translateY(-76px); animation-delay: 1.4s; }
+
+@keyframes agardar-n { 0%, 80%, 100% { transform: none; } 86% { transform: rotate(-1.6deg); } 93% { transform: rotate(1.2deg); } }
+@keyframes brotar { from { transform: scale(.7, 0); } }
+@keyframes saudar { 0%, 100% { transform: none; } 25%, 75% { transform: rotate(-13deg); } 50% { transform: rotate(13deg); } }
+@keyframes dubidar { 0%, 100% { transform: none; } 30% { transform: rotate(-4deg); } 70% { transform: rotate(4deg); } }
+@keyframes latexar { from { opacity: .35; } to { opacity: 1; } }
+@keyframes latexar-s { from { r: 42px; } to { r: 47px; } }
+@keyframes aboiar { from { transform: translateY(6px) rotate(-2deg); } to { transform: translateY(-8px) rotate(2deg); } }
+@keyframes bater { from { scale: 1 1; } to { scale: .82 .8; } }
+@keyframes aletear { from { transform: scaleY(1); } to { transform: scaleY(-.5); } }
+@keyframes mirar { 0%, 40%, 100% { transform: translateX(0); } 50%, 90% { transform: translateX(-5px); } }
+@keyframes choutiño { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+@keyframes trotar-c { from { transform: translateY(1px) rotate(-1.5deg); } to { transform: translateY(-7px) rotate(1.5deg); } }
+@keyframes rabear { from { transform: rotate(-12deg); } to { transform: rotate(14deg); } }
+@keyframes erguer-p { from { transform: rotate(70deg); } }
+@keyframes susto { 0% { transform: none; } 35% { transform: translateY(-16px) scale(.95, 1.07); } 75% { transform: scale(1.05, .95); } 100% { transform: none; } }
+@keyframes brincar { 0%, 100% { transform: scale(1.03, .96); } 50% { transform: translateY(-20px) scale(.97, 1.05); } }
+@keyframes brincar-s { 0%, 100% { transform: scale(1.06, .92); } 50% { transform: translateY(-15px) rotate(2deg) scale(.97, 1.04); } }
