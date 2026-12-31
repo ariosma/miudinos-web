@@ -2,7 +2,7 @@
 
 As páxinas HTML da raíz xéranse desde aquí. Para cambiar un texto, unha páxina ou un debuxo, edita estes ficheiros, non o HTML.
 
-- `montar.py`: textos en galego e castelán, metadatos, cabeceira, pé e as 24 páxinas.
+- `montar.py`: textos en galego e castelán, metadatos, cabeceira, pé e as 26 páxinas.
 - `escenas.py`: as escenas de cada páxina.
 - `libro.py`: o que comparten os contos: o reparto (a nena, a gaivota, o cangrexo, o polbo, as baleas), a caixa, a porta e a maqueta do libro.
 - `conto.py`: «A caixa que petou na porta de Miudiños», textos e láminas. Sae en `conto.html` e `conto-es.html`.
@@ -36,12 +36,14 @@ No cuarto conto:
 - No achegamento á Terra (`l9`), cada treito está debuxado no seu tamaño arredor da mesma luz, que é Cee. A costa é a de verdade: `costa.json` ten máis puntos canto máis preto. `conto4.js` só di canto medra cada treito.
 - A penúltima páxina colle o cuarto da primeira (`#cuarto-4`), para que non pese o dobre.
 
+`contos.html` é a estantería para escollelos. Cada libro leva a súa portada en `images/<conto>-portada.jpg` (600×800, o debuxo da portada sen letras).
+
 Para engadir outro conto fan falta:
 
 1. `xerador/conto5.py`, cun `CONTO` coma o de `conto4.py`: título, páxinas, láminas, marcador e miniaturas.
 2. `conto5.js`, cunha escena por páxina, e `conto5.css`, coas cores e o movemento.
 3. A súa entrada en `FICH`, `META`, `CONTOS`, `COMPARTIR`, `COR` e `PORTAS` de `montar.py`.
-4. As súas imaxes para compartir e a súa parte en `tests/site.test.js`.
+4. As súas imaxes para compartir, a portada da estantería e a súa parte en `tests/site.test.js`.
 
 Sen JavaScript, os contos lense enteiros en vertical. Por iso cada páxina nace xa rematada no HTML e é `libro.js` quen a leva ao comezo.
 
