@@ -2,12 +2,19 @@
 import json, subprocess, os, sys, shutil, numpy as np
 F = json.load(open('frases.json')); SR = 44100
 # versión escollida de cada lectura e frases que se collen da outra
-ESC = {'conto-gl': (2, {'4b': 1}), 'conto-es': (2, {'4b': 1}), 'conto2-gl': (2, {}), 'conto2-es': (2, {}), 'conto3-gl': (1, {}), 'conto3-es': (1, {}), 'conto4-gl': (2, {}), 'conto4-es': (2, {}), 'conto5-gl': (1, {}), 'conto5-es': (1, {})}
+ESC = {'conto-gl': (2, {'4b': 1}), 'conto-es': (2, {'4b': 1}), 'conto2-gl': (2, {}), 'conto2-es': (2, {}), 'conto3-gl': (1, {}), 'conto3-es': (1, {}), 'conto4-gl': (2, {}), 'conto4-es': (2, {}), 'conto5-gl': (1, {}), 'conto5-es': (1, {}), **{f'conto{n}-{l}': (1, {}) for n in (6, 9, 10, 11, 12, 14, 15) for l in ('gl', 'es')}}
+# segundo onde empeza unha frase, cando leva diante un ruído que o recoñecedor non oe
+CORTES = {'conto6-es': {'3b': 24.25, '6b': 47.7, '7b': 54.1}, 'conto6-gl': {'3b': 21.04, '6b': 43.6, '7b': 49.77}, 'conto9-es': {'8b': 52.84}, 'conto9-gl': {'8b': 64.9},
+    'conto10-es': {'8b': 51.48}, 'conto10-gl': {'8b': 55.1}, 'conto15-es': {'4b': 33.3, '5a': 36.87}, 'conto15-gl': {'4b': 32.9, '5a': 37.},
+    'conto11-es': {'1b': 7.95, '2b': 19.45, '3b': 27.4, '4b': 37.93, '5b': 46., '6b': 53.5, '9a': 75.2, '9b': 78.36},
+    'conto11-gl': {'1b': 6.1, '2b': 16.2, '3b': 22.53, '4b': 31.77, '5b': 38.7, '6b': 44.95, '9a': 63.98, '9b': 66.76},
+    'conto12-gl': {'6b': 40.16, '9a': 56.92}}
 le = lambda f: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
 def env(x, w=.02): n = int(SR * .005); k = int(SR * w); return np.sqrt(np.convolve(x ** 2, np.ones(k) / k, 'same'))[::n], n
 def anacos(k, v):
     x = le(f'bruto/{k}-{v}.mp3'); e, n = env(x); db = 20 * np.log10(e + 1e-7); lim = np.percentile(db, 95) - 36; mudo = db < lim; L = json.load(open(f'bruto/{k}-{v}.json'))['frases']; cortes = [0.]
     for a, b in zip(L, L[1:]):
+        if b[0] in CORTES.get(k, {}): cortes.append(CORTES[k][b[0]]); continue
         # o silencio máis longo arredor do comezo da frase seguinte
         # se empeza cun brrrum, o recoñecedor oe tarde a palabra: búscase máis atrás
         for atras in (.75, 1.9):

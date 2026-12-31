@@ -2,7 +2,7 @@
 import re, html, json, sys, os
 raiz = sys.argv[1]; fora = {}
 lim = lambda s: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', s))).strip()
-for conto in ('conto', 'conto2', 'conto3', 'conto4', 'conto5'):
+for conto in ('conto', *(f'conto{n}' for n in range(2, 100))):
     for lang, f in (('gl', f'{conto}.html'), ('es', f'{conto}-es.html')):
         if not os.path.exists(f'{raiz}/{f}'): continue
         h = open(f'{raiz}/{f}').read(); L = [('0a', lim(re.search(r'<title>(.*?) \|', h).group(1)))]
