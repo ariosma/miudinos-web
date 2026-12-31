@@ -10,6 +10,7 @@ import conto2
 import conto3
 import conto4
 import conto5
+import importlib
 import escenas as E
 from libro import libro
 
@@ -90,6 +91,14 @@ PORTAS = {
     'obradoiros': ('tarifas', 'aniversarios', 'campamentos'), 'campamentos': ('obradoiros', 'aniversarios', 'espazo'), 'conto': ('conto2', 'espazo', 'obradoiros', 'actividades'), 'conto2': ('conto3', 'espazo', 'obradoiros', 'actividades'),
     'conto3': ('conto4', 'espazo', 'obradoiros', 'actividades'), 'conto4': ('conto5', 'espazo', 'obradoiros', 'actividades'), 'conto5': ('conto', 'espazo', 'obradoiros', 'actividades'),
 }
+
+# Desde o sexto, cada conto trae o seu en CONTO: meta, compartir e cor. Con deixar conto<n>.py aquí, xa entra na web
+for _f in sorted((f for f in AQUI.glob('conto*.py') if f.stem[5:].isdigit() and int(f.stem[5:]) > 5), key=lambda f: int(f.stem[5:])):
+    _k, _c = _f.stem, importlib.import_module(_f.stem).CONTO
+    PORTAS[list(CONTOS)[-1]] = (_k, 'espazo', 'obradoiros', 'actividades')
+    PORTAS[_k] = ('conto', 'espazo', 'obradoiros', 'actividades')
+    CONTOS[_k], FICH[_k], NOME[_k] = _c, (f'{_k}.html', f'{_k}-es.html'), _c['titulo']
+    META[_k], COMPARTIR[_k], COR[_k] = _c['meta'], (f'{_k}-compartir', _c['compartir']), _c['cor']
 
 CASA, CABO, CAIXA = ((AQUI / 'fragmentos' / f).read_text().strip() for f in ('casa.svg', 'cabo.svg', 'caixa.html'))
 
