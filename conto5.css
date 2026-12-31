@@ -29,7 +29,7 @@
 @media (max-height: 460px) { .rotulo .con-ia:not([hidden]) { flex: none; padding: 3px 12px; border-radius: 99px; background: var(--nata); } }
 
 /* O progreso: un camionciño que vai polo camiño */
-.camionciño { position: absolute; left: calc(10px + var(--p) / 2 + var(--n, 0) * (100% - 20px - var(--p)) / var(--ultimo, 11)); bottom: 6px; width: 40px; height: 26px; margin-left: -20px; overflow: visible; transition: left .5s cubic-bezier(.4, 0, .3, 1); }
+.camionciño { position: absolute; left: calc(10px + var(--p) / 2 + var(--n, 0) * (100% - 20px - var(--p)) / var(--ultimo, 11)); bottom: 4px; width: 32px; height: 21px; margin-left: -16px; overflow: visible; transition: left .5s cubic-bezier(.4, 0, .3, 1); }
 .puntos i.lida { background: #c39a6b; }
 
 /* A última páxina: todos calados, arredor dun globo baleiro */

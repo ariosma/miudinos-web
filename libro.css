@@ -5,10 +5,11 @@
   --cabeceira: 108px;
   --marxe-c: max(var(--marxe), calc((100% - 1400px) / 2));
   --marxe-f: var(--marxe-c);
-  --lado: calc(var(--marxe-f) + 172px);
-  --franxa: 204px;
-  --arriba: 22px;
-  --abaixo: 50px;
+  /* A franxa é o máis baixa posible: manda o debuxo */
+  --lado: calc(var(--marxe-f) + 68px);
+  --franxa: 126px;
+  --arriba: 13px;
+  --abaixo: 35px;
   position: relative;
   overflow: hidden;
   background: var(--papel);
@@ -65,6 +66,7 @@ html.con-conto { scroll-padding-bottom: calc(var(--banda) + 4px); }
 
 /* A franxa mide o mesmo antes e despois do xesto: libro.js calcula --franxa e --oco co texto máis longo.
    Hai un só oco, en fluxo normal: primeiro o botón e, cando xa marchou, a frase. */
+.con-conto .libro :is(.le, .logo) { font-size: clamp(1.25rem, .95rem + .7vw, 1.65rem); line-height: 1.36; }
 .con-conto .franxa {
   position: relative;
   display: grid;
@@ -82,6 +84,9 @@ html.con-conto { scroll-padding-bottom: calc(var(--banda) + 4px); }
 .con-conto .logo { margin: 0; transition: opacity .3s ease-out, transform .38s cubic-bezier(.2, .8, .3, 1); }
 .con-conto .logo.agarda { opacity: 0; transform: translateY(5px); transition: none; }
 .con-conto .facer.sae { pointer-events: none; animation: marchar .2s ease-in both; }
+.libro .franxa .boton { min-height: 46px; padding: 8px 22px; font-size: 1.0625rem; box-shadow: 0 4px 0 #b97f17; }
+.libro .franxa .boton:active { box-shadow: 0 0 0 #b97f17; }
+.libro .franxa .boton.segundo { box-shadow: inset 0 0 0 2px #17323a24, 0 4px 0 #17323a2b; }
 .con-conto .c-fin .xesto { flex-flow: row wrap; align-items: center; justify-content: flex-start; gap: 10px 24px; }
 .con-conto .c-fin .apagar { margin: 0; }
 .con-conto .medindo .paxina[hidden] { display: flex; visibility: hidden; }
@@ -89,36 +94,44 @@ html.con-conto { scroll-padding-bottom: calc(var(--banda) + 4px); }
 .con-conto .medindo :is(.facer, .logo, .atopados li)[hidden] { display: block; }
 
 /* Páxinas nas que hai que atopar: a última frase atopada e catro estrelas de progreso */
-.con-conto .dereita-f { display: grid; gap: 10px; }
-.con-conto .con-achados .logo { font-size: clamp(1.25rem, 1rem + .75vw, 1.6rem); }
+.con-conto .dereita-f { display: grid; gap: 5px; }
+.con-conto .con-achados .atopados { font-size: clamp(1.125rem, .95rem + .35vw, 1.3rem); line-height: 1.3; }
 .con-conto .achado { display: flex; align-items: center; gap: 12px; min-height: var(--achado, 0px); }
 .con-conto .atopados { margin: 0; text-wrap: balance; }
-.con-conto .conta { display: grid; flex: none; grid-template-columns: repeat(2, 17px); gap: 2px; }
+.con-conto .conta { display: flex; flex: none; gap: 2px; }
 .conta i { width: 17px; height: 17px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cpath d='m0-9 2.7 5.6 6.1.8-4.5 4.3 1.2 6.1L0 4.9l-5.5 2.9 1.2-6.1-4.5-4.3 6.1-.8Z' fill='none' stroke='%2317323a' stroke-opacity='.42' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
 .conta i.si { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cpath d='m0-9 2.7 5.6 6.1.8-4.5 4.3 1.2 6.1L0 4.9l-5.5 2.9 1.2-6.1-4.5-4.3 6.1-.8Z' fill='%23e9ae3a' stroke='%23b97f17' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E"); animation: burato .45s cubic-bezier(.3, 1.6, .5, 1); }
 .con-conto .atopados li:not([hidden]) { animation: entrar-frase .35s cubic-bezier(.2, .8, .3, 1); }
 
 /* Pasar as páxinas: frechas e puntos. O que vai polos puntos é cousa de cada conto */
 .con-conto .pasar { position: absolute; z-index: 5; inset: auto 0 0; display: block; height: var(--franxa); pointer-events: none; }
-.pasar .boton { position: absolute; top: 50%; min-width: 54px; padding-inline: 18px; margin-top: -46px; pointer-events: auto; }
+/* As frechas son redondas e pequenas, sen letras: o nome lévano dentro para quen non as ve */
+.pasar .boton { position: absolute; top: calc((100% + var(--arriba) - var(--abaixo)) / 2); width: 46px; min-width: 0; min-height: 46px; padding: 0; margin-top: -23px; border-radius: 50%; pointer-events: auto; }
+.pasar .boton:not(.outro-conto) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .atras { left: var(--marxe-f); }
 .adiante { right: var(--marxe-f); }
 /* Na última páxina, no sitio de «Seguinte» vai a ligazón ao outro conto */
-.pasar .outro-conto { right: var(--marxe-f); display: none; gap: 8px; padding-block: 4px; padding-inline: 12px 16px; }
+.pasar .outro-conto { right: var(--marxe-f); display: none; width: auto; gap: 8px; padding: 2px 15px 2px 10px; border-radius: 23px; font-size: 1.0625rem; }
 .outro-conto svg { flex: none; width: 38px; height: 33px; overflow: visible; }
 .ultima .pasar .outro-conto { display: inline-flex; }
 .libro .boton { touch-action: manipulation; }
 .libro .boton.segundo { background: var(--nata); box-shadow: inset 0 0 0 2px #17323a24, 0 5px 0 #17323a2b; }
 .libro .boton.segundo:hover { box-shadow: inset 0 0 0 2px #17323a24, 0 3px 0 #17323a2b; }
 .libro .boton.segundo:active { box-shadow: inset 0 0 0 2px #17323a24; }
-.libro .adiante.lista { background: var(--mostaza); box-shadow: 0 5px 0 #b97f17; }
-.libro .adiante.lista:hover { box-shadow: 0 3px 0 #b97f17; }
-.libro .adiante.lista:active { box-shadow: 0 0 0 #b97f17; }
-.puntos { --p: 9px; position: absolute; left: 50%; bottom: 19px; display: flex; justify-content: space-between; width: 208px; padding-inline: 10px; transform: translateX(-50%); }
+.libro .pasar .boton.segundo { box-shadow: inset 0 0 0 2px #17323a24, 0 3px 0 #17323a2b; }
+.libro .pasar .boton:hover { transform: translateY(1px); }
+.libro .pasar .boton:active { transform: translateY(3px); }
+.libro .pasar .boton.segundo:active { box-shadow: inset 0 0 0 2px #17323a24; }
+.libro .pasar .adiante.lista { background: var(--mostaza); box-shadow: 0 3px 0 #b97f17; }
+.libro .pasar .adiante.lista:active { box-shadow: 0 0 0 #b97f17; }
+.puntos { --p: 7px; position: absolute; left: 50%; bottom: 10px; display: flex; justify-content: space-between; width: 184px; padding-inline: 10px; transform: translateX(-50%); }
 .puntos i { flex: none; width: var(--p); height: var(--p); border-radius: 50%; background: #17323a38; }
 .puntos i.lida { background: var(--auga); }
 .con-conto .pasar { transition: opacity .3s .42s; }
 .con-conto .na-cuberta .pasar { visibility: hidden; opacity: 0; transition: none; }
+
+/* Na última páxina, a ligazón ao outro conto leva letras: o texto déixalle sitio */
+@media (min-width: 901px) and (min-height: 461px) { .con-conto .c-fin .franxa { padding-right: calc(var(--marxe-f) + 184px); } }
 
 /* Desde 1400 px, WhatsApp e Instagram van na marxe dereita: «Seguinte» apártase delas */
 @media (min-width: 1400px) and (min-height: 461px) { .libro { --marxe-f: max(var(--marxe-c), 78px); } }
@@ -150,23 +163,19 @@ html.con-conto { scroll-padding-bottom: calc(var(--banda) + 4px); }
 
 /* ---------- Móbil e tableta en vertical: debuxo arriba, texto debaixo, unha fila de botóns ---------- */
 @media (max-width: 900px) and (min-height: 461px) {
-  .libro { --en-columna: 1; --arriba: 14px; --abaixo: clamp(58px, 10svh, 72px); --lado: var(--marxe); }
-  .con-conto .libro :is(.le, .logo, .atopados) { font-size: clamp(1.1875rem, .75rem + 1.75vw, 1.75rem); line-height: 1.32; }
-  .con-conto .franxa { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+  .libro { --en-columna: 1; --arriba: 12px; --abaixo: 55px; --lado: var(--marxe); }
+  .con-conto .libro :is(.le, .logo, .atopados) { font-size: clamp(1.1875rem, .8rem + 1.5vw, 1.6rem); line-height: 1.32; }
+  .con-conto .franxa { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
   .con-conto .franxa::before { display: none; }
   .con-conto .xesto { justify-content: flex-start; }
-  .con-conto .dereita-f { gap: 6px; }
-  .libro .franxa .boton { min-height: 46px; padding: 8px 22px; font-size: 1.0625rem; box-shadow: 0 4px 0 #b97f17; }
-  .libro .franxa .boton.segundo { box-shadow: inset 0 0 0 2px #17323a24, 0 4px 0 #17323a2b; }
 
-  .con-conto .pasar { display: flex; align-items: center; gap: 14px; height: 54px; padding: 0 var(--marxe) 8px; }
-  .pasar .boton { position: static; flex: none; min-width: 48px; min-height: 44px; margin: 0; padding: 6px 13px; font-size: 1.0625rem; }
+  .con-conto .pasar { display: flex; align-items: center; gap: 14px; height: 51px; padding: 0 var(--marxe) 7px; }
+  .pasar .boton { position: static; flex: none; width: 44px; min-height: 44px; margin: 0; }
   .atras { order: 1; }
-  .puntos { --p: 7px; position: relative; order: 2; flex: 0 1 208px; left: auto; bottom: auto; min-width: 0; margin-inline: auto; transform: none; }
+  .puntos { position: relative; order: 2; flex: 0 1 184px; left: auto; bottom: auto; min-width: 0; margin-inline: auto; transform: none; }
   .adiante, .outro-conto { order: 3; }
-  .pasar .outro-conto { padding: 2px 10px 2px 7px; }
+  .pasar .outro-conto { padding: 2px 12px 2px 8px; }
   .outro-conto svg { width: 33px; height: 29px; }
-  .atras span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
   .con-conto .c-cuberta .rotulo { justify-content: flex-start; width: auto; padding: 20px var(--marxe) 16px; }
   .rotulo h1 { font-size: clamp(1.9rem, 9.4vw, 4.8rem); line-height: 1.04; }
@@ -180,7 +189,7 @@ html.con-conto { scroll-padding-bottom: calc(var(--banda) + 4px); }
   .con-conto .voz:not([hidden]) { top: 12px; right: 12px; width: 46px; height: 46px; }
 }
 @media (max-width: 399px) and (min-height: 461px) {
-  :is(.adiante, .outro-conto) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .outro-conto span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 @media (max-width: 360px) {
   .libro { --marxe: max(16px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); --arriba: 12px; }
@@ -192,18 +201,17 @@ html.con-conto { scroll-padding-bottom: calc(var(--banda) + 4px); }
 /* ---------- Móbil apaisado: debuxo á esquerda e texto á dereita ---------- */
 @media (max-height: 460px) {
   html.con-conto { scroll-padding-bottom: 4px; }
-  .libro { --banda: 0px; --debuxo: 57%; }
+  .libro { --banda: 0px; --debuxo: 61%; }
   .con-conto .libro { height: 100vh; height: 100svh; }
   .con-conto .paxina:not(.c-cuberta) { flex-direction: row; }
   .con-conto .lamina { flex: none; width: var(--debuxo); }
   .con-conto .c-cuberta .lamina { width: auto; }
-  .con-conto .franxa { flex: 1; display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 10px; min-width: 0; height: auto; padding: 12px var(--marxe) 62px 22px; }
+  .con-conto .franxa { flex: 1; display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 10px; min-width: 0; height: auto; padding: 10px var(--marxe) 54px 20px; }
   .con-conto .franxa::before { display: none; }
-  .con-conto .libro :is(.le, .logo, .atopados) { font-size: clamp(1.1875rem, .9rem + .8vw, 1.4rem); line-height: 1.32; }
-  .libro .franxa .boton { min-height: 46px; padding: 8px 22px; font-size: 1.0625rem; }
+  .con-conto .libro :is(.le, .logo, .atopados) { font-size: clamp(1.125rem, .85rem + .7vw, 1.3rem); line-height: 1.32; }
 
-  .con-conto .pasar { left: var(--debuxo); display: flex; align-items: center; gap: 12px; height: 60px; padding: 0 var(--marxe) 10px 22px; }
-  .pasar .boton { position: static; flex: none; min-width: 48px; min-height: 44px; margin: 0; padding: 6px 13px; }
+  .con-conto .pasar { left: var(--debuxo); display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 var(--marxe) 7px 20px; }
+  .pasar .boton { position: static; flex: none; width: 44px; min-height: 44px; margin: 0; }
   .pasar .boton span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .atras { order: 1; }
   .puntos { --p: 6px; position: relative; order: 2; flex: 0 1 190px; left: auto; bottom: auto; min-width: 0; margin-inline: auto; transform: none; }
