@@ -1,0 +1,154 @@
+/* ---------- A nube que tragou un trono: cores, estados e movemento. O álbum está en libro.css ---------- */
+
+/* O ceo vaise cargando coa nube e, cando solta o trono, escampa */
+.c-cuberta { --fondo: #ab9bbd; --letra: var(--tinta); }
+.c-traga { --fondo: #d3e5e2; }
+.c-nada { --fondo: #e7dcea; }
+.c-reves { --fondo: #cbdfe0; }
+.c-ovellas { --fondo: #d9cbe2; }
+.c-tirita { --fondo: #c9bcd3; }
+.c-sombra { --fondo: #fbe3b8; }
+.c-pregunta, .c-trono { --fondo: #8a789e; }
+.c-pe { --fondo: #c5e3dd; }
+
+/* O rótulo: a última palabra estoupa */
+.rotulo h1 b { position: relative; display: inline-block; margin: .04em 0 -.1em -.02em; padding: .3em .56em .38em; background: #f5c04a; color: var(--tinta); font-weight: inherit; line-height: 1; transform: rotate(-3deg); clip-path: polygon(0 34%, 9% 29%, 5% 9%, 17% 18%, 24% 1%, 34% 15%, 45% 0, 54% 14%, 66% 2%, 73% 17%, 87% 5%, 88% 24%, 100% 27%, 94% 45%, 100% 62%, 91% 70%, 96% 91%, 82% 83%, 76% 99%, 65% 86%, 54% 100%, 45% 87%, 33% 99%, 26% 84%, 13% 95%, 13% 76%, 1% 73%, 7% 54%); }
+
+/* Nun móbil deitado, o crédito cae sobre a vila: vai na súa etiqueta */
+@media (max-height: 460px) { .rotulo .con-ia:not([hidden]) { flex: none; padding: 3px 12px; border-radius: 99px; background: var(--nata); } }
+
+/* O progreso: a nube, que vai deixando pingas */
+.nubiña { position: absolute; left: calc(10px + var(--p) / 2 + var(--n, 0) * (100% - 20px - var(--p)) / var(--ultimo, 10)); bottom: 2px; width: 28px; height: 21px; margin-left: -14px; overflow: visible; transition: left .5s cubic-bezier(.4, 0, .3, 1); }
+.puntos i.lida { background: #8fbdba; }
+
+/* A última páxina: todos calados, arredor dun estoupido baleiro */
+.beira { --e: .62; }
+.con-conto .beira { --e: 1; }
+.b-nube { left: 0; bottom: 0; height: 44vmin; height: calc(70cqmin * var(--e)); aspect-ratio: 250 / 350; }
+.b-nena { right: 0; bottom: 0; height: 32vmin; height: calc(50cqmin * var(--e)); aspect-ratio: 170 / 214; }
+.b-avion { right: 16%; top: 4%; height: 14vmin; height: calc(21cqmin * var(--e)); aspect-ratio: 210 / 120; }
+.b-polbo { left: 31%; bottom: 0; height: 15vmin; height: calc(24cqmin * var(--e)); aspect-ratio: 1; }
+.b-ovella { right: 25%; bottom: 0; height: 15vmin; height: calc(23cqmin * var(--e)); aspect-ratio: 150 / 110; }
+.b-cangrexo { left: 30%; top: 0; height: 12vmin; height: calc(17cqmin * var(--e)); aspect-ratio: 132 / 104; transform: rotate(180deg); }
+@container (max-aspect-ratio: 13 / 10) {
+  .con-conto .b-nube { height: 52cqmin; }
+  .con-conto .b-nena { height: 38cqmin; }
+  .con-conto .b-avion { right: 20%; height: 17cqmin; }
+  .con-conto .b-polbo { left: 43%; height: 19cqmin; }
+  .con-conto .b-ovella { right: 2%; bottom: 40cqmin; height: 17cqmin; }
+  .con-conto .b-cangrexo { left: 8%; height: 15cqmin; }
+}
+
+/* ---------- Estados ---------- */
+.son, .zas { opacity: 0; }
+/* .tarde: o que non cambia co xesto, senón cando conto9.js pon .xa */
+.vai:not(.xa) .despois.tarde { display: none; }
+.vai:not(.xa) .antes.tarde { display: inline; }
+.con-conto .paxina:is(.c-traga, .c-reves, .c-tirita, .c-sombra, .c-pe):not(.feito) .lamina { touch-action: none; cursor: grab; }
+.con-conto .paxina.collendo:not(.feito) .lamina { cursor: grabbing; }
+.feito:not(.vai) .solta, .vai.xa .solta { display: none; }
+
+/* A cor da nube: cada páxina nace coa última e aquí vai a de antes */
+.nb, .ns { transition: fill .9s ease-in-out; }
+.ns-l { transition: stroke .9s ease-in-out; }
+.c-nada:not(.p1) { --nb: #f3ecf2; --ns: #dacfe1; }
+.c-nada.p1:not(.p2) { --nb: #e6dcea; --ns: #cabbd4; }
+.c-nada.p2:not(.p3) { --nb: #dacfe1; --ns: #bbabc9; }
+.c-sombra:not(.escurece, .feito) { --nb: #b09fc0; --ns: #8f7da3; }
+.c-trono:is(.xa, .feito:not(.vai)) { --nb: #dacfe1; --ns: #b5a5c4; }
+
+/* 3. A palla chega á boca cando a nube xa está do revés */
+.c-reves.vai.palla:not(.xa) .despois.tarde:not(.hip-l) { display: inline; }
+.c-reves.vai.palla:not(.xa) .antes.tarde { display: none; }
+
+/* 8. Coa barriga tensa */
+.c-trono.p1 .bagoa { display: none; }
+
+/* ---------- Movemento ---------- */
+.flota { animation: flotar-n 4.6s ease-in-out infinite alternate; }
+.dentro-n { animation: rosmar 1.5s ease-in-out infinite; }
+.ronca { animation: roncar 3.2s ease-in-out infinite; }
+.erizada { animation: calafrio 3.4s linear infinite; }
+.doe { animation: latexar .8s ease-in-out infinite alternate; }
+.tremor { animation: vibrar .13s linear infinite alternate; }
+.roupa { animation: abanear-r 2.8s ease-in-out infinite alternate; }
+.roupa.a1 { animation-delay: -1s; }
+.roupa.a2 { animation-delay: -1.9s; }
+.helice { transform-box: fill-box; transform-origin: 50% 50%; animation: helice .16s linear infinite alternate; }
+.rotulo h1 b { animation: tronar-r 4.8s ease-in-out infinite; }
+
+.c-cuberta .protagonista { animation: flotar-n 5s ease-in-out infinite alternate; }
+.c-cuberta .faiscas path { animation: faiscar 2.6s linear infinite; }
+.faiscas g:nth-child(2) path { animation-delay: -.9s; }
+.faiscas g:nth-child(3) path { animation-delay: -1.7s; }
+.rosma .protagonista { animation: vibrar-f .5s linear; }
+
+.rabia { animation: rabiar .5s ease-in-out infinite alternate; }
+.marcha { animation: marchar-a 5s ease-in-out infinite alternate; }
+
+.z1 .zas-1, .z2 .zas-2, .z3 .zas-3 { animation: zas .62s ease-out; }
+.c-nada .faiscas path { animation: faiscar 1.6s linear infinite; }
+
+.nada-p { animation: nadar 5s ease-in-out infinite; }
+.bebe .despois.tarde { animation: beber .3s ease-in-out 3; }
+.hipa .hipo { animation: hipar .55s ease-out; }
+.c-reves.xa .hip-l { animation: hip-hip 2.4s ease-out infinite; }
+.c-reves.xa .hipo { animation: hipar-s 2.4s ease-out infinite; }
+
+.polbo-5 { animation: flotar-n 3.4s ease-in-out infinite alternate; }
+.c-tirita .posta { animation: pegar .4s cubic-bezier(.3, 1.6, .5, 1); }
+.doe-moito .doe { animation: latexar .16s ease-in-out 6 alternate; }
+
+.c-pregunta .treme-n { transform-origin: 0 0; }
+.c-pregunta.xa .treme-n { animation: vibrar .15s linear infinite alternate; }
+.bagoa { animation: caer-b 2.6s ease-in infinite; }
+
+.raios { animation: xirar-r 90s linear infinite; transform-origin: 600px 420px; }
+.c-trono:not(.feito) .preme { animation: vibrar .12s linear infinite alternate; }
+.c-trono.xa .estoupa { animation: aparecer .16s ease-out both; }
+.c-trono:is(.xa, .outra) .berro { animation: berrar-n .7s cubic-bezier(.16, 1.3, .3, 1) both; transform-box: view-box; transform-origin: 600px 480px; }
+.c-trono.xa .voa { animation: saltar-v .8s cubic-bezier(.2, 1.3, .4, 1) both; }
+.voa.v-2 { animation-delay: .07s; }
+.voa.v-3 { animation-delay: .14s; }
+
+.c-pe:is(.xa, .feito:not(.vai)) .ri-n { animation: rir .34s ease-in-out infinite alternate; }
+.c-pe:is(.xa, .feito:not(.vai)) .ri-a { animation: rir .3s -.1s ease-in-out infinite alternate; }
+.chega { animation: marchar-a 3.6s ease-in-out infinite alternate; }
+.chove { animation: chover 1.1s linear infinite; }
+.chove.d1 { animation-delay: -.3s; }
+.chove.d2 { animation-delay: -.58s; }
+.chove.d3 { animation-delay: -.84s; }
+
+.con-conto .c-fin .b-nube .asomado { --de: translateX(-255px); }
+.con-conto .c-fin .b-nena .asomado { --de: translateX(175px); animation-delay: .35s; }
+.con-conto .c-fin .b-avion .asomado { --de: translate(330px, -40px); animation-delay: .7s; }
+.con-conto .c-fin .b-polbo .asomado { --de: translateY(155px); animation-delay: 1.05s; }
+.con-conto .c-fin .b-cangrexo .asomado { --de: translateY(108px); animation-delay: 1.4s; }
+.con-conto .c-fin .b-ovella .asomado { --de: translate(160px, 115px); animation-delay: 1.75s; }
+
+@keyframes flotar-n { from { transform: translateY(-5px); } to { transform: translateY(6px); } }
+@keyframes rosmar { 0%, 62%, 100% { transform: none; } 68% { transform: scale(1.12) rotate(7deg); } 76% { transform: scale(1.04) rotate(-8deg); } 84% { transform: scale(1.12) rotate(6deg); } 92% { transform: scale(1.03) rotate(-3deg); } }
+@keyframes roncar { 0%, 100% { transform: none; } 50% { transform: scale(1.02, 1.07); } }
+@keyframes calafrio { 0%, 86%, 100% { transform: none; } 89% { transform: translateX(-3px) rotate(-1.5deg); } 92% { transform: translateX(3px) rotate(1.5deg); } 95% { transform: translateX(-2px); } }
+@keyframes latexar { from { opacity: .25; } to { opacity: 1; } }
+@keyframes vibrar { from { transform: translate(-1.4px, .8px); } to { transform: translate(1.4px, -1px); } }
+@keyframes vibrar-f { 0%, 100% { transform: none; } 15%, 45%, 75% { transform: translateX(-6px) rotate(-.8deg); } 30%, 60%, 90% { transform: translateX(6px) rotate(.8deg); } }
+@keyframes abanear-r { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+@keyframes helice { from { transform: scaleY(1); } to { transform: scaleY(.3); } }
+@keyframes tronar-r { 0%, 88%, 100% { transform: rotate(-3deg); } 90% { transform: rotate(-6deg) scale(1.05); } 92% { transform: rotate(1deg) scale(1.05); } 94% { transform: rotate(-5deg) scale(1.03); } 96% { transform: rotate(-1deg); } }
+@keyframes faiscar { 0%, 100% { opacity: 1; } 40%, 56% { opacity: 1; } 46% { opacity: .1; } 52% { opacity: .9; } 70%, 84% { opacity: 0; } }
+@keyframes rabiar { from { transform: rotate(-6deg) scale(.97); } to { transform: rotate(6deg) scale(1.05); } }
+@keyframes marchar-a { from { transform: translate(-6px, 4px); } to { transform: translate(9px, -4px); } }
+@keyframes zas { 0% { opacity: 0; } 8%, 24% { opacity: 1; } 32% { opacity: .1; } 42%, 70% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes nadar { 0%, 100% { transform: translateX(-16px); } 48% { transform: translateX(16px); } 50% { transform: translateX(16px) scaleX(-1); } 98% { transform: translateX(-16px) scaleX(-1); } }
+@keyframes beber { 50% { transform: translateY(3px); } }
+@keyframes hipar { 0%, 100% { transform: none; } 22% { transform: translateY(-7px) scale(1.07, .9); } 48% { transform: translateY(24px) scale(.95, 1.08); } 78% { transform: translateY(-3px) scale(1.04, .96); } }
+@keyframes hipar-s { 0%, 26%, 100% { transform: none; } 6% { transform: translateY(-7px) scale(1.06, .92); } 13% { transform: translateY(22px) scale(.95, 1.08); } 20% { transform: translateY(-3px) scale(1.03, .97); } }
+@keyframes hip-hip { 0% { opacity: 0; } 8%, 60% { opacity: 1; } 76%, 100% { opacity: 0; } }
+@keyframes pegar { from { opacity: .4; } to { opacity: 1; } }
+@keyframes caer-b { 0% { opacity: 0; transform: translateY(-8px); } 25%, 60% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(54px); } }
+@keyframes xirar-r { to { transform: rotate(360deg); } }
+@keyframes berrar-n { 0% { opacity: 0; transform: scale(.05); } 30% { opacity: 1; } 65% { transform: scale(1.08); } 100% { opacity: 1; transform: none; } }
+@keyframes saltar-v { 0% { opacity: 0; transform: scale(.1) rotate(-160deg); } 40% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+@keyframes rir { from { transform: translateY(3px) scale(1.015, .985); } to { transform: translateY(-5px) scale(.99, 1.015); } }
+@keyframes chover { 0% { opacity: 0; transform: translateY(-34px); } 25%, 75% { opacity: 1; } 100% { opacity: 0; transform: translateY(40px); } }

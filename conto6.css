@@ -1,0 +1,100 @@
+/* ---------- O dinosauro que non cabía no conto: cores, estados e movemento. O álbum está en libro.css ---------- */
+
+.c-cuberta { --fondo: #98a65f; --letra: var(--tinta); }
+.c-arbore { --fondo: #e6ebcb; }
+.c-tobogan { --fondo: #f9ddbe; }
+.c-monte { --fondo: #f7cdb8; }
+.c-ponte { --fondo: #d3e8e0; }
+.c-ollos { --fondo: #f6e4b4; }
+.c-estira { --fondo: #d9dcb4; }
+.c-dobra { --fondo: #f3d9c4; }
+.c-lonxe { --fondo: #cfe6df; }
+.c-nai { --fondo: #f8dcc6; }
+
+/* O rótulo: a palabra non cabe na súa etiqueta, e o conto é un libriño */
+.rotulo h1 b { position: relative; z-index: 0; display: inline-block; margin: .06em 0 .1em .08em; font-weight: inherit; font-size: 1.12em; line-height: 1; letter-spacing: -.01em; }
+.rotulo h1 b::before { content: ""; position: absolute; z-index: -1; inset: .1em .62em .02em; border-radius: .12em; background: var(--nata); transform: rotate(-1.6deg); }
+.rotulo h1 i { position: relative; display: inline-block; margin-left: .06em; padding: .1em .3em .14em .36em; border-radius: .06em .14em .14em .06em; background: linear-gradient(90deg, #2f666c .13em, #3f7f83 .13em); color: var(--nata); font-size: .62em; font-style: normal; line-height: 1; vertical-align: .1em; transform: rotate(-3deg); }
+@media (min-width: 901px) and (min-height: 461px) { .rotulo h1 { font-size: clamp(2.3rem, 4.5vw, 4.7rem); } }
+
+/* Nun móbil deitado, o crédito cae sobre a herba: vai na súa etiqueta */
+@media (max-height: 460px) { .rotulo .con-ia:not([hidden]) { flex: none; padding: 3px 12px; border-radius: 99px; background: var(--nata); } }
+
+/* O progreso: un dinosauriño que vai paseando */
+.dinosauriño { position: absolute; left: calc(10px + var(--p) / 2 + var(--n, 0) * (100% - 20px - var(--p)) / var(--ultimo, 10)); bottom: 4px; width: 36px; height: 21px; margin-left: -18px; overflow: visible; transition: left .5s cubic-bezier(.4, 0, .3, 1); }
+.puntos i.lida { background: #8f9d5a; }
+
+/* A última páxina: todos arredor do sitio dunha pata */
+.beira { --e: .62; }
+.con-conto .beira { --e: 1; }
+.b-cria { left: 0; bottom: 0; height: 40vmin; height: calc(62cqmin * var(--e)); aspect-ratio: 220 / 300; }
+.b-nai { right: 15%; top: 0; height: 26vmin; height: calc(40cqmin * var(--e)); aspect-ratio: 240 / 150; }
+.b-rabo { right: 0; bottom: 0; height: 24vmin; height: calc(36cqmin * var(--e)); aspect-ratio: 200 / 230; }
+.b-nena { left: 29%; bottom: 0; height: 17vmin; height: calc(26cqmin * var(--e)); aspect-ratio: 110 / 118; }
+.b-cangrexo { right: 24%; bottom: 0; height: 11vmin; height: calc(16cqmin * var(--e)); aspect-ratio: 132 / 88; }
+@container (max-aspect-ratio: 13 / 10) {
+  .con-conto .b-cria { height: 48cqmin; }
+  .con-conto .b-nai { right: 21%; height: 32cqmin; }
+  .con-conto .b-rabo { height: 28cqmin; }
+  .con-conto .b-nena { left: 40%; height: 24cqmin; }
+  .con-conto .b-cangrexo { left: 8%; right: auto; top: 0; bottom: auto; height: 15cqmin; transform: rotate(180deg); }
+}
+
+/* ---------- Estados ---------- */
+.son { opacity: 0; }
+/* .tarde: o que non cambia co xesto, senón cando conto6.js pon .xa */
+.vai:not(.xa) .despois.tarde { display: none; }
+.vai:not(.xa) .antes.tarde { display: inline; }
+.c-monte.vai:not(.xa) .berro, .c-ponte.vai:not(.xa) .berro { display: none; }
+.con-conto .paxina:is(.c-tobogan, .c-estira, .c-dobra, .c-lonxe):not(.feito) .lamina { touch-action: none; cursor: grab; }
+.con-conto .c-estira:not(.feito) .lamina { cursor: ew-resize; }
+.con-conto .paxina.collendo:not(.feito) .lamina { cursor: grabbing; }
+
+/* O que ten na cara a nena mentres baixa e mentres cruza */
+.c-tobogan.vai:not(.xa) .nena .antes, .c-ponte.vai:not(.xa) .nena .antes { display: inline; }
+.c-tobogan.vai:not(.xa) .nena .despois, .c-ponte.vai:not(.xa) .nena .despois { display: none; }
+
+.p1 .r1, .p2 .r2, .p3 .r3 { display: none; }
+.c-dobra:not(.p3) .corda { display: none; }
+.corda { transform-box: fill-box; transform-origin: 50% 50%; }
+
+/* ---------- Movemento ---------- */
+.vixia { animation: abalar-d 3.4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+.saudo .protagonista { animation: asentir 1s ease-in-out; transform-box: fill-box; transform-origin: 90% 60%; }
+.saudo .vixia { animation: chouto-v 1s ease-in-out; }
+
+.empurra, .bota, .chouta-c, .salta-7, .anda-8, .cria { transform-box: fill-box; transform-origin: 50% 100%; }
+.treme { transform-origin: 0 0; }
+.c-nai .treme { transform-origin: 806px 650px; }
+.terremoto .debuxo { animation: sacudir-d .5s ease-out; }
+.panza { transform-origin: 600px 1000px; }
+.testa-5 { transform-origin: 940px 660px; }
+
+:is(.vai, .outra) .berro { animation: berrar-d .6s cubic-bezier(.2, 1.4, .4, 1) both; transform-box: fill-box; transform-origin: 50% 60%; }
+.alento circle { animation: alentar 2.8s ease-out infinite; }
+.alento circle:nth-child(2) { animation-delay: .25s; }
+.alento circle:nth-child(3) { animation-delay: .5s; }
+.zz { animation: soñar 2.8s ease-in-out infinite; }
+.zz.z2 { animation-delay: .7s; }
+
+.respira { transform-origin: 606px 652px; }
+.c-dobra.xa .respira { animation: inchar .8s cubic-bezier(.2, 1.3, .4, 1) both; }
+.c-dobra.outra .respira { animation: respirar 1.1s ease-in-out; }
+.c-dobra.xa .cachos path { animation: voar-c .9s cubic-bezier(.1, .7, .3, 1) both; transform-box: view-box; }
+
+.con-conto .c-fin .b-cria .asomado { --de: translateX(-225px); }
+.con-conto .c-fin .b-nai .asomado { --de: translateY(-165px); animation-delay: .5s; }
+.con-conto .c-fin .b-rabo .asomado { --de: translateX(205px); animation-delay: .9s; }
+.con-conto .c-fin .b-nena .asomado { --de: translateY(125px); animation-delay: 1.3s; }
+.con-conto .c-fin .b-cangrexo .asomado { --de: translateY(95px); animation-delay: 1.7s; }
+
+@keyframes abalar-d { from { transform: rotate(-3deg); } to { transform: rotate(4deg); } }
+@keyframes asentir { 0%, 100% { transform: none; } 30% { transform: rotate(-3.4deg); } 65% { transform: rotate(2deg); } }
+@keyframes chouto-v { 0%, 100% { transform: none; } 30% { transform: translateY(-34px) rotate(-10deg); } 60% { transform: scale(1.1, .86); } }
+@keyframes sacudir-d { 0%, 100% { transform: none; } 20% { transform: translateY(9px); } 45% { transform: translateY(-6px); } 70% { transform: translateY(3px); } }
+@keyframes berrar-d { 0% { opacity: 0; transform: scale(.2) rotate(-14deg); } 55% { opacity: 1; transform: scale(1.12) rotate(3deg); } 100% { opacity: 1; transform: none; } }
+@keyframes alentar { 0% { opacity: 0; transform: translate(14px, 8px); } 30% { opacity: .85; } 100% { opacity: 0; transform: translate(-22px, -20px); } }
+@keyframes soñar { 0% { opacity: 0; transform: translateY(10px); } 35%, 65% { opacity: 1; } 100% { opacity: 0; transform: translateY(-18px); } }
+@keyframes inchar { 0% { transform: scale(.72, .6); } 55% { transform: scale(1.05, 1.06); } 100% { transform: none; } }
+@keyframes respirar { 0%, 100% { transform: none; } 45% { transform: scale(1.03, 1.05); } }
+@keyframes voar-c { from { opacity: 0; translate: 0 120px; } to { opacity: 1; translate: 0 0; } }

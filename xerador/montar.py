@@ -1,4 +1,4 @@
-"""Monta as 28 páxinas de Miudiños a partir das escenas e dos textos."""
+"""Monta as 48 páxinas de Miudiños a partir das escenas e dos textos."""
 import json
 import re
 from functools import partial
@@ -19,7 +19,7 @@ REPO = AQUI.parent
 BASE = 'https://www.xn--miudios-8za.gal/'
 MAPA = 'https://www.google.com/maps/search/?api=1&amp;query=42.9564872,-9.1886793'
 INSTA = 'https://www.instagram.com/miudinos.cee/'
-V = '11'
+V = '12'
 
 FICH = {
     'inicio': ('index.html', 'es.html'),
@@ -365,8 +365,9 @@ def inicio(l):
         <p class="porque">{l('Unha caixa non trae instrucións. Por iso nos gusta deixar tempo para o xogo libre, tamén nas tardes de obradoiro.', 'Una caja no trae instrucciones. Por eso nos gusta dejar tiempo para el juego libre, también en las tardes de taller.')}</p>
         <p><a href="{l.url('espazo')}">{l('Así xogamos en Miudiños', 'Así jugamos en Miudiños')}</a></p>
         <div class="os-contos">
-          <h3>{l('Cinco contos para ler xuntos', 'Cinco cuentos para leer juntos')}</h3>
-          <ul>{''.join(f'<li><a class="ao-conto" href="{l.url(q)}">{c["mini"]()}{l(*c["titulo"])}</a></li>' for q, c in CONTOS.items())}</ul>
+          <h3>{l('Quince contos para ler xuntos', 'Quince cuentos para leer juntos')}</h3>
+          <ul>{''.join(f'<li><a class="ao-conto" href="{l.url(q)}">{c["mini"]()}{l(*c["titulo"])}</a></li>' for q, c in list(CONTOS.items())[:-6:-1])}</ul>
+          <p><a href="{l.url('contos')}">{l('Ver os quince contos', 'Ver los quince cuentos')}</a></p>
         </div>
       </div>
     </div>
@@ -403,7 +404,7 @@ def espazo(l):
     ))
     onde = ((44, 136, 120, 66), (228, 334, 92, 62), (62, 162, 104, 62), (126, 138, 120, 66), (158, 330, 104, 68))
     pct = lambda x, y, w, h: f'left:{x / 4:.1f}%;top:{y / 4.32:.1f}%;width:{w / 4:.1f}%;height:{h / 4.32:.1f}%'
-    ler = f'<p>{l("Ler un agora:", "Leer uno ahora:")}</p><ul class="contos-ler">' + ''.join(f'<li><a href="{l.url(q)}">{l(*c["titulo"])}</a></li>' for q, c in CONTOS.items()) + '</ul>'
+    ler = f'<p>{l("Ler un agora:", "Leer uno ahora:")}</p><ul class="contos-ler">' + ''.join(f'<li><a href="{l.url(q)}">{l(*c["titulo"])}</a></li>' for q, c in list(CONTOS.items())[:-6:-1]) + f'<li><a href="{l.url("contos")}">{l("Ver todos os contos", "Ver todos los cuentos")}</a></li></ul>'
     sala = ''.join(f'\n      <li{ancora}><div class="cadro">{s}<button class="cazar" type="button" style="{pct(*o)}" data-di="{g}" aria-label="{l("Gaivota", "Gaviota")}" hidden></button></div><div class="lenda-recuncho"><h2>{a}</h2><p>{b}</p>{lig}</div></li>' for s, (a, b), g, o, lig, ancora in zip(E.recunchos(), textos, gaivota, onde, (ler, '', '', '', ''), (' id="contos"', '', '', '', '')))
     xeito = l((
         ('Poder escoller', 'Os contos, as pezas e os xoguetes están ao seu alcance. Así poden decidir por onde comezar e onde gardar cada cousa ao rematar.'),
@@ -733,7 +734,7 @@ def contos(l):
     return f'''  <section class="estante" aria-labelledby="t-contos">
     <div class="ancho">
       <h1 id="t-contos">{l('Que conto abrimos?', '¿Qué cuento abrimos?')}</h1>
-      <p class="guia">{l('Son para ler xuntos. Podedes tocar os debuxos e pedirlle a Inés que volos lea.', 'Son para leer juntos. Podéis tocar los dibujos y pedirle a Inés que os los lea.')}</p>
+      <p class="guia">{l('Son para ler xuntos. Podedes tocar os debuxos e, nos que levan altofalante, pedirlle a Inés que volos lea.', 'Son para leer juntos. Podéis tocar los dibujos y, en los que llevan altavoz, pedirle a Inés que os los lea.')}</p>
       <ul class="libros">{libros}
       </ul>
     </div>
@@ -745,7 +746,7 @@ def paxina_conto(p, l):
     # ao rematar, cada conto convida ao seguinte; o último, ao primeiro
     orde = list(CONTOS)
     outro = orde[(orde.index(p) + 1) % len(orde)]
-    return libro(l, CONTOS[p], parar(l, False), CONTOS[outro], l.url(outro), f'voz/{p}-{l.lang}/#.mp3?v={V}')
+    return libro(l, CONTOS[p], parar(l, False), CONTOS[outro], l.url(outro), f'voz/{p}-{l.lang}/#.mp3?v={V}' if (REPO / 'voz' / f'{p}-{l.lang}').is_dir() else '')
 
 
 if __name__ == '__main__':

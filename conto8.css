@@ -1,0 +1,156 @@
+/* ---------- O caracol que gañou a carreira: cores, estados e movemento. O álbum está en libro.css ---------- */
+
+.c-cuberta { --fondo: #e8cf5a; --letra: var(--tinta); }
+.c-saida, .c-lina { --fondo: #f6e6a2; }
+.c-pensa { --fondo: #eef0bd; }
+.c-arranca { --fondo: #f7e08c; }
+.c-sauda { --fondo: #dfe9b6; }
+.c-noite { --fondo: #1b3560; }
+.c-estacions { --fondo: #d9ecc6; }
+.c-foto { --fondo: #f3b99c; }
+.c-podio { --fondo: #f8dc97; }
+
+/* O rótulo: a carreira vai lanzada, coas súas raias de velocidade */
+.rotulo h1 b { position: relative; display: inline-block; margin-left: .62em; color: #a8432a; font-weight: inherit; transform: skewX(-13deg); }
+.rotulo h1 b::before { content: ""; position: absolute; right: calc(100% + .1em); top: .3em; width: .5em; height: .62em; background: linear-gradient(#a8432a 0 0) 100% 0 / 60% .09em no-repeat, linear-gradient(#a8432a 0 0) 100% 50% / 100% .09em no-repeat, linear-gradient(#a8432a 0 0) 100% 100% / 44% .09em no-repeat; }
+@media (min-width: 901px) and (min-height: 461px) { .rotulo h1 { font-size: clamp(2.4rem, 4.7vw, 4.9rem); } }
+
+/* Nun móbil deitado, o crédito cae sobre a herba: vai na súa etiqueta */
+@media (max-height: 460px) { .rotulo .con-ia:not([hidden]) { flex: none; padding: 3px 12px; border-radius: 99px; background: var(--nata); } }
+
+/* O progreso: un caracoliño que vai deixando rastro */
+.caracoliño { position: absolute; left: calc(10px + var(--p) / 2 + var(--n, 0) * (100% - 20px - var(--p)) / var(--ultimo, 10)); bottom: 4px; width: 38px; height: 21px; margin-left: -19px; overflow: visible; transition: left 1.6s linear; }
+.puntos i.lida { background: #d9bb3c; }
+
+/* A última páxina: todos asomados arredor dunha meta baleira */
+.beira { --e: .62; }
+.con-conto .beira { --e: 1; }
+.b-caracol { left: 0; bottom: 0; height: 36vmin; height: calc(56cqmin * var(--e)); aspect-ratio: 226 / 270; }
+.b-lebre { right: 0; bottom: 0; height: 32vmin; height: calc(48cqmin * var(--e)); aspect-ratio: 190 / 216; }
+.b-brais { right: 19%; bottom: 0; height: 27vmin; height: calc(38cqmin * var(--e)); aspect-ratio: 190 / 226; }
+.b-gaivota { right: 24%; top: 0; height: 16vmin; height: calc(22cqmin * var(--e)); aspect-ratio: 180 / 124; transform: scaleX(-1); }
+.b-can { left: 26%; bottom: 0; height: 18vmin; height: calc(26cqmin * var(--e)); aspect-ratio: 180 / 150; }
+.b-pedra { left: 21%; top: 0; height: 11vmin; height: calc(14cqmin * var(--e)); aspect-ratio: 150 / 92; transform: rotate(180deg); }
+@container (max-aspect-ratio: 13 / 10) {
+  .con-conto .b-caracol { height: 44cqmin; }
+  .con-conto .b-lebre { height: 36cqmin; }
+  .con-conto .b-brais { right: 2%; bottom: 40cqmin; height: 27cqmin; }
+  .con-conto .b-gaivota { right: 16%; height: 20cqmin; }
+  .con-conto .b-can { left: 37%; height: 21cqmin; }
+  .con-conto .b-pedra { left: 10%; height: 13cqmin; }
+}
+
+/* ---------- Estados ---------- */
+.son { opacity: 0; }
+/* .tarde: o que non cambia co xesto, senón cando conto8.js pon .xa */
+.vai:not(.xa) .despois.tarde { display: none; }
+.vai:not(.xa) .antes.tarde { display: inline; }
+.vai:not(.xa) .nube-po.despois, .vai:not(.xa) .berro { display: none; }
+.con-conto .paxina:is(.c-saida, .c-arranca, .c-estacions, .c-lina):not(.feito) .lamina { touch-action: none; cursor: grab; }
+.con-conto .paxina.collendo:not(.feito) .lamina { cursor: grabbing; }
+.con-conto .c-sauda:not(.feito) .maquina { cursor: pointer; }
+
+/* 1. A lebre estírase ao saír */
+.voando, .c-saida.xa .pousa { display: none; }
+.c-saida.xa .voando { display: inline; }
+
+/* 2. O pensamento */
+.b0, .b1, .b2, .b3 { transform-box: fill-box; transform-origin: 50% 50%; }
+.globo-p { transform-box: fill-box; transform-origin: 40% 90%; }
+.p1 .b0, .c-pensa:not(.p1) .b1, .p2 .b1, .c-pensa:not(.p2) .b2, .p3 .b2, .c-pensa:not(.p3) .b3 { display: none; }
+
+/* 3. As raias, só cando vai a toda */
+.c-arranca:not(.anda) .raias-3 { opacity: 0; }
+.raias-3 { transition: opacity .25s; }
+
+/* 4. A quen xa saudou */
+.despois-1, .v0 .antes-1 { display: none; }
+.v0 .despois-1 { display: inline; }
+.toupa-4 { transform: translateY(104px); transition: transform .6s cubic-bezier(.3, 1.5, .5, 1); }
+.v1 .toupa-4 { transform: none; }
+
+/* 5. A casa pousada no chan, co corpo dentro */
+.c-noite:is(.xa, .feito:not(.vai)) .casa-n { transform: translateY(22px); }
+
+/* 6. As estacións: e-1, e-2 e e-3 pónas conto8.js; sen el, a última */
+.est { opacity: 0; transition: opacity .7s; }
+.con-conto .c-estacions:not(.e-1) .e0, .con-conto .e-1:not(.e-2) .e1, .con-conto .e-2:not(.e-3) .e2, .e-3 .e3, html:not(.con-conto) .e3 { opacity: 1; }
+.vai-6 { transition: transform .9s ease-in-out; }
+
+/* 7. O tallo que se estira, coa súa sombra para que se vexa sobre o camiño */
+.tallo-7 { filter: drop-shadow(0 4px 0 #a87d45); }
+
+/* 8. A foto vaise revelando */
+.veo { transition: opacity .9s ease-in; }
+.p1 .v-1, .p2 .v-2, .p3 .v-3 { opacity: 0; }
+
+/* 9. A tarde que cae */
+.cae-n { opacity: 0; transition: opacity 1.4s; }
+.p2 .n1, .p3 .n2 { opacity: 1; }
+.sol-9 { transform: translate(720px, 270px); transition: transform 1.5s ease-in-out; }
+.p1 .sol-9 { transform: translate(770px, 340px); }
+.p2 .sol-9 { transform: translate(800px, 430px); }
+.p3 .sol-9 { transform: translate(810px, 560px); }
+
+/* ---------- Movemento ---------- */
+.cara-k { transform-origin: 104px -90px; animation: antenas 4.6s ease-in-out infinite; }
+.corpo-k { transform-origin: -60px 0; }
+.casa-k { transform-origin: -26px -24px; }
+.estira-k .corpo-k { animation: estirar-k 1s ease-in-out; }
+.estira-k .casa-k { animation: abanear-k 1s ease-in-out; }
+.anda .corpo-k { animation: arrastrar-k .7s ease-in-out infinite; }
+.anda .casa-k { animation: abanear-k .7s ease-in-out infinite; }
+.anda .raias-3 path { animation: raias .4s linear infinite alternate; }
+
+.c-saida:not(.feito) .corredor, .c-lina:not(.feito) .corredor { animation: impaciente .5s ease-in-out infinite alternate; }
+.c-saida:not(.feito) .corredor.v, .c-lina .corredor.v, .voa-9 { animation: planear 1.5s ease-in-out infinite alternate; }
+.c-saida.xa .corredor { animation: trotar-k .2s ease-in-out infinite alternate; }
+.xa .nube-po circle { transform-box: fill-box; transform-origin: 50% 80%; animation: levantar-po .7s ease-out both; }
+.xa .berro { animation: berrar-k .62s cubic-bezier(.2, 1.4, .4, 1) both; transform-box: fill-box; transform-origin: 50% 70%; }
+.tea { transform-origin: 0 -90px; animation: ondear 1.4s ease-in-out infinite alternate; }
+.c-pensa .globo-p { animation: planear 2.8s ease-in-out infinite alternate; }
+
+.ola-1 .bota-1 { animation: choutar-k .42s ease-in-out 2; }
+.ola-1 .f2 { animation-delay: .12s; }
+.ola-1 .f3 { animation-delay: .24s; }
+.man-t { transform-box: fill-box; transform-origin: 50% 100%; }
+.ola-2 .man-t { animation: saudar .4s .5s ease-in-out 3 alternate; }
+
+.corpo-n { transform-origin: -26px -40px; }
+.fulgor { animation: latexar-k 3.6s ease-in-out infinite alternate; }
+.fume-n circle { animation: planear 2.6s ease-in-out infinite alternate; }
+.xa .casa-n > g, .ronca .casa-n > g { animation: roncar 3.6s ease-in-out infinite; transform-origin: -26px 0; }
+
+.neva { animation: nevar 7s linear infinite; }
+.voan { animation: planear 2.4s ease-in-out infinite alternate; }
+.con-conto .e-1:not(.e-2) .cae-6.e1, .con-conto .e-2:not(.e-3) .cae-6.e2 { animation: pousar .9s cubic-bezier(.4, 0, .6, 1) both; }
+.nace-6 { transform-origin: -4px -188px; }
+.con-conto .e-3 .nace-6 { animation: nacer 1.1s .2s cubic-bezier(.3, 1.5, .5, 1) both; }
+
+.troula .troula-n, .troula .troula-l { animation: choutar-k .46s ease-in-out 2; }
+
+.con-conto .c-fin .b-caracol .asomado { --de: translateX(-232px); animation-duration: 3.4s; animation-timing-function: ease-out; }
+.con-conto .c-fin .b-lebre .asomado { --de: translateX(200px); }
+.con-conto .c-fin .b-brais .asomado { --de: translateY(230px); animation-delay: .5s; }
+.con-conto .c-fin .b-can .asomado { --de: translateY(156px); animation-delay: .8s; }
+.con-conto .c-fin .b-gaivota .asomado { --de: translateY(-130px); animation-delay: 1.1s; }
+.con-conto .c-fin .b-pedra .asomado { --de: translateY(96px); animation-delay: 1.6s; }
+
+@keyframes antenas { 0%, 70%, 100% { transform: none; } 80% { transform: rotate(-1.6deg); } 90% { transform: rotate(1.4deg); } }
+@keyframes estirar-k { 0%, 100% { transform: none; } 35% { transform: scale(1.09, .95); } 65% { transform: scale(.96, 1.04); } }
+@keyframes abanear-k { 0%, 100% { transform: none; } 30% { transform: rotate(-3deg); } 65% { transform: rotate(2.4deg); } }
+@keyframes arrastrar-k { 0%, 100% { transform: none; } 50% { transform: scale(1.05, .97); } }
+@keyframes raias { from { transform: translateX(8px); } to { transform: translateX(-12px); } }
+@keyframes impaciente { from { transform: none; } to { transform: translate(3px, -3px); } }
+@keyframes planear { from { transform: translateY(5px); } to { transform: translateY(-7px); } }
+@keyframes trotar-k { from { transform: translateY(3px) rotate(1deg); } to { transform: translateY(-14px) rotate(-3deg); } }
+@keyframes levantar-po { 0% { opacity: 0; transform: translate(-30px, 14px) scale(.2); } 45% { opacity: 1; } 100% { transform: none; } }
+@keyframes berrar-k { 0% { opacity: 0; transform: scale(.2) rotate(-14deg); } 55% { opacity: 1; transform: scale(1.14) rotate(3deg); } 100% { opacity: 1; transform: none; } }
+@keyframes ondear { from { transform: skewY(-3deg); } to { transform: skewY(4deg); } }
+@keyframes choutar-k { 0%, 100% { transform: none; } 45% { transform: translateY(-14px); } }
+@keyframes saudar { from { transform: rotate(-16deg); } to { transform: rotate(22deg); } }
+@keyframes latexar-k { from { opacity: .7; } to { opacity: 1; } }
+@keyframes roncar { 0%, 100% { transform: none; } 50% { transform: scale(1.015, 1.03); } }
+@keyframes nevar { from { transform: translate(14px, -60px); } to { transform: translate(-14px, 60px); } }
+@keyframes pousar { from { opacity: 0; transform: translateY(-90px); } 60% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes nacer { from { transform: scale(.05); } to { transform: none; } }

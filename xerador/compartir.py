@@ -34,12 +34,15 @@ def encadre(lamina, esquerda):
 for p, conto in M.CONTOS.items():
     for i in (0, 1):
         l = M.L(i)
+        subtitulo = f"<p>{l(*conto['subtitulo'])}</p>"
+        novo = int(p[5:] or 1) > 5  # desde o sexto, só o título: o subtítulo caía enriba do debuxo
+        subtitulo = '' if novo else subtitulo
         # no navegador, as letras que medran ponas conto2.js
         rotulo = re.sub(r'<b>(medrar|crecer)</b>', lambda m: '<b class="medra">' + ''.join(f'<i style="--k:{k}">{x}</i>' for k, x in enumerate(m[1])) + '</b>', l(*conto['rotulo']))
         (M.AQUI / f'compartir-{p}-{l.lang}.html').write_text(f'''<!DOCTYPE html><html class="con-conto"><head><meta charset="utf-8">
 <link rel="stylesheet" href="../miudinos.css"><link rel="stylesheet" href="../libro.css"><link rel="stylesheet" href="../{p}.css"><style>
 *{{animation:none!important}} body{{width:1200px;height:630px;padding:0;overflow:hidden}} .libro,.paxina.c-cuberta{{position:relative!important;width:1200px;height:630px!important}}
-.con-conto .c-cuberta .rotulo{{position:absolute;left:56px;top:0;height:630px;width:560px;padding:0 0 {88 if p == 'conto5' else 10}px;justify-content:center}} .flores{{display:none}} .rotulo h1{{font-size:74px}} .rotulo p{{font-size:25px;margin-top:24px}}
+.con-conto .c-cuberta .rotulo{{position:absolute;left:56px;top:0;height:630px;width:560px;padding:0 0 {88 if p == 'conto5' else 10}px;justify-content:center}} .flores{{display:none}} .rotulo h1{{font-size:{66 if novo else 74}px}} .rotulo p{{font-size:25px;margin-top:24px}}
 .rotulo img{{height:128px;padding:12px 20px;border-radius:20px;background:var(--papel);margin-bottom:34px}}</style></head>
 <body><section class="libro"><article class="paxina c-cuberta"><div class="lamina">{encadre(conto['lamina'](l, 0, ''), 470)}</div>
-<div class="rotulo"><img src="../images/miudinos-logo-transparente.webp" alt=""><h1>{rotulo}</h1><p>{l(*conto['subtitulo'])}</p></div></article></section></body></html>''')
+<div class="rotulo"><img src="../images/miudinos-logo-transparente.webp" alt=""><h1>{rotulo}</h1>{subtitulo}</div></article></section></body></html>''')

@@ -160,7 +160,17 @@ const PAGES = [
   ['conto2.html', 'conto2-es.html'],
   ['conto3.html', 'conto3-es.html'],
   ['conto4.html', 'conto4-es.html'],
-  ['conto5.html', 'conto5-es.html']
+  ['conto5.html', 'conto5-es.html'],
+  ['conto6.html', 'conto6-es.html'],
+  ['conto7.html', 'conto7-es.html'],
+  ['conto8.html', 'conto8-es.html'],
+  ['conto9.html', 'conto9-es.html'],
+  ['conto10.html', 'conto10-es.html'],
+  ['conto11.html', 'conto11-es.html'],
+  ['conto12.html', 'conto12-es.html'],
+  ['conto13.html', 'conto13-es.html'],
+  ['conto14.html', 'conto14-es.html'],
+  ['conto15.html', 'conto15-es.html']
 ];
 const ALL_PAGES = PAGES.flat();
 const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
@@ -500,6 +510,496 @@ const STORIES = [
         ['El último brrrum no está aquí. Hacedlo vosotros. ¿Quién lo dice más bajito?', 'Ya podéis apagar la pantalla.', 'Leer otra vez']
       ]
     ]
+  },
+  {
+    name: 'conto6',
+    files: ['conto6.html', 'conto6-es.html'],
+    title: ['O dinosauro que non cabía no conto', 'El dinosaurio que no cabía en el cuento'],
+    intro: ['Un conto para ler xuntos. Mirade ben, que vai por anacos.', 'Un cuento para leer juntos. Mirad bien, que va por trozos.'],
+    steps: [0, 3, 1, 3, 3, 2, 1, 3, 3, 3, 0],
+    pages: [
+      [
+        ['A nena e o cangrexo atoparon unha árbore moi rara.', 'Abanéaa', 'Non caeu ningunha mazá. A árbore cambiou de sitio.'],
+        ['La niña y el cangrejo encontraron un árbol muy raro.', 'Sacúdelo', 'No cayó ni una manzana. El árbol se cambió de sitio.']
+      ],
+      [
+        ['Máis alá había un tobogán longuísimo, sen escaleiras.', 'Baixa', 'Non facían falta: el mesmo te subía outra vez.'],
+        ['Más allá había un tobogán larguísimo, sin escaleras.', 'Baja', 'No hacían falta: él mismo te subía otra vez.']
+      ],
+      [
+        ['Merendaron no alto dun monte redondo e brando.', 'Merenda', 'GRRRUM! O monte tamén tiña fame.'],
+        ['Merendaron en lo alto de un monte redondo y blando.', 'Merienda', '¡GRRRUM! El monte también tenía hambre.']
+      ],
+      [
+        ['Para cruzar o río había unha ponte. Moi alta, moi longa.', 'Cruza', 'A ponte botouse a rir. Tiña cóxegas.'],
+        ['Para cruzar el río había un puente. Muy alto, muy largo.', 'Cruza', 'El puente se echó a reír. Tenía cosquillas.']
+      ],
+      [
+        ['E onde remataba a ponte había dous ollos pechados.', 'Espértaos', '—A árbore era eu —dixo o dinosauro—. E o tobogán. E o monte.'],
+        ['Y donde terminaba el puente había dos ojos cerrados.', 'Despiértalos', '—El árbol era yo —dijo el dinosaurio—. Y el tobogán. Y el monte.']
+      ],
+      [
+        ['Quería saír enteiro no conto, pero na páxina non cabía.', 'Estira a páxina', 'Crac! Só lle coubo un dedo máis.'],
+        ['Quería salir entero en el cuento, pero no cabía en la página.', 'Estira la página', '¡Crac! Solo le cupo un dedo más.']
+      ],
+      [
+        ['Probaron a dobralo. El aguantaba a respiración.', 'Dóbrao', 'Case coubo. Pero tivo que respirar.'],
+        ['Probaron a doblarlo. Él aguantaba la respiración.', 'Dóblalo', 'Casi cupo. Pero tuvo que respirar.']
+      ],
+      [
+        ['Entón a nena tivo unha idea: miralo desde moi lonxe.', 'Afástate', 'De lonxe cabía enteiro, do fociño ata o rabo.'],
+        ['Entonces la niña tuvo una idea: mirarlo desde muy lejos.', 'Aléjate', 'De lejos cabía entero, del hocico a la cola.']
+      ],
+      [
+        ['E ao seu lado había outra árbore moi rara.', 'Abanéaa', 'Era a pata da súa nai. El era o pequeno da casa.'],
+        ['Y a su lado había otro árbol muy raro.', 'Sacúdelo', 'Era la pata de su madre. Él era el pequeño de la casa.']
+      ],
+      [
+        ['A última pata non está aquí: tampouco cabía. Buscádea vós. Quen atopa algo que non caiba na casa?', 'Xa podedes apagar a pantalla.', 'Ler outra vez'],
+        ['La última pata no está aquí: tampoco cabía. Buscadla vosotros. ¿Quién encuentra algo que no quepa en casa?', 'Ya podéis apagar la pantalla.', 'Leer otra vez']
+      ]
+    ]
+  },
+  {
+    name: 'conto7',
+    files: ['conto7.html', 'conto7-es.html'],
+    title: ['O tapón que sostiña o mar', 'El tapón que sujetaba el mar'],
+    intro: ['Un conto para ler xuntos. Mellor non tirar da cadea.', 'Un cuento para leer juntos. Mejor no tirar de la cadena.'],
+    steps: [0, 3, 1, 3, 3, 3, 3, 1, 1, 2, 0],
+    pages: [
+      [
+        ['Na praia asomaba unha cadea. Non había que tirar dela.', 'Tira', 'Era un tapón. Glu, glu, glu…'],
+        ['En la playa asomaba una cadena. No había que tirar de ella.', 'Tira', 'Era un tapón. Glu, glu, glu…']
+      ],
+      [
+        ['E o mar empezou a baixar, coma a auga da bañeira.', 'Baixa o mar', 'As barcas deitáronse. O polbo quedou todo despeiteado.'],
+        ['Y el mar empezó a bajar, como el agua de la bañera.', 'Baja el mar', 'Las barcas se tumbaron. El pulpo se quedó todo despeinado.']
+      ],
+      [
+        ['Que ben se camiñaba polo fondo do mar!', 'Un zapato. Do outro, nin rastro.', 'Unha teteira, con veciño.', 'Un cangrexo. Mellor non espertalo.', 'Mira que hai', 'Había de todo. Só faltaba o mar.'],
+        ['¡Qué bien se andaba por el fondo del mar!', 'Un zapato. Del otro, ni rastro.', 'Una tetera, con vecino.', 'Un cangrejo. Mejor no despertarlo.', 'Mira qué hay', 'Había de todo. Solo faltaba el mar.']
+      ],
+      [
+        ['A balea pequena quedara nunha poza. Moi digna.', 'Pídelle un chorro', 'Plic. Non había auga para máis.'],
+        ['La ballena pequeña se había quedado en un charco. Muy digna.', 'Pídele un chorro', 'Plic. No había agua para más.']
+      ],
+      [
+        ['—Que alguén poña o tapón —dixo o polbo—. Onde está o burato?', 'Búscao', 'Debaixo del. Levaba todo o día sentado enriba.'],
+        ['—Que alguien ponga el tapón —dijo el pulpo—. ¿Dónde está el agujero?', 'Búscalo', 'Debajo de él. Llevaba todo el día sentado encima.']
+      ],
+      [
+        ['E o tapón? Ninguén o atopaba. Probaron con outros.', 'A estrela tiña cóxegas.', 'O caldeiro saíu voando.', 'A sandía… glup.', 'Proba tapóns', 'A gaivota miraba, co seu sombreiro novo.'],
+        ['¿Y el tapón? Nadie lo encontraba. Probaron con otros.', 'La estrella tenía cosquillas.', 'El cubo salió volando.', 'La sandía… glup.', 'Prueba tapones', 'La gaviota miraba, con su sombrero nuevo.']
+      ],
+      [
+        ['Un sombreiro con cadea. Que raro.', 'Pono no seu sitio', 'Plop! A gaivota volveu quedar despeiteada.'],
+        ['Un sombrero con cadena. Qué raro.', 'Ponlo en su sitio', '¡Plop! La gaviota volvió a quedarse despeinada.']
+      ],
+      [
+        ['E o mar volveu subir, onda a onda.', 'Sube o mar', 'A balea botou un chorro enorme. Estábao gardando.'],
+        ['Y el mar volvió a subir, ola a ola.', 'Sube el mar', 'La ballena soltó un chorro enorme. Se lo estaba guardando.']
+      ],
+      [
+        ['Entón o cangrexo mirou o reloxo e bocexou.', 'Xira o reloxo', 'Quita o tapón e pono, dúas veces ao día. É o seu traballo. Nós chamámoslle marea.'],
+        ['Entonces el cangrejo miró el reloj y bostezó.', 'Gira el reloj', 'Quita el tapón y lo pone, dos veces al día. Es su trabajo. Nosotros lo llamamos marea.']
+      ],
+      [
+        ['O último tapón non está aquí. Buscádeo vós na bañeira. Quen o quita?', 'Xa podedes apagar a pantalla.', 'Ler outra vez'],
+        ['El último tapón no está aquí. Buscadlo vosotros en la bañera. ¿Quién lo quita?', 'Ya podéis apagar la pantalla.', 'Leer otra vez']
+      ]
+    ]
+  },
+  {
+    name: 'conto8',
+    files: ['conto8.html', 'conto8-es.html'],
+    title: ['O caracol que gañou a carreira', 'El caracol que ganó la carrera'],
+    intro: ['Un conto para ler xuntos. Sen présa ningunha.', 'Un cuento para leer juntos. Sin ninguna prisa.'],
+    steps: [0, 1, 3, 1, 3, 1, 3, 1, 3, 3, 0],
+    pages: [
+      [
+        ['Na liña de saída estaban todos. O caracol tamén.', 'Baixa a bandeira', 'Xa! Quedou o po. E o caracol.'],
+        ['En la línea de salida estaban todos. El caracol también.', 'Baja la bandera', '¡Ya! Quedó el polvo. Y el caracol.']
+      ],
+      [
+        ['O caracol aínda estaba a pensar con que pé empezar.', 'Axúdalle a escoller', 'Só tiña un. Pero quería acertar.'],
+        ['El caracol aún estaba pensando con qué pie empezar.', 'Ayúdale a elegir', 'Solo tenía uno. Pero quería acertar.']
+      ],
+      [
+        ['E arrancou. Ía a toda velocidade.', 'Vai con el', 'Á hora da merenda xa pasara unha margarida.'],
+        ['Y arrancó. Iba a toda velocidad.', 'Ve con él', 'A la hora de la merienda ya había pasado una margarita.']
+      ],
+      [
+        ['Polo camiño saudaba a todo o mundo.', 'Bo día, formigas!', 'Bo día, toupa!', 'A pedra non contestou. Ía aínda máis amodo.', 'Saúda', 'Os que ían correndo non viran a ninguén.'],
+        ['Por el camino saludaba a todo el mundo.', '¡Buenos días, hormigas!', '¡Buenos días, topo!', 'La piedra no contestó. Iba aún más despacio.', 'Saluda', 'Los que iban corriendo no habían visto a nadie.']
+      ],
+      [
+        ['Ao facerse de noite, todos marcharon para a casa.', 'Dálle as boas noites', 'O caracol xa estaba na súa.'],
+        ['Al hacerse de noche, todos se fueron a casa.', 'Dale las buenas noches', 'El caracol ya estaba en la suya.']
+      ],
+      [
+        ['O sol pasou por riba. E volveu pasar.', 'Move o sol', 'Caeron as follas, nevou e naceulle unha flor no tellado.'],
+        ['El sol pasó por encima. Y volvió a pasar.', 'Mueve el sol', 'Cayeron las hojas, nevó y le nació una flor en el tejado.']
+      ],
+      [
+        ['Un ano despois, todos volvían estar na liña de saída.', 'Estira o ollo', 'Xa! E nese mesmo instante chegou o caracol.'],
+        ['Un año después, todos volvían a estar en la línea de salida.', 'Estira el ojo', '¡Ya! Y en ese mismo instante llegó el caracol.']
+      ],
+      [
+        ['Quen cruzara primeiro? Houbo que mirar a foto.', 'Revela a foto', 'O caracol! Gañou por un ollo. E por un ano enteiro.'],
+        ['¿Quién había cruzado primero? Hubo que mirar la foto.', 'Revela la foto', '¡El caracol! Ganó por un ojo. Y por un año entero.']
+      ],
+      [
+        ['Subiu ao podio esa mesma tarde. Case de noite.', 'Anímao', '—A próxima —dixo— tómoa con calma.'],
+        ['Subió al podio esa misma tarde. Casi de noche.', 'Anímalo', '—La próxima —dijo— me la tomo con calma.']
+      ],
+      [
+        ['A última carreira non está aquí. Facédea vós. Quen chega máis tarde á mesa?', 'Xa podedes apagar a pantalla.', 'Ler outra vez'],
+        ['La última carrera no está aquí. Hacedla vosotros. ¿Quién llega más tarde a la mesa?', 'Ya podéis apagar la pantalla.', 'Leer otra vez']
+      ]
+    ]
+  },
+  {
+    name: 'conto9',
+    files: ['conto9.html', 'conto9-es.html'],
+    title: ['A nube que tragou un trono', 'La nube que se tragó un trueno'],
+    intro: ['Un conto para ler xuntos. O ruído final ponédelo vós.', 'Un cuento para leer juntos. El ruido final lo ponéis vosotros.'],
+    steps: [0, 1, 3, 1, 3, 1, 1, 1, 3, 1, 0],
+    pages: [
+      [
+        ['Era unha nube moi educada. Un día veulle un trono á boca.', 'Que o trague', 'E tragouno enteiro, por non molestar.'],
+        ['Era una nube muy educada. Un día le vino un trueno a la boca.', 'Que se lo trague', 'Y se lo tragó entero, por no molestar.']
+      ],
+      [
+        ['—Non me pasa nada —dicía. E saltábanlle faíscas ao falar.', 'Pregúntalle outra vez', 'A gaivota que durmía enriba espertou cun peiteado novo.'],
+        ['—No me pasa nada —decía. Y le saltaban chispas al hablar.', 'Pregúntale otra vez', 'La gaviota que dormía encima se despertó con un peinado nuevo.']
+      ],
+      [
+        ['O cangrexo sabía un remedio: beber auga do revés.', 'Dálle a volta', 'Agora tiña un trono e tamén impo.'],
+        ['El cangrejo sabía un remedio: beber agua del revés.', 'Dale la vuelta', 'Ahora tenía un trueno y también hipo.']
+      ],
+      [
+        ['A gaivota sabía outro: contar ovellas de nube.', 'Conta ovellas', 'Unha, dúas… e a terceira saíu co pelo liso.'],
+        ['La gaviota sabía otro: contar ovejas de nube.', 'Cuenta ovejas', 'Una, dos… y la tercera salió con el pelo liso.']
+      ],
+      [
+        ['O polbo trouxo unha tirita. As tiritas valen para todo.', 'Ponlla na barriga', 'Quedaba moi ben. Pero non era aí.'],
+        ['El pulpo trajo una tirita. Las tiritas valen para todo.', 'Pónsela en la barriga', 'Quedaba muy bien. Pero no era ahí.']
+      ],
+      [
+        ['E a nube inchábase, inchábase, e non dicía nada.', 'Que se inche', 'Tapou o sol. Xusto o día de tender a roupa.'],
+        ['Y la nube se hinchaba, se hinchaba, y no decía nada.', 'Que se hinche', 'Tapó el sol. Justo el día de tender la ropa.']
+      ],
+      [
+        ['Unha nena subiu ao tellado. —Que che pasa? —preguntou.', 'Agarda', 'E sentou a esperar. Non tiña présa ningunha.'],
+        ['Una niña subió al tejado. —¿Qué te pasa? —preguntó.', 'Espera', 'Y se sentó a esperar. No tenía ninguna prisa.']
+      ],
+      [
+        ['A nube tremeu. Viña o trono máis grande do mundo.', 'Apértalle a barriga', 'BRRROAAAP! Soou igualiño ca un arroto.'],
+        ['La nube tembló. Venía el trueno más grande del mundo.', 'Apriétale la barriga', '¡BRRROAAAP! Sonó igualito que un eructo.']
+      ],
+      [
+        ['—É que un avión me pisou un pé —dixo a nube.', 'Ponlle ben a tirita', 'Riron tanto que choveu un pouco. Houbo que tender outra vez.'],
+        ['—Es que un avión me pisó un pie —dijo la nube.', 'Ponle bien la tirita', 'Se rieron tanto que llovió un poco. Hubo que tender otra vez.']
+      ],
+      [
+        ['O último trono non está aquí. Soltádeo vós. Quen fai tremer a casa?', 'Xa podedes apagar a pantalla.', 'Ler outra vez'],
+        ['El último trueno no está aquí. Soltadlo vosotros. ¿Quién hace temblar la casa?', 'Ya podéis apagar la pantalla.', 'Leer otra vez']
+      ]
+    ]
+  },
+  {
+    name: 'conto10',
+    files: ['conto10.html', 'conto10-es.html'],
+    title: ['A semente que medrou ao revés', 'La semilla que creció al revés'],
+    intro: ['Un conto para ler xuntos. Mirade ben para abaixo.', 'Un cuento para leer juntos. Mirad bien hacia abajo.'],
+    steps: [0, 1, 3, 3, 3, 1, 1, 3, 3, 3, 0],
+    pages: [
+      [
+        ['A nena tiña unha semente e non sabía de que era.', 'Plántaa', 'Xa só quedaba mirar para arriba e agardar.'],
+        ['La niña tenía una semilla y no sabía de qué era.', 'Plántala', 'Ya solo quedaba mirar hacia arriba y esperar.']
+      ],
+      [
+        ['Que sería? Cada un fixo a súa aposta.', 'A nena: unha árbore.', 'A gaivota: un sol.', 'O cangrexo: un parasol.', 'Aposta', 'A semente aguantou a risa.'],
+        ['¿Qué sería? Cada uno hizo su apuesta.', 'La niña: un árbol.', 'La gaviota: un sol.', 'El cangrejo: una sombrilla.', 'Apuesta', 'La semilla se aguantó la risa.']
+      ],
+      [
+        ['Regárona todas as mañás, ata as de chuvia.', 'Rega', 'Arriba non pasou nada.'],
+        ['La regaron todas las mañanas, hasta las de lluvia.', 'Riega', 'Arriba no pasó nada.']
+      ],
+      [
+        ['Cantáronlle, por se era tímida.', 'Canta', 'Saíron catro follas despeiteadas. E xa está.'],
+        ['Le cantaron, por si era tímida.', 'Canta', 'Salieron cuatro hojas despeinadas. Y ya está.']
+      ],
+      [
+        ['Que decepción! E ninguén mirou para abaixo.', 'Mira abaixo', 'Abaixo, as miñocas facíanlle sitio a alguén moi grande.'],
+        ['¡Qué decepción! Y nadie miró hacia abajo.', 'Mira abajo', 'Abajo, las lombrices le hacían sitio a alguien muy grande.']
+      ],
+      [
+        ['A toupa acababa de prender no sono.', 'Asoma', 'Buscoulle o interruptor á lámpada. Non tiña.'],
+        ['El topo acababa de coger el sueño.', 'Asómate', 'Le buscó el interruptor a la lámpara. No tenía.']
+      ],
+      [
+        ['Arriba quixeron arrincar aquelas follas.', 'Tira forte', 'Esvararon e caeron os tres de cu.'],
+        ['Arriba quisieron arrancar aquellas hojas.', 'Tira fuerte', 'Resbalaron y se cayeron los tres de culo.']
+      ],
+      [
+        ['Abaixo, a toupa xa estaba farta da lámpada.', 'Empuxa', 'Plop! Saíu unha cenoria xigante. Con toupa e todo.'],
+        ['Abajo, el topo ya estaba harto de la lámpara.', 'Empuja', '¡Plop! Salió una zanahoria gigante. Con topo y todo.']
+      ],
+      [
+        ['Plantaron outra semente. Esta vez miraron todos para abaixo.', 'Agarda', 'Abaixo non pasou nada.'],
+        ['Plantaron otra semilla. Esta vez miraron todos hacia abajo.', 'Espera', 'Abajo no pasó nada.']
+      ],
+      [
+        ['A última semente non está aquí. Plantádea vós. Quen mira para arriba e quen para abaixo?', 'Xa podedes apagar a pantalla.', 'Ler outra vez'],
+        ['La última semilla no está aquí. Plantadla vosotros. ¿Quién mira hacia arriba y quién hacia abajo?', 'Ya podéis apagar la pantalla.', 'Leer otra vez']
+      ]
+    ]
+  },
+  {
+    name: 'conto11',
+    files: ['conto11.html', 'conto11-es.html'],
+    title: ['A nota que escapou da canción', 'La nota que se escapó de la canción'],
+    intro: ['Un conto para ler xuntos. A canción acabádela vós.', 'Un cuento para leer juntos. La canción la acabáis vosotros.'],
+    steps: [0, 3, 1, 3, 1, 3, 1, 1, 1, 1, 0],
+    pages: [
+      [
+        ['A canción tiña cinco notas, e unha era sempre a última.', 'Enche a gaita', 'Ti, ro, ri, ro… RI! Que aburrimento, sempre no mesmo sitio.'],
+        ['La canción tenía cinco notas, y una era siempre la última.', 'Hincha la gaita', 'Ti, ro, ri, ro… ¡RI! Qué aburrimiento, siempre en el mismo sitio.']
+      ],
+      [
+        ['Un día quixo marchar, pero estaba ben pegada.', 'Tira dela', 'Plop! Saíu pola fiestra e deixou un oco coa súa forma.'],
+        ['Un día quiso marcharse, pero estaba bien pegada.', 'Tira de ella', '¡Plop! Salió por la ventana y dejó un hueco con su forma.']
+      ],
+      [
+        ['Desde entón, a canción quedaba sen rematar.', 'Tócaa', 'Ti, ro, ri, ro… E o polbo caía sempre no mesmo sitio.'],
+        ['Desde entonces, la canción se quedaba sin terminar.', 'Tócala', 'Ti, ro, ri, ro… Y el pulpo se caía siempre en el mismo sitio.']
+      ],
+      [
+        ['A nota buscou traballo. Primeiro, de pinga nunha billa.', 'Cólgaa da billa', 'Plin, plin, plin! O can non pegou ollo e botouna da casa.'],
+        ['La nota buscó trabajo. Primero, de gota en un grifo.', 'Cuélgala del grifo', '¡Plin, plin, plin! El perro no pegó ojo y la echó de casa.']
+      ],
+      [
+        ['Despois colocouse de timbre nunha bicicleta.', 'Toca o timbre', 'Rin, rin! Soaba ben, pero mareouse na primeira curva.'],
+        ['Después se colocó de timbre en una bicicleta.', 'Toca el timbre', '¡Rin, rin! Sonaba bien, pero se mareó en la primera curva.']
+      ],
+      [
+        ['Tamén probou de bisagra, nunha porta vella.', 'Abre a porta', 'Ñiiiic! Pasaron os músicos. Buscaban unha nota, non unha bisagra.'],
+        ['También probó de bisagra, en una puerta vieja.', 'Abre la puerta', '¡Ñiiiic! Pasaron los músicos. Buscaban una nota, no una bisagra.']
+      ],
+      [
+        ['Nunha fila de paxaros quedaba un sitio.', 'Ponna na fila', 'Pío, pío, pío, pío… E outra vez lle tocaba ser a última.'],
+        ['En una fila de pájaros quedaba un sitio.', 'Ponla en la fila', 'Pío, pío, pío, pío… Y otra vez le tocaba ser la última.']
+      ],
+      [
+        ['Chegou a hora de tocar, e a nota non aparecía.', 'Sube o pano', 'Todos colleron aire: ti, ro, ri, ro…'],
+        ['Llegó la hora de tocar, y la nota no aparecía.', 'Sube el telón', 'Todos cogieron aire: ti, ro, ri, ro…']
+      ],
+      [
+        ['E ao chegar ao oco, miraron todos para ti.', 'Cántaa ti', 'RI! Estaba agochada na túa boca.'],
+        ['Y al llegar al hueco, todos te miraron a ti.', 'Cántala tú', '¡RI! Estaba escondida en tu boca.']
+      ],
+      [
+        ['A última nota non está aquí. Levádela vós na boca. Quen a canta máis alto?', 'Xa podedes apagar a pantalla.', 'Ler outra vez'],
+        ['La última nota no está aquí. La lleváis vosotros en la boca. ¿Quién la canta más alto?', 'Ya podéis apagar la pantalla.', 'Leer otra vez']
+      ]
+    ]
+  },
+  {
+    name: 'conto12',
+    files: ['conto12.html', 'conto12-es.html'],
+    title: ['O calcetín que marchou de vacacións', 'El calcetín que se fue de vacaciones'],
+    intro: ['Un conto para ler xuntos. Mellor descalzos.', 'Un cuento para leer juntos. Mejor descalzos.'],
+    steps: [0, 1, 2, 3, 1, 3, 1, 3, 2, 1, 0],
+    pages: [
+      [
+        ['Eran dous calcetíns iguais. Ían xuntos a todas partes.', 'Abre o caixón', 'Levaban a vida enteira falando de pés.'],
+        ['Eran dos calcetines iguales. Iban juntos a todas partes.', 'Abre el cajón', 'Llevaban toda la vida hablando de pies.']
+      ],
+      [
+        ['Un día entraron os dous na lavadora.', 'Dálle voltas', 'Entraron dous. Saíu un.'],
+        ['Un día entraron los dos en la lavadora.', 'Dale vueltas', 'Entraron dos. Salió uno.']
+      ],
+      [
+        ['Ao tender, cada cousa tiña a súa pinza.', 'Tende a roupa', 'E unha pinza quedou sen calcetín.'],
+        ['Al tender, cada cosa tenía su pinza.', 'Tiende la ropa', 'Y una pinza se quedó sin calcetín.']
+      ],
+      [
+        ['Pero os calcetíns non se perden. Saen polo outro lado.', 'Abre a porta', 'E marchan de vacacións.'],
+        ['Pero los calcetines no se pierden. Salen por el otro lado.', 'Abre la puerta', 'Y se van de vacaciones.']
+      ],
+      [
+        ['Na praia había calcetíns soltos de toda a costa.', 'O de fútbol por fin descansaba.', 'O de bebé era o que máis mandaba.', 'O do burato tiña vistas ao mar.', 'Saúdaos', 'Ninguén botaba en falta os pés.'],
+        ['En la playa había calcetines sueltos de toda la costa.', 'El de fútbol por fin descansaba.', 'El de bebé era el que más mandaba.', 'El del agujero tenía vistas al mar.', 'Salúdalos', 'Nadie echaba de menos los pies.']
+      ],
+      [
+        ['Un día chegou unha postal ao caixón.', 'Dálle a volta', 'Dicía: «Aquí non cheira a pés. Bicos».'],
+        ['Un día llegó una postal al cajón.', 'Dale la vuelta', 'Decía: «Aquí no huele a pies. Besos».']
+      ],
+      [
+        ['Na casa, a nena levaba un de raias e outro de lunares.', 'Camiña', 'Non tiñan nada de que falar.'],
+        ['En casa, la niña llevaba uno de rayas y otro de lunares.', 'Camina', 'No tenían nada de que hablar.']
+      ],
+      [
+        ['E un día volveu. Viña tan moreno que xa non eran iguais.', 'Cálzaos', 'Por fin a nena soubo cal era o pé dereito: o moreno.'],
+        ['Y un día volvió. Venía tan moreno que ya no eran iguales.', 'Pónselos', 'Por fin la niña supo cuál era el pie derecho: el moreno.']
+      ],
+      [
+        ['Pola mañá había dous vultos no caixón.', 'Destápaos', 'Un era unha pataca. Ao outro calcetín tocáballe marchar de vacacións.'],
+        ['Por la mañana había dos bultos en el cajón.', 'Destápalos', 'Uno era una patata. Al otro calcetín le tocaba irse de vacaciones.']
+      ],
+      [
+        ['O último calcetín non está aquí. Mirade no voso caixón. Onde estará de vacacións?', 'Xa podedes apagar a pantalla.', 'Ler outra vez'],
+        ['El último calcetín no está aquí. Mirad en vuestro cajón. ¿Dónde estará de vacaciones?', 'Ya podéis apagar la pantalla.', 'Leer otra vez']
+      ]
+    ]
+  },
+  {
+    name: 'conto13',
+    files: ['conto13.html', 'conto13-es.html'],
+    title: ['A sombra que non quixo erguerse', 'La sombra que no quiso levantarse'],
+    intro: ['Un conto para ler xuntos, de sol a sol.', 'Un cuento para leer juntos, de sol a sol.'],
+    steps: [0, 2, 3, 1, 3, 1, 1, 1, 1, 1, 0],
+    pages: [
+      [
+        ['Aquela mañá a nena ergueuse. A súa sombra, non.', 'Tira dela', '—Cinco minutos máis —dixo. E tapouse ata o moño.'],
+        ['Aquella mañana la niña se levantó. Su sombra, no.', 'Tira de ella', '—Cinco minutos más —dijo. Y se tapó hasta el moño.']
+      ],
+      [
+        ['Saíu sen ela. Todos lle notaban algo raro, pero que?', '—Perdiches un calcetín? —dixo a gaivota.', '—Cortaches o pelo? —dixo o cangrexo.', '—E o bocadillo? —dixo o can.', 'Pregúntalles', 'Ninguén miraba para o chan.'],
+        ['Salió sin ella. Todos le notaban algo raro, pero ¿qué?', '—¿Has perdido un calcetín? —dijo la gaviota.', '—¿Te has cortado el pelo? —dijo el cangrejo.', '—¿Y el bocadillo? —dijo el perro.', 'Pregúntales', 'Nadie miraba al suelo.']
+      ],
+      [
+        ['A gaivota emprestoulle a súa.', 'Pónlla nos pés', 'Quedáballe ben, pero non había quen a baixase.'],
+        ['La gaviota le prestó la suya.', 'Pónsela en los pies', 'Le quedaba bien, pero no había quien la bajase.']
+      ],
+      [
+        ['A da árbore era fresca e tiña moito sitio.', 'Chama os paxaros', 'Tanto, que os paxaros quedaron a vivir.'],
+        ['La del árbol era fresca y tenía mucho sitio.', 'Llama a los pájaros', 'Tanto, que los pájaros se quedaron a vivir.']
+      ],
+      [
+        ['A do farol era alta e moi elegante.', 'Agarda un pouco', 'Ata que pasou un can.'],
+        ['La de la farola era alta y muy elegante.', 'Espera un poco', 'Hasta que pasó un perro.']
+      ],
+      [
+        ['Coa do cangrexo quixo ir á praia.', 'Lévaa á praia', 'Andando de lado, chegou á panadaría.'],
+        ['Con la del cangrejo quiso ir a la playa.', 'Llévala a la playa', 'Andando de lado, llegó a la panadería.']
+      ],
+      [
+        ['O sol foi subindo e as sombras foron encollendo, encollendo.', 'Sube o sol', 'Ao mediodía agocháronse debaixo dos pés. Xa ninguén lle notaba nada.'],
+        ['El sol fue subiendo y las sombras fueron encogiendo, encogiendo.', 'Sube el sol', 'A mediodía se escondieron debajo de los pies. Ya nadie le notaba nada.']
+      ],
+      [
+        ['Ao solpor apareceu a súa, correndo rúa abaixo.', 'Axúdaa a chegar', 'Viña longuísima de tanto estirarse. Chegou xusto a tempo de que se apagase a luz.'],
+        ['Al atardecer apareció la suya, corriendo calle abajo.', 'Ayúdala a llegar', 'Venía larguísima de tanto estirarse. Llegó justo a tiempo de que se apagara la luz.']
+      ],
+      [
+        ['Xuntáronse todas as sombras e fíxose noite. A nena deitouse.', 'Acende a lámpada', 'A súa sombra, non. Durmira todo o día e quería xogar.'],
+        ['Se juntaron todas las sombras y se hizo de noche. La niña se acostó.', 'Enciende la lámpara', 'Su sombra, no. Había dormido todo el día y quería jugar.']
+      ],
+      [
+        ['A última sombra non está aquí. Buscádea vós cunha lanterna. Quen a fai máis grande?', 'Xa podedes apagar a pantalla.', 'Ler outra vez'],
+        ['La última sombra no está aquí. Buscadla con una linterna. ¿Quién la hace más grande?', 'Ya podéis apagar la pantalla.', 'Leer otra vez']
+      ]
+    ]
+  },
+  {
+    name: 'conto14',
+    files: ['conto14.html', 'conto14-es.html'],
+    title: ['O tesouro que quería que o atopasen', 'El tesoro que quería que lo encontraran'],
+    intro: ['Un conto para ler xuntos. Se o vedes antes ca ela, berrade.', 'Un cuento para leer juntos. Si lo veis antes que ella, gritad.'],
+    steps: [0, 3, 1, 1, 3, 1, 1, 1, 1, 1, 0],
+    pages: [
+      [
+        ['Había cen anos que o tesouro estaba escondido na praia.', 'Desentérrao', 'Escondérase demasiado ben.'],
+        ['Hacía cien años que el tesoro estaba escondido en la playa.', 'Desentiérralo', 'Se había escondido demasiado bien.']
+      ],
+      [
+        ['Por fin chegou unha capitá. Traía un mapa, pero do revés.', 'Dálle a volta ao mapa', 'Do dereito tampouco o entendía. Así que se puxo ela do revés.'],
+        ['Por fin llegó una capitana. Traía un mapa, pero del revés.', 'Dale la vuelta al mapa', 'Del derecho tampoco lo entendía. Así que se puso ella del revés.']
+      ],
+      [
+        ['O tesouro puxo unha bandeira. Unha bandeira sempre se ve.', 'Iza a bandeira', '—Que boa sombra! —dixo a capitá, e sentou enriba del a merendar.'],
+        ['El tesoro se puso una bandera. Una bandera siempre se ve.', 'Iza la bandera', '—¡Qué buena sombra! —dijo la capitana, y se le sentó encima a merendar.']
+      ],
+      [
+        ['Debuxou unha cruz na area. Despois, outra máis grande. E outra.', 'Debuxa a cruz', '—Quen riscou a praia? —dixo a capitá, e varreuna toda.'],
+        ['Dibujó una equis en la arena. Después, otra más grande. Y otra.', 'Dibuja la equis', '—¿Quién ha pintado la playa? —dijo la capitana, y la barrió entera.']
+      ],
+      [
+        ['A capitá tiña un tubo de ver lonxe. Tamén o collía do revés.', 'Move o tubo', '—Vexo un tesouro! —berrou—. Pero está lonxísimo.'],
+        ['La capitana tenía un catalejo. También lo cogía del revés.', 'Mueve el catalejo', '—¡Veo un tesoro! —gritó—. Pero está lejísimos.']
+      ],
+      [
+        ['—Podes apartarte? —pediulle a capitá—. Busco un tesouro.', 'Empuxa o cofre', 'E púxose a cavar onde estaba el.'],
+        ['—¿Puedes apartarte? —le pidió la capitana—. Busco un tesoro.', 'Empuja el cofre', 'Y se puso a cavar donde estaba él.']
+      ],
+      [
+        ['O tesouro fartouse de esperar e púxose a buscala a ela.', 'Búscaa', '—Pilleite! —berrou. Tardara tres segundos.'],
+        ['El tesoro se hartó de esperar y se puso a buscarla a ella.', 'Búscala', '—¡Te pillé! —gritó. Había tardado tres segundos.']
+      ],
+      [
+        ['—E ti que levas dentro? —preguntou a capitá.', 'Tira da tapa', 'De ouro, nada. Había un paraugas, un calcetín… e as lentes da capitá.'],
+        ['—¿Y tú qué llevas dentro? —preguntó la capitana.', 'Tira de la tapa', 'De oro, nada. Había un paraguas, un calcetín… y las gafas de la capitana.']
+      ],
+      [
+        ['A capitá tiña o tesouro diante do nariz e aínda non o vía.', 'Ponlle as lentes', '—Atopeite! —berrou a capitá—. Agora escóndome eu.'],
+        ['La capitana tenía el tesoro delante de las narices y seguía sin verlo.', 'Ponle las gafas', '—¡Te encontré! —gritó la capitana—. Ahora me escondo yo.']
+      ],
+      [
+        ['O último tesouro non está aquí. Escondédevos vós. Quen conta ata dez?', 'Xa podedes apagar a pantalla.', 'Ler outra vez'],
+        ['El último tesoro no está aquí. Escondeos vosotros. ¿Quién cuenta hasta diez?', 'Ya podéis apagar la pantalla.', 'Leer otra vez']
+      ]
+    ]
+  },
+  {
+    name: 'conto15',
+    files: ['conto15.html', 'conto15-es.html'],
+    title: ['O robot que aprendeu a dicir non', 'El robot que aprendió a decir no'],
+    intro: ['Un conto para ler xuntos. Ou non.', 'Un cuento para leer juntos. O no.'],
+    steps: [0, 1, 3, 3, 4, 3, 1, 3, 1, 1, 0],
+    pages: [
+      [
+        ['Había un robot feito para axudar. Só tiña un botón.', 'Preme o botón', 'O botón dicía «Si». O robot, tamén.'],
+        ['Había un robot hecho para ayudar. Solo tenía un botón.', 'Pulsa el botón', 'El botón decía «Sí». El robot, también.']
+      ],
+      [
+        ['—Sostesme as galletas? —preguntou a gaivota.', 'Dálle as galletas', '—Si —dixo o robot. Á gaivota esqueceulle dicir ata cando.'],
+        ['—¿Me sujetas las galletas? —preguntó la gaviota.', 'Dale las galletas', '—Sí —dijo el robot. A la gaviota se le olvidó decir hasta cuándo.']
+      ],
+      [
+        ['O cangrexo quería que lle rascase as costas.', 'Dálle á manivela', '—Máis abaixo. Máis arriba. Aí. E o robot, que si.'],
+        ['El cangrejo quería que le rascase la espalda.', 'Dale a la manivela', '—Más abajo. Más arriba. Ahí. Y el robot, que sí.']
+      ],
+      [
+        ['O polbo tiña oito brazos e os oito ocupados.', 'Bótalle unha man', 'Si, si, si, si, si, si, si e si.'],
+        ['El pulpo tenía ocho brazos y los ocho ocupados.', 'Échale una mano', 'Sí, sí, sí, sí, sí, sí, sí y sí.']
+      ],
+      [
+        ['Tamén facían falta un colgadoiro, unha escaleira e unha tenda de campaña.', 'Preme outra vez', '—Si… —dixo. E botou fume polas orellas.'],
+        ['También hacían falta un perchero, una escalera y una tienda de campaña.', 'Pulsa otra vez', '—Sí… —dijo. Y echó humo por las orejas.']
+      ],
+      [
+        ['Só faltaba unha pluma. Pero o botón quedou atascado.', 'Tira do botón', '—Non —dixo o robot.'],
+        ['Solo faltaba una pluma. Pero el botón se quedó atascado.', 'Tira del botón', '—No —dijo el robot.']
+      ],
+      [
+        ['Todos pecharon os ollos, por se acaso.', 'Abre un ollo', 'Non pasou nada. Só caeu a pluma.'],
+        ['Todos cerraron los ojos, por si acaso.', 'Abre un ojo', 'No pasó nada. Solo se cayó la pluma.']
+      ],
+      [
+        ['Encantoulle a palabra. Díxolles que non á sopa, ao pixama e á lúa. —Unha galleta?', 'Ofrécella', '—Non. …Si. Si, si, si.'],
+        ['Le encantó la palabra. Les dijo que no a la sopa, al pijama y a la luna. —¿Una galleta?', 'Ofrécesela', '—No. …Sí. Sí, sí, sí.']
+      ],
+      [
+        ['Agora tiña dous botóns.', 'Preme un', 'Pero xa só os premía el. Puxo un coxín e sentou.'],
+        ['Ahora tenía dos botones.', 'Pulsa uno', 'Pero ya solo los pulsaba él. Puso un cojín y se sentó.']
+      ],
+      [
+        ['O último «non» non está aquí. Dicídeo vós. Quen lle di que non a unha galleta?', 'Xa podedes apagar a pantalla.', 'Ler outra vez'],
+        ['El último «no» no está aquí. Decidlo vosotros. ¿Quién le dice que no a una galleta?', 'Ya podéis apagar la pantalla.', 'Leer otra vez']
+      ]
+    ]
   }
 ];
 const inner = html => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
@@ -568,18 +1068,20 @@ test('each story has its own picture to share in each language and the other pag
   }
 });
 
-test('every story is linked from the home page, the space and every footer, and each one leads to the next', () => {
+test('the newest stories are on the home page and in the space, all of them are on the shelf and each one leads to the next', () => {
   for (const version of [0, 1]) {
     const [home, space] = [read(PAGES[0][version]), read(PAGES[1][version])];
+    const newest = STORIES.slice(-5).reverse();
     const box = home.match(/<section class="caixa"[\s\S]*?<\/section>/)[0];
     const corner = space.match(/<li id="contos">[\s\S]*?<\/li><\/ul><\/div><\/li>/)[0];
     assert.ok(inner(corner).includes(version ? 'Un cuento más' : 'Un conto máis'));
-    assert.ok(box.includes(`<h3>${version ? 'Cinco cuentos para leer juntos' : 'Cinco contos para ler xuntos'}</h3>`));
-    assert.deepEqual([...box.matchAll(/<a class="ao-conto" href="([^"]+)"><svg/g)].map(match => match[1]), STORIES.map(({ files }) => files[version]));
+    assert.ok(box.includes(`<h3>${version ? 'Quince cuentos para leer juntos' : 'Quince contos para ler xuntos'}</h3>`));
+    assert.deepEqual([...box.matchAll(/<a class="ao-conto" href="([^"]+)"><svg/g)].map(match => match[1]), newest.map(({ files }) => files[version]));
+    for (const where of [box, corner]) assert.ok(where.includes(`<a href="contos${version ? '-es' : ''}.html">`));
     for (const story of STORIES) {
       const [file, title, other] = [story.files[version], story.title[version], nextStory(story)];
-      assert.ok(box.match(new RegExp(`<a class="ao-conto" href="${file}">[\\s\\S]*?</a>`))?.[0].endsWith(`${title}</a>`), `home: ${file}`);
-      assert.ok(corner.includes(`<a href="${file}">${title}</a>`), `space: ${file}`);
+      if (newest.includes(story)) assert.ok(box.match(new RegExp(`<a class="ao-conto" href="${file}">[\\s\\S]*?</a>`))?.[0].endsWith(`${title}</a>`), `home: ${file}`);
+      if (newest.includes(story)) assert.ok(corner.includes(`<a href="${file}">${title}</a>`), `space: ${file}`);
       const html = read(file);
       assert.ok(html.match(/<nav class="pasar"[\s\S]*?<\/nav>/)[0].includes(`<a class="boton segundo outro-conto" href="${other.files[version]}" aria-label="${version ? 'Otro cuento' : 'Outro conto'}: ${other.title[version]}">`), `${file}: at the end`);
       const doors = html.match(/<div class="portas ancho">[\s\S]*?<\/section>/)[0];
@@ -639,6 +1141,8 @@ test('Inés reads every text of each story in both languages, only when asked, a
     files.forEach((file, i) => {
       const key = `${name}-${['gl', 'es'][i]}`;
       const html = read(file);
+      // Without recordings, the story does not offer the voice
+      if (!fs.existsSync(path.join(ROOT, 'voz', key))) { assert.doesNotMatch(html, /data-voz/, file); return; }
       assert.match(html, new RegExp(`<section class="libro"[^>]* data-voz="voz/${key}/#\\.mp3\\?v=\\d+"`), file);
       assert.match(html, /<button class="boton segundo escoitar" type="button" hidden>/, file);
       assert.match(html, /<p class="con-ia" hidden>Voz de Inés<\/p>/, file);

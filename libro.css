@@ -130,6 +130,7 @@ html.con-conto { scroll-padding-bottom: calc(var(--banda) + 4px); }
 .con-conto .pasar { transition: opacity .3s .42s; }
 .con-conto .na-cuberta .pasar { visibility: hidden; opacity: 0; transition: none; }
 
+.con-conto .c-fin .franxa::before { display: none; }
 /* Na última páxina, a ligazón ao outro conto leva letras: o texto déixalle sitio */
 @media (min-width: 901px) and (min-height: 461px) { .con-conto .c-fin .franxa { padding-right: calc(var(--marxe-f) + 184px); } }
 

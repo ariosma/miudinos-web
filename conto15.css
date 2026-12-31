@@ -1,0 +1,104 @@
+/* ---------- O robot que aprendeu a dicir non: cores, estados e movemento. O álbum está en libro.css ---------- */
+
+/* Canto máis carga, máis quente; cando di que non, refresca */
+.c-cuberta { --fondo: #69a696; --letra: var(--tinta); }
+.c-boton { --fondo: #b5d6c8; }
+.c-galletas { --fondo: #f6c5a8; }
+.c-costas { --fondo: #a9d0cf; }
+.c-polbo { --fondo: #f5d38f; }
+.c-percha { --fondo: #f0a583; }
+.c-atasco { --fondo: #ec9a7a; }
+.c-ollos { --fondo: #b9ccb4; }
+.c-galleta { --fondo: #86a7b5; }
+.c-dous { --fondo: #a8c9a6; }
+
+/* O rótulo: a última palabra é un botón */
+.rotulo h1 b { display: inline-block; margin: .06em 0 .16em .04em; padding: .02em .42em .08em; border-radius: 99px; background: var(--coral, #e77556); box-shadow: 0 .1em 0 #c65a3f, 0 .1em 0 .09em #29454f; color: var(--tinta); font-weight: inherit; line-height: 1.12; transform: rotate(-2deg); }
+@media (min-width: 901px) and (min-height: 461px) { .rotulo h1 { font-size: clamp(2.4rem, 4.8vw, 5rem); } }
+@media (max-height: 460px) { .rotulo .con-ia:not([hidden]) { flex: none; padding: 3px 12px; border-radius: 99px; background: var(--nata); } }
+
+/* O progreso: o robot, que vai deixando migas */
+.robotiño { position: absolute; left: calc(10px + var(--p) / 2 + var(--n, 0) * (100% - 20px - var(--p)) / var(--ultimo, 10)); bottom: 4px; width: 32px; height: 21px; margin-left: -16px; overflow: visible; transition: left .5s cubic-bezier(.4, 0, .3, 1); }
+.puntos i.lida { background: #c98f4e; }
+
+/* A última páxina: todos arredor dun botón que non está */
+.beira { --e: .62; }
+.con-conto .beira { --e: 1; }
+.b-robot { left: 0; bottom: 0; height: 44vmin; height: calc(66cqmin * var(--e)); aspect-ratio: 240 / 330; }
+.b-gaivota { right: 0; bottom: 0; height: 26vmin; height: calc(40cqmin * var(--e)); aspect-ratio: 230 / 180; }
+.b-polbo { right: 20%; top: 0; height: 18vmin; height: calc(27cqmin * var(--e)); aspect-ratio: 200 / 130; transform: rotate(180deg); }
+.b-cangrexo { left: 27%; top: 0; height: 13vmin; height: calc(19cqmin * var(--e)); aspect-ratio: 152 / 100; transform: rotate(180deg); }
+.b-rato { left: 31%; bottom: 0; height: 8vmin; height: calc(12cqmin * var(--e)); aspect-ratio: 96 / 60; }
+.b-prato { right: 30%; bottom: 0; height: 9vmin; height: calc(14cqmin * var(--e)); aspect-ratio: 112 / 70; }
+@container (max-aspect-ratio: 13 / 10) {
+  .con-conto .b-robot { height: 52cqmin; }
+  .con-conto .b-gaivota { height: 30cqmin; }
+  .con-conto .b-polbo { right: 8%; height: 22cqmin; }
+  .con-conto .b-cangrexo { left: 12%; height: 17cqmin; }
+  .con-conto .b-rato { left: 42%; height: 10cqmin; }
+  .con-conto .b-prato { right: 6%; bottom: 36cqmin; height: 12cqmin; }
+}
+
+/* ---------- Estados ---------- */
+.son { opacity: 0; }
+/* .tarde: o que non cambia co xesto, senón cando conto15.js pon .xa */
+.vai:not(.xa) .despois.tarde { display: none; }
+.vai:not(.xa) .antes.tarde { display: inline; }
+.con-conto .paxina:is(.c-galletas, .c-costas, .c-atasco, .c-galleta):not(.feito) .lamina { touch-action: none; cursor: grab; }
+.con-conto .paxina.collendo:not(.feito) .lamina { cursor: grabbing; }
+
+/* 5. Colgadoiro, escaleira e tenda: cada cousa marcha de onde agardaba e queda no robot */
+.peza-1, .peza-2, .peza-3, .p1 .pide-1, .p2 .pide-2, .p3 .pide-3 { display: none; }
+.p1 .peza-1, .p2 .peza-2, .p3 .peza-3 { display: inline; }
+.c-percha .corpo-r { transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); }
+.c-percha.p1 .corpo-r { transform: rotate(-2deg) scale(1.01, .985); }
+.c-percha.p2 .corpo-r { transform: rotate(2.6deg) scale(1.02, .965); }
+.c-percha.p3 .corpo-r { transform: rotate(-3.4deg) scale(1.03, .94); }
+.fume-o { display: none; }
+.p3 .fume-o { display: inline; }
+.globo-5 { transition: transform .6s ease-in-out; }
+.c-percha:not(.p2) .globo-5 { transform: translate(6px, -14px); }
+
+/* ---------- Movemento ---------- */
+.testa-r { animation: respira-r 3.4s ease-in-out infinite alternate; }
+.tenrura .corpo-r { animation: abanear-r .9s ease-in-out; }
+.preme .tapa { animation: premer-t .34s ease-out; }
+.c-boton.vai.xa .grito, .c-atasco.vai.xa .grito, .outra .grito { animation: berrar-r .62s cubic-bezier(.2, 1.4, .4, 1) both; transform-box: fill-box; transform-origin: 50% 70%; }
+.xa .raios-1, .xa .raios-6 { animation: aparecer .25s ease-out both; }
+.xa .gusto, .c-costas.feito:not(.vai) .gusto { animation: respira-r .3s ease-in-out infinite alternate; }
+.c-costas.feito .man-3 > g { animation: rascar .34s ease-in-out infinite alternate; }
+.c-costas.feito .cangrexo-3 { animation: gusto .34s ease-in-out infinite alternate; }
+.rasca-r { animation: gusto .28s ease-in-out infinite alternate; }
+.c-polbo.feito .polbo-4 { animation: respira-r .7s ease-in-out infinite alternate; }
+.c-percha.p3 .testa-r { animation: tremer-r .16s linear infinite alternate; }
+.fume-o circle { transform-box: fill-box; transform-origin: 50% 50%; animation: fumegar 1.5s ease-out infinite both; }
+.fume-o circle:nth-child(2) { animation-delay: .25s; }
+.fume-o circle:nth-child(3) { animation-delay: .5s; }
+.fume-o circle:nth-child(4) { animation-delay: .75s; }
+.voa-6 { animation: respira-v 1.1s ease-in-out infinite alternate; }
+.pluma-6 { animation: respira-v 1.7s ease-in-out infinite alternate; }
+.c-ollos:not(.feito) .testa-r { animation: tremer-r .14s linear infinite alternate; }
+.colga-8 { animation: abanear-p 3.2s ease-in-out infinite alternate; }
+.xa .sis { animation: berrar-r .5s cubic-bezier(.2, 1.4, .4, 1) both; transform-box: fill-box; transform-origin: 50% 60%; }
+.xa .s2 { animation-delay: .22s; }
+.xa .s3 { animation-delay: .44s; }
+.polbo-9 { animation: respira-r 2.2s ease-in-out infinite alternate; }
+.garfo-9 { animation: rascar .3s ease-in-out infinite alternate; }
+
+.con-conto .c-fin .b-robot .asomado { --de: translateX(-250px); }
+.con-conto .c-fin .b-gaivota .asomado { --de: translateX(240px); animation-delay: .35s; }
+.con-conto .c-fin .b-polbo .asomado { --de: translateY(140px); animation-delay: .7s; }
+.con-conto .c-fin .b-cangrexo .asomado { --de: translateY(104px); animation-delay: 1.05s; }
+.con-conto .c-fin .b-prato .asomado { --de: translateY(76px); animation-delay: 1.4s; }
+.con-conto .c-fin .b-rato .asomado { --de: translateY(64px); animation-delay: 1.75s; }
+
+@keyframes respira-r { from { transform: translateY(1.5px); } to { transform: translateY(-2.5px); } }
+@keyframes respira-v { from { transform: translateY(7px); } to { transform: translateY(-8px); } }
+@keyframes abanear-r { 0%, 100% { transform: none; } 20% { transform: rotate(-4deg); } 45% { transform: rotate(3.4deg); } 70% { transform: rotate(-2deg); } }
+@keyframes abanear-p { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes premer-t { 0%, 100% { transform: none; } 40% { transform: translateY(6px); } }
+@keyframes berrar-r { 0% { opacity: 0; transform: scale(.2) rotate(-12deg); } 55% { opacity: 1; transform: scale(1.13) rotate(3deg); } 100% { opacity: 1; transform: none; } }
+@keyframes rascar { from { translate: -5px -4px; } to { translate: 6px 5px; } }
+@keyframes gusto { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg) translateY(1px); } }
+@keyframes tremer-r { from { transform: translate(-1.2px, .6px); } to { transform: translate(1.2px, -.8px); } }
+@keyframes fumegar { 0% { opacity: 0; transform: translateY(26px) scale(.3); } 35% { opacity: 1; } 100% { opacity: 0; transform: translateY(-26px) scale(1.15); } }

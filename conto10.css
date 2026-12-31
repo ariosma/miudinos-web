@@ -1,0 +1,143 @@
+/* ---------- A semente que medrou ao revés: cores, estados e movemento. O álbum está en libro.css ---------- */
+
+.c-cuberta { --fondo: #fbf0d3; --letra: var(--tinta); }
+.c-planta { --fondo: #fbeed0; }
+.c-apostas { --fondo: #cbe4de; }
+.c-rega { --fondo: #d8ebe6; }
+.c-canta { --fondo: #fbdfae; }
+.c-baixa { --fondo: #8f5636; }
+.c-salon { --fondo: #74432b; }
+.c-tira { --fondo: #f3e6b4; }
+.c-empuxa { --fondo: #bfe3e2; }
+.c-outra { --fondo: #cfe6ea; }
+
+/* O rótulo: a palabra «revés» está ao revés, nunha placa que remata en punta coma unha cenoria */
+.rotulo h1 b { display: inline-block; margin-left: .04em; padding: .06em .3em .14em .62em; border-radius: 2em .24em .24em 2em / 1em .3em .3em 1em; background: #e8853a; color: var(--tinta); font-weight: inherit; line-height: 1.04; transform: rotate(180deg); }
+@media (min-width: 901px) and (min-height: 461px) { .rotulo h1 { font-size: clamp(2.4rem, 4.9vw, 5rem); } }
+
+/* O progreso: unha toupeira que asoma ao longo do camiño */
+.toupiña { position: absolute; left: calc(10px + var(--p) / 2 + var(--n, 0) * (100% - 20px - var(--p)) / var(--ultimo, 10)); bottom: 4px; width: 38px; height: 20px; margin-left: -19px; overflow: visible; transition: left .5s cubic-bezier(.4, 0, .3, 1); }
+.puntos i.lida { background: #a86b43; }
+
+/* A última páxina */
+.beira { --e: .62; }
+.con-conto .beira { --e: 1; }
+.b-cenoria { left: 0; bottom: 0; height: 40vmin; height: calc(64cqmin * var(--e)); aspect-ratio: 210 / 300; }
+.b-nena { right: 0; bottom: 0; height: 34vmin; height: calc(52cqmin * var(--e)); aspect-ratio: 170 / 240; }
+.b-gaivota { right: 25%; top: 0; height: 18vmin; height: calc(27cqmin * var(--e)); aspect-ratio: 190 / 150; }
+.b-toupa { left: 27%; bottom: 0; height: 18vmin; height: calc(27cqmin * var(--e)); aspect-ratio: 190 / 150; }
+.b-cangrexo { left: 25%; top: 0; height: 12vmin; height: calc(18cqmin * var(--e)); aspect-ratio: 132 / 100; transform: rotate(180deg); }
+.b-minoca { right: 0; top: 24%; height: 9vmin; height: calc(13cqmin * var(--e)); aspect-ratio: 130 / 76; }
+@container (max-aspect-ratio: 13 / 10) {
+  .con-conto .b-cenoria { height: 48cqmin; }
+  .con-conto .b-nena { height: 42cqmin; }
+  .con-conto .b-gaivota { right: 22%; height: 23cqmin; }
+  .con-conto .b-toupa { left: 35%; height: 23cqmin; }
+  .con-conto .b-cangrexo { left: 10%; height: 16cqmin; }
+  .con-conto .b-minoca { top: 34%; height: 12cqmin; }
+}
+
+/* ---------- Estados ---------- */
+.son, .auga { opacity: 0; }
+/* .tarde: o que non cambia co xesto, senón cando conto10.js pon .xa */
+.vai:not(.xa) .despois.tarde { display: none; }
+.vai:not(.xa) .antes.tarde { display: inline; }
+.con-conto .paxina:is(.c-planta, .c-rega, .c-baixa, .c-salon, .c-tira):not(.feito) .lamina { touch-action: none; cursor: grab; }
+.con-conto .paxina.collendo:not(.feito) .lamina { cursor: grabbing; }
+
+/* 2. As apostas */
+.nube-a { display: none; }
+.v0 .q1 .nube-a, .v1 .q2 .nube-a, .v2 .q3 .nube-a { display: inline; }
+.con-conto .c-apostas:not(.feito) .maquina { cursor: pointer; }
+
+/* 3. A raíz vai baixando a cada rega */
+.raiz { transform: scale(0); transition: transform .9s cubic-bezier(.3, 1.3, .5, 1); }
+.p1 .raiz { transform: scale(.5, .3); }
+.p2 .raiz { transform: scale(.75, .64); }
+.p3 .raiz { transform: none; }
+.mollado { opacity: 0; transition: opacity .5s; }
+.p1 .mollado { opacity: 1; }
+
+/* 4. Con cada canción, máis cenoria e máis follas */
+.raiz4 { transform: scale(.34, .5); transition: transform .8s cubic-bezier(.3, 1.4, .5, 1); }
+.p1 .raiz4 { transform: scale(.55, .66); }
+.p2 .raiz4 { transform: scale(.78, .84); }
+.p3 .raiz4 { transform: none; }
+.mata-4 .folla { transform: scale(0); transition: transform .6s cubic-bezier(.3, 1.9, .5, 1); }
+.p1 .mata-4 .f1, .p2 .mata-4 .f2, .p3 .mata-4 :is(.f3, .f4) { transform: none; }
+.notas { opacity: 0; }
+.feito:not(.vai) .notas { opacity: 1; }
+
+/* 6. O teito só racha cando algo empuxa */
+.fendas, .terróns { opacity: 0; transition: opacity .2s; }
+.rompe .fendas, .feito .fendas { opacity: 1; }
+.feito:not(.vai) .terróns { opacity: 1; }
+
+/* 9. O xirasol, por detrás */
+.xira { transform: scale(0); transition: transform 1s cubic-bezier(.3, 1.3, .5, 1); }
+.p1 .xira { transform: scale(.42, .4); }
+.p2 .xira { transform: scale(.72); }
+.p3 .xira { transform: none; }
+.x-flor { transform: scale(0); transition: transform .7s .45s cubic-bezier(.3, 1.6, .5, 1); }
+.p3 .x-flor { transform: none; }
+.p3 .x-capullo { opacity: 0; transition: opacity .3s .6s; }
+.talo-9 { display: none; }
+.p1 .talo-9 { display: inline; }
+@media (prefers-reduced-motion: reduce) { .raiz, .raiz4, .folla, .xira, .x-flor, .x-capullo, .mollado, .fendas { transition: none !important; } }
+
+/* ---------- Movemento ---------- */
+.pelo-c, .mata-5, .mata-7, .mata-8 { transform-origin: 0 0; }
+.pelo-c, .mata-5 { animation: abanar-f 3.4s ease-in-out infinite alternate; }
+.tenrura .pelo-c { animation: sacudir-f .9s ease-in-out; }
+.tenrura .cenoria-c { animation: rir-z .9s ease-in-out; }
+.latexa { animation: latexar-s 2.2s ease-in-out infinite; }
+.vai .tapa { animation: aparecer .3s ease-out both; }
+.ri { transform-origin: 0 0; }
+.c-apostas.vai:not(.treme) .ri, .c-apostas.treme .ri, .c-outra.vai .ri { animation: rir .32s ease-in-out 5; }
+.c-apostas.vai .risa { animation: berrar .5s .2s cubic-bezier(.2, 1.4, .4, 1) both; transform-box: fill-box; transform-origin: 50% 60%; }
+.nube-a { animation: berrar .5s cubic-bezier(.2, 1.4, .4, 1) both; transform-box: fill-box; transform-origin: 50% 100%; }
+.feito:not(.vai) .nube-a { animation: none; }
+.verte .auga { animation: verter .8s ease-in both; }
+.toca1 .n1, .toca2 .n2, .toca3 .n3 { animation: subir-n 1.5s ease-out both; }
+.medra-5 { animation: empurrar 2.6s ease-in-out infinite; }
+.c-baixa.vai .pase { animation: berrar .5s 1.3s cubic-bezier(.2, 1.4, .4, 1) both; transform-box: fill-box; transform-origin: 50% 60%; }
+.pendura { animation: abanar-f 3s ease-in-out infinite alternate; transform-origin: 0 0; }
+.crebra .terróns { animation: caer-t .8s ease-in both; }
+.xa .acende { animation: acender .7s ease-out both; }
+.xa .palpa, .outra .palpa { animation: buscar .34s ease-in-out 4; transform-origin: 0 0; }
+.xa .cae-1, .xa .cae-2, .xa .cae-3 { animation: caer-cu .55s ease-in both; }
+.xa .cae-2 { animation-delay: .09s; }
+.xa .cae-3 { animation-delay: .17s; }
+.xa .estrelas path { animation: palpebrexar 1s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 50%; }
+.estrelas path:nth-child(2n) { animation-delay: -.5s; }
+.xa .berro, .outra .berro { animation: berrar .55s cubic-bezier(.2, 1.4, .4, 1) both; transform-box: fill-box; transform-origin: 50% 70%; }
+.c-empuxa.xa .terróns { opacity: 1; animation: saltar-t .8s ease-out both; }
+.c-empuxa .pendura-t { animation: none; }
+.c-empuxa.pousada .pendura-t { animation: abanar-f 1.6s ease-in-out infinite alternate; transform-origin: 0 -150px; }
+.raios-8 { opacity: .8; }
+.meneo .cu-1, .meneo .cu-2, .meneo .cu-3 { animation: menear .4s ease-in-out 2; transform-box: fill-box; transform-origin: 50% 100%; }
+.meneo .cu-3 { transform-origin: 50% 0; }
+
+.con-conto .c-fin .b-cenoria .asomado { --de: translateX(-215px); }
+.con-conto .c-fin .b-nena .asomado { --de: translateX(180px); animation-delay: .35s; }
+.con-conto .c-fin .b-gaivota .asomado { --de: translateY(-160px); animation-delay: .7s; }
+.con-conto .c-fin .b-toupa .asomado { --de: translateY(170px); animation-delay: 1.05s; }
+.con-conto .c-fin .b-cangrexo .asomado { --de: translateY(104px); animation-delay: 1.4s; }
+.con-conto .c-fin .b-minoca .asomado { --de: translateX(140px); animation-delay: 1.75s; }
+
+@keyframes abanar-f { from { transform: rotate(-2.6deg); } to { transform: rotate(2.6deg); } }
+@keyframes sacudir-f { 0%, 100% { transform: none; } 20% { transform: rotate(-13deg); } 45% { transform: rotate(11deg); } 70% { transform: rotate(-6deg); } }
+@keyframes rir-z { 0%, 100% { transform: none; } 30% { transform: translateY(7px) scale(1.03, .98); } 65% { transform: translateY(-3px); } }
+@keyframes latexar-s { 0%, 100% { transform: none; } 50% { transform: scale(1.06, .95); } }
+@keyframes rir { 0%, 100% { transform: none; } 50% { transform: translateY(-3px) rotate(3deg) scale(1.05, .95); } }
+@keyframes berrar { 0% { opacity: 0; transform: scale(.2) rotate(-14deg); } 55% { opacity: 1; transform: scale(1.14) rotate(3deg); } 100% { opacity: 1; transform: none; } }
+@keyframes verter { 0% { opacity: 0; transform: translateY(-20px); } 20%, 75% { opacity: 1; } 100% { opacity: 0; transform: translateY(26px); } }
+@keyframes subir-n { 0% { opacity: 0; transform: translateY(46px); } 25%, 65% { opacity: 1; } 100% { opacity: 0; transform: translateY(-34px); } }
+@keyframes empurrar { 0%, 100% { transform: none; } 50% { transform: translateY(9px); } }
+@keyframes caer-t { 0% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(170px); } }
+@keyframes acender { 0% { opacity: 0; } 20% { opacity: .9; } 35% { opacity: .2; } 60%, 100% { opacity: 1; } }
+@keyframes buscar { 0%, 100% { transform: none; } 50% { transform: translateY(-7px) rotate(2deg); } }
+@keyframes caer-cu { 0% { transform: translateY(-90px); } 55% { transform: none; } 75% { transform: translateY(-14px); } 100% { transform: none; } }
+@keyframes palpebrexar { from { transform: scale(.5); } to { transform: scale(1.15) rotate(20deg); } }
+@keyframes saltar-t { 0% { opacity: 0; transform: translateY(70px); } 45% { opacity: 1; transform: translateY(-26px); } 100% { transform: none; } }
+@keyframes menear { 0%, 100% { transform: none; } 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }

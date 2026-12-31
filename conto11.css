@@ -1,0 +1,119 @@
+/* ---------- A nota que escapou da canción: cores, estados e movemento. O álbum está en libro.css ---------- */
+
+/* Coa canción enteira, o cuarto é cálido; cando falta a nota, perde a cor */
+.c-cuberta { --fondo: #b84f69; }
+.c-cancion { --fondo: #f7cdb8; }
+.c-despega { --fondo: #f3bdb0; }
+.c-oco { --fondo: #d3d9c4; }
+.c-billa { --fondo: #4c6b74; }
+.c-timbre { --fondo: #cfe6e0; }
+.c-bisagra { --fondo: #b9cdb9; }
+.c-paxaros { --fondo: #f6b79c; }
+.c-telon { --fondo: #7f3a4c; }
+.c-canta { --fondo: #f5dfd2; }
+
+/* O rótulo: o «o» de «nota» é ela */
+.rotulo h1 b { position: relative; display: inline-block; margin-inline: .03em .06em; color: #0000; font-weight: inherit; }
+.rotulo h1 b::before { content: ""; position: absolute; left: 50%; bottom: .19em; width: .98em; height: 1.37em; margin-left: -.3em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-35 -115 102 142'%3E%3Cpath d='M20-19V-106Q20-112 26-112 32-112 32-106C37-92 66-88 64-60 63-52 59-47 56-45 57-62 48-70 32-73V-6C32 14 12 25-8 25-24 25-33 15-32 3-30-13-10-26 10-25 15-25 19-22 20-19Z' fill='%23efb440'/%3E%3Ccircle cx='-12' cy='-4' r='9.5' fill='%23fffaec'/%3E%3Ccircle cx='11' cy='-6' r='9.5' fill='%23fffaec'/%3E%3Ccircle cx='-9' cy='-3' r='5' fill='%2317323a'/%3E%3Ccircle cx='14' cy='-5' r='5' fill='%2317323a'/%3E%3C/svg%3E") 0 100% / 100% auto no-repeat; transform-origin: 35% 82%; animation: choutar-o 5s ease-in-out infinite; }
+@media (min-width: 901px) and (min-height: 461px) { .rotulo h1 { font-size: clamp(2.4rem, 4.8vw, 4.9rem); } }
+
+/* O progreso: a nota, camiñando */
+.notiña { position: absolute; left: calc(10px + var(--p) / 2 + var(--n, 0) * (100% - 20px - var(--p)) / var(--ultimo, 10)); bottom: 4px; width: 22px; height: 21px; margin-left: -11px; overflow: visible; transition: left .5s cubic-bezier(.4, 0, .3, 1); }
+.puntos i.lida { background: #d98197; }
+
+/* A última páxina: a banda, arredor do sitio da nota */
+.beira { --e: .62; }
+.con-conto .beira { --e: 1; }
+.b-polbo { left: 0; bottom: 0; height: 32vmin; height: calc(50cqmin * var(--e)); aspect-ratio: 190 / 200; }
+.b-gaita { right: 0; bottom: 0; height: 32vmin; height: calc(50cqmin * var(--e)); aspect-ratio: 210 / 214; }
+.b-cangrexo { left: 26%; bottom: 0; height: 14vmin; height: calc(22cqmin * var(--e)); aspect-ratio: 184 / 104; }
+.b-paxaros { left: 0; top: 0; height: 19vmin; height: calc(30cqmin * var(--e)); aspect-ratio: 180 / 160; }
+@container (max-aspect-ratio: 13 / 10) {
+  .con-conto .b-polbo { height: 38cqmin; }
+  .con-conto .b-gaita { height: 38cqmin; }
+  .con-conto .b-cangrexo { left: 38%; height: 15cqmin; }
+  .con-conto .b-paxaros { height: 25cqmin; }
+}
+
+/* ---------- Estados ---------- */
+.son { opacity: 0; }
+/* .tarde: o que non cambia co xesto, senón cando conto11.js pon .xa */
+.vai:not(.xa) .despois.tarde { display: none; }
+.vai:not(.xa) .antes.tarde { display: inline; }
+.con-conto .paxina:is(.c-despega, .c-billa, .c-bisagra, .c-paxaros, .c-telon):not(.feito) .lamina { touch-action: none; cursor: grab; }
+.con-conto .paxina.collendo:not(.feito) .lamina { cursor: grabbing; }
+
+/* As sílabas aparecen cando se cantan */
+.con-conto .silaba { display: none; }
+.t1 .s1, .t2 .s2, .t3 .s3, .t4 .s4, .t5 .s5 { display: inline; }
+
+/* 1. O fol vaise enchendo */
+.fol { transition: transform .4s cubic-bezier(.3, 1.6, .5, 1); }
+.c-cancion.p1:not(.feito) .fol { transform: scale(1.04, 1.07); }
+.c-cancion.p2:not(.feito) .fol { transform: scale(1.09, 1.15); }
+
+/* 2. As raias están pegadas á nota ata que solta */
+.c-despega.xa .gomas, .c-despega.feito:not(.vai) .gomas { display: none; }
+
+/* 4. As pingas só caen cando a nota traballa */
+.pinga { opacity: 0; }
+
+/* 5. A curva */
+.bici { transform-origin: 600px 720px; transition: transform .7s cubic-bezier(.4, 1.5, .5, 1); }
+.c-timbre:is(.xa, .feito:not(.vai)) .bici { transform: rotate(-9deg); }
+
+/* 8. O telón */
+.c-telon.feito:not(.vai) .telon { transform: translateY(-640px); }
+.c-telon .fol { transform: scale(1.07, 1.12); }
+
+/* ---------- Movemento ---------- */
+.n, .po, .gv, .cr, .timbre, .pendura, .can, .bis, .troula { transform-box: fill-box; transform-origin: 50% 100%; }
+.t1:not(.t2) .n1, .t2:not(.t3) .n2, .t3:not(.t4) .n3, .t4:not(.t5) .n4, .c-cancion.t5 .n5 { animation: cantar-n .36s ease-out; }
+.protagonista { animation: marchar-n 2.6s ease-in-out infinite alternate; }
+.tenrura .protagonista { animation: brinco-n .8s ease-out; }
+
+.toca .po, .toca .cr { animation: ritmo .3s ease-in-out 6 alternate; }
+.toca .fol { animation: soprar .3s ease-in-out 6 alternate; }
+.vai .plop { animation: estourar .5s cubic-bezier(.2, 1.4, .4, 1) both; transform-box: fill-box; transform-origin: 50% 60%; }
+
+.pendura { transform-origin: 62% 0; }
+.c-billa.xa .pendura { animation: pendurar 1s ease-in-out infinite alternate; }
+.c-billa.xa .pinga { animation: pingar .8s ease-in infinite; }
+.c-billa.xa .pinga.d2 { animation-delay: -.4s; }
+.vai .plin { animation: estourar .45s cubic-bezier(.2, 1.4, .4, 1) both; transform-box: fill-box; transform-origin: 50% 60%; }
+.vai .plin.l2 { animation-delay: .5s; }
+.vai .plin.l3 { animation-delay: 1s; }
+
+.rin .timbre { animation: tremer-t .09s linear 6 alternate; }
+.xa .mareo path { animation: xirar-m 1.6s linear infinite; transform-origin: 738px 376px; }
+.c-bisagra.xa .sae-c { animation: saír-c 1.1s ease-out both; }
+.pasa-c, .pasan { animation: ritmo .55s ease-in-out infinite alternate; }
+.queixa .bis { animation: tremer-t .09s linear 6 alternate; }
+
+.c-telon.xa .fol { animation: conter 1.2s ease-in-out infinite alternate; }
+.vai .ri { animation: saír-ri .75s .12s cubic-bezier(.2, 1.3, .4, 1) both; transform-box: view-box; transform-origin: 600px 720px; }
+.c-canta.vai .raios { animation: aparecer .3s ease-out both; }
+.c-canta.feito .troula { animation: brincar .5s ease-in-out infinite alternate; }
+.c-canta.feito .q2 { animation-delay: -.2s; }
+.c-canta.feito .q3 { animation-delay: -.35s; }
+
+.con-conto .c-fin .b-polbo .asomado { --de: translateX(-215px); }
+.con-conto .c-fin .b-gaita .asomado { --de: translateX(225px); animation-delay: .35s; }
+.con-conto .c-fin .b-cangrexo .asomado { --de: translateY(110px); animation-delay: .7s; }
+.con-conto .c-fin .b-paxaros .asomado { --de: translateY(-165px); animation-delay: 1.05s; }
+
+@keyframes choutar-o { 0%, 82%, 100% { transform: none; } 88% { transform: translateY(-.1em) rotate(-9deg); } 94% { transform: translateY(0) scale(1.06, .92); } }
+@keyframes cantar-n { 0%, 100% { transform: none; } 45% { transform: translateY(-13px) scale(.96, 1.06); } 80% { transform: scale(1.06, .94); } }
+@keyframes marchar-n { from { transform: translateY(3px) rotate(-2deg); } to { transform: translateY(-5px) rotate(2deg); } }
+@keyframes brinco-n { 0%, 100% { transform: none; } 40% { transform: translate(-6px, -16px) rotate(-7deg); } 75% { transform: scale(1.05, .94); } }
+@keyframes ritmo { from { transform: none; } to { transform: translateY(-5px) rotate(1.4deg); } }
+@keyframes soprar { from { transform: none; } to { transform: scale(1.03, .95); } }
+@keyframes conter { from { transform: scale(1.07, 1.12); } to { transform: scale(1.09, 1.15); } }
+@keyframes estourar { 0% { opacity: 0; transform: scale(.2) rotate(-14deg); } 55% { opacity: 1; transform: scale(1.14) rotate(3deg); } 100% { opacity: 1; transform: none; } }
+@keyframes pendurar { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes pingar { 0% { opacity: 0; transform: translateY(-8px) scale(.3); } 30% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(30px); } }
+@keyframes tremer-t { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+@keyframes xirar-m { to { transform: rotate(360deg); } }
+@keyframes saír-c { from { opacity: 0; transform: translateX(-190px); } 25% { opacity: 1; } to { transform: none; } }
+@keyframes saír-ri { 0% { opacity: 0; transform: scale(.05); } 25% { opacity: 1; } 65% { transform: scale(1.08); } 100% { opacity: 1; transform: none; } }
+@keyframes brincar { from { transform: none; } to { transform: translateY(-9px) rotate(1.5deg); } }
